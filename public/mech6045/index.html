@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f3f0">
+  <meta name="description" content="An interactive MECH6045 teaching lab for diffraction, optical proximity correction and dose robustness.">
+  <title>NanoFab Studio · MECH6045 · Zongrui Cai</title>
+  <meta name="author" content="Zongrui Cai 蔡宗睿">
+  <link rel="canonical" href="https://ray111111111111.github.io/mech6045/">
+  <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="course.css">
+  <script defer src="model.js"></script>
+  <script defer src="learning-model.js"></script>
+  <script defer src="learning.js"></script>
+  <script defer src="studio.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon-sprite" aria-hidden="true">
+<symbol id="icon-microscope" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21h14" />
+  <path d="M6 18h2" />
+  <path d="M7 18v3" />
+  <path d="M9 11l3 3l6 -6l-3 -3l-6 6" />
+  <path d="M10.5 12.5l-1.5 1.5" />
+  <path d="M17 3l3 3" />
+  <path d="M12 21a6 6 0 0 0 3.715 -10.712" /></symbol>
+<symbol id="icon-chart-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19l16 0" />
+  <path d="M4 15l4 -6l4 2l4 -5l4 4" /></symbol>
+<symbol id="icon-book-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 4v16h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12" />
+  <path d="M19 16h-12a2 2 0 0 0 -2 2" />
+  <path d="M9 8h6" /></symbol>
+<symbol id="icon-help-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" />
+  <path d="M12 16v.01" />
+  <path d="M12 13a2 2 0 0 0 .914 -3.782a1.98 1.98 0 0 0 -2.414 .483" /></symbol>
+<symbol id="icon-adjustments-horizontal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+  <path d="M4 6l8 0" />
+  <path d="M16 6l4 0" />
+  <path d="M6 12a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+  <path d="M4 12l2 0" />
+  <path d="M10 12l10 0" />
+  <path d="M15 18a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+  <path d="M4 18l11 0" />
+  <path d="M19 18l1 0" /></symbol>
+<symbol id="icon-rotate-clockwise" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4.05 11a8 8 0 1 1 .5 4m-.5 5v-5h5" /></symbol>
+<symbol id="icon-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3l0 7l6 0l-8 11l0 -7l-6 0l8 -11" /></symbol>
+<symbol id="icon-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+  <path d="M13.5 6.5l4 4" /></symbol>
+<symbol id="icon-eraser" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 20h-10.5l-4.21 -4.3a1 1 0 0 1 0 -1.41l10 -10a1 1 0 0 1 1.41 0l5 5a1 1 0 0 1 0 1.41l-9.2 9.3" />
+  <path d="M18 13.3l-6.3 -6.3" /></symbol>
+<symbol id="icon-arrow-back-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14l-4 -4l4 -4" />
+  <path d="M5 10h11a4 4 0 1 1 0 8h-1" /></symbol>
+<symbol id="icon-wand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21l15 -15l-3 -3l-15 15l3 3" />
+  <path d="M15 6l3 3" />
+  <path d="M9 3a2 2 0 0 0 2 2a2 2 0 0 0 -2 2a2 2 0 0 0 -2 -2a2 2 0 0 0 2 -2" />
+  <path d="M19 13a2 2 0 0 0 2 2a2 2 0 0 0 -2 2a2 2 0 0 0 -2 -2a2 2 0 0 0 2 -2" /></symbol>
+<symbol id="icon-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2" />
+  <path d="M7 11l5 5l5 -5" />
+  <path d="M12 4l0 12" /></symbol>
+<symbol id="icon-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 7l-10 10" />
+  <path d="M8 7l9 0l0 9" /></symbol>
+<symbol id="icon-bulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h1m8 -9v1m8 8h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7" />
+  <path d="M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0 -1 3a2 2 0 0 1 -4 0a3.5 3.5 0 0 0 -1 -3" />
+  <path d="M9.7 17l4.6 0" /></symbol>
+<symbol id="icon-scan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7v-1a2 2 0 0 1 2 -2h2" />
+  <path d="M4 17v1a2 2 0 0 0 2 2h2" />
+  <path d="M16 4h2a2 2 0 0 1 2 2v1" />
+  <path d="M16 20h2a2 2 0 0 0 2 -2v-1" />
+  <path d="M5 12l14 0" /></symbol>
+<symbol id="icon-circle-dotted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 4.21l0 .01" />
+  <path d="M4.21 7.5l0 .01" />
+  <path d="M3 12l0 .01" />
+  <path d="M4.21 16.5l0 .01" />
+  <path d="M7.5 19.79l0 .01" />
+  <path d="M12 21l0 .01" />
+  <path d="M16.5 19.79l0 .01" />
+  <path d="M19.79 16.5l0 .01" />
+  <path d="M21 12l0 .01" />
+  <path d="M19.79 7.5l0 .01" />
+  <path d="M16.5 4.21l0 .01" />
+  <path d="M12 3l0 .01" /></symbol>
+<symbol id="icon-layers-intersect" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2l0 -8" />
+  <path d="M4 10a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2l0 -8" /></symbol>
+</svg>
+  <header class="topbar">
+    <div class="top-inner">
+      <a class="brand" href="#course" aria-label="NanoFab Studio course map"><span class="brand-icon"><svg class="icon" aria-hidden="true"><use href="#icon-layers-intersect"></use></svg></span><span>NanoFab <b>Studio</b></span></a>
+      <nav aria-label="Main navigation">
+        <a href="#course" aria-current="page">Course map</a>
+        <a href="#optics">Optics</a>
+        <a href="#afm">AFM</a>
+        <a href="#lab">Lithography</a>
+        <a href="#study">Dose study</a>
+        <a href="#notes">Model &amp; research</a>
+      </nav>
+      <button class="ghost guide-button" id="guideButton" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-help-circle"></use></svg> Quick guide <span class="guide-language" lang="zh-Hans">中文</span></button>
+    </div>
+  </header>
+  <main>
+    <section class="page" id="course" aria-labelledby="courseTitle">
+      <div class="intro">
+        <div class="intro-copy">
+          <p class="eyebrow">MECH6045 <span></span> THREE VIRTUAL EXPERIMENTS</p>
+          <h1 id="courseTitle">See, measure, make<span>.</span></h1>
+          <p>Follow a nanoscale feature from an optical image to a probe scan and a printed pattern.</p>
+          <p class="course-author">Zongrui Cai <span lang="zh-Hans">蔡宗睿</span> · The University of Hong Kong</p>
+        </div>
+        <figure class="hero-field">
+          <img src="assets/aerial-field.webp" alt="" width="1080" height="470">
+          <figcaption><span>SIMULATED AERIAL INTENSITY</span><span>193 nm · NA 0.85</span></figcaption>
+        </figure>
+      </div>
+      <section class="course-materials" aria-labelledby="materialsTitle">
+        <div class="materials-heading">
+          <h2 id="materialsTitle">Presentation &amp; files</h2>
+          <p>MECH6045 Nanotechnology · Fundamentals and Applications</p>
+        </div>
+        <div class="materials-links">
+          <a class="primary" href="materials/NanoFab-Studio-MECH6045-Learning-Lab.pdf" target="_blank" rel="noopener">View slides <span>PDF ↗</span></a>
+          <a class="ghost" href="materials/NanoFab-Studio-MECH6045-Learning-Lab.pptx" download>PowerPoint <span>PPTX ↓</span></a>
+          <a class="ghost" href="materials/NanoFab-Studio.zip" download>Offline bundle <span>ZIP ↓</span></a>
+          <a class="ghost" href="materials/NanoFab-Benchmark.csv" download>Benchmark data <span>CSV ↓</span></a>
+        </div>
+      </section>
+      <div class="station-grid">
+        <a class="station" href="#optics">
+          <span class="station-kicker">L3–L4 · OPTICAL MICROSCOPY</span>
+          <svg class="icon station-icon" aria-hidden="true"><use href="#icon-microscope"></use></svg>
+          <h2>Resolve two points</h2>
+          <p>Follow two emitters from the sample to the image, then test which setting separates them.</p>
+          <strong>Open optics lab <span aria-hidden="true">↗</span></strong>
+        </a>
+        <a class="station" href="#afm">
+          <span class="station-kicker">L6 · SCANNING PROBE MICROSCOPY</span>
+          <svg class="icon station-icon" aria-hidden="true"><use href="#icon-scan"></use></svg>
+          <h2>Trace an AFM scan</h2>
+          <p>Walk a probe across the surface and find out where it touches when the tip cannot reach a gap.</p>
+          <strong>Open AFM lab <span aria-hidden="true">↗</span></strong>
+        </a>
+        <a class="station" href="#lab">
+          <span class="station-kicker">L7 · OPTICAL LITHOGRAPHY</span>
+          <svg class="icon station-icon" aria-hidden="true"><use href="#icon-layers-intersect"></use></svg>
+          <h2>Make a pattern</h2>
+          <p>Change a mask, compare the printed result and test the correction across exposure doses.</p>
+          <strong>Open lithography lab <span aria-hidden="true">↗</span></strong>
+        </a>
+      </div>
+      <div class="course-challenge">
+        <div><h2>Can a wrong print look right?</h2><p>Load the default Facing ends case. Send it to AFM and check whether a blunt tip can hide a fabrication error.</p></div>
+        <button type="button" id="courseChallenge" class="primary">Load the Facing ends case <span aria-hidden="true">↗</span></button>
+      </div>
+    </section>
+
+    <section class="page" id="optics" aria-labelledby="opticsTitle" hidden>
+      <div class="intro compact"><div><p class="eyebrow">L3–L4 <span></span> OPTICAL MICROSCOPY</p><h1 id="opticsTitle">Can you resolve two points<span>?</span></h1><p>Trace the image formation one step at a time, then test whether zoom helps.</p></div></div>
+      <div class="learning-layout">
+        <article class="workspace learning-workspace">
+          <div class="lesson-steps" id="opticsSteps" aria-label="Image formation steps">
+            <button type="button" data-step="0" aria-pressed="true">1 · Place emitters</button>
+            <button type="button" data-step="1" aria-pressed="false">2 · Form the spots</button>
+            <button type="button" data-step="2" aria-pressed="false">3 · Read the image</button>
+          </div>
+          <p class="step-caption" id="opticsStepText" aria-live="polite"></p>
+          <div class="optics-views">
+            <figure class="lesson-figure"><figcaption id="opticsImageLabel">Specimen plane</figcaption><canvas id="opticsField" width="420" height="280" role="img" aria-label="Simulated emitter and microscope image"></canvas></figure>
+            <figure class="lesson-figure"><figcaption>Intensity along the dashed line</figcaption><canvas id="opticsProfile" width="490" height="280" role="img" aria-label="Image intensity across the two emitters"></canvas></figure>
+          </div>
+          <div class="metrics learning-results">
+            <div><span>Emitter spacing</span><strong id="opticSpacingResult">—</strong></div>
+            <div><span>Rayleigh distance</span><strong id="opticLimitResult">—</strong></div>
+            <div><span>Rayleigh check</span><strong id="opticDecision" class="word-result">—</strong></div>
+          </div>
+          <div class="lesson-bottom"><button type="button" class="primary" id="opticNext">Next step</button><a href="#afm">Next lab · AFM <span aria-hidden="true">↗</span></a></div>
+        </article>
+        <aside class="inspector" aria-label="Optical experiment settings">
+          <div class="inspector-title"><h2>Microscope controls</h2><button class="text-button" id="resetOptics" type="button">Reset</button></div>
+          <div class="control-block"><h3>Image formation</h3><div class="control" id="opticSpacingControl"></div><div class="control" id="opticWavelengthControl"></div><div class="control" id="opticNaControl"></div><div class="control" id="opticZoomControl"></div></div>
+          <div class="control-block lesson-task"><h3>Try it</h3><p>At 550 nm and NA 0.85, can you resolve two points 260 nm apart by zooming? Make a prediction, then move to step 3.</p><button class="ghost wide" type="button" id="opticZoomTrial">Set up zoom trial</button><p class="task-answer" id="opticFeedback" role="status"></p></div>
+          <div class="control-block"><h3>Model</h3><p>Equal, mutually incoherent point emitters and a circular, aberration-free pupil. Display zoom changes the axes. Rayleigh is a criterion for this model.</p><a href="https://www.microscopyu.com/microscopy-basics/resolution" target="_blank" rel="noopener">Optical resolution reference ↗</a></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="page" id="afm" aria-labelledby="afmTitle" hidden>
+      <div class="intro compact"><div><p class="eyebrow">L6 <span></span> ATOMIC FORCE MICROSCOPY</p><h1 id="afmTitle">Where does the probe touch<span>?</span></h1><p>Step through a line scan and see how the probe shape changes the width you read.</p></div></div>
+      <div class="learning-layout">
+        <article class="workspace learning-workspace">
+          <div class="workspace-title afm-heading"><div><h2 id="afmSampleName">Practice line grating</h2><p id="afmSource"></p></div><button type="button" class="ghost" id="afmPractice">Use practice sample</button></div>
+          <div class="afm-views">
+            <figure class="lesson-figure"><figcaption>Pick a row on the sample</figcaption><canvas id="afmMap" width="220" height="220" role="img" aria-label="Sample top view with selected scan row"></canvas><div class="control mini-control" id="afmRowControl"></div></figure>
+            <figure class="lesson-figure afm-section"><figcaption>Cross-section · tip touches the highlighted sample point</figcaption><canvas id="afmProfile" width="630" height="300" role="img" aria-label="AFM cross-section with probe, contact point and measured trace"></canvas>
+              <div class="afm-legend"><span class="true-key">Sample</span><span class="trace-key">Recorded trace</span><span class="tip-key">Tip / contact</span></div>
+            </figure>
+          </div>
+          <div class="scan-controls">
+            <button type="button" class="primary" id="afmPlay">Play scan</button>
+            <button type="button" class="ghost" id="afmStep">Step +1</button>
+            <button type="button" class="ghost" id="afmInspectEdge">Inspect edge</button>
+            <button type="button" class="ghost" id="afmFinish">Finish scan</button>
+            <button type="button" class="text-button" id="afmRestart">Restart</button>
+            <div class="control" id="afmPositionControl"></div>
+          </div>
+          <div class="control afm-readout"><label for="afmFeature">Feature to measure</label><select id="afmFeature"></select></div>
+          <div class="table-wrap"><table class="widths"><caption>Widths at half the nominal feature height</caption><thead><tr><th scope="col">Design width</th><th scope="col">Simulated sample width</th><th scope="col">AFM reading</th></tr></thead><tbody><tr><td id="afmDesignWidth">—</td><td id="afmPrintWidth">—</td><td id="afmMeasuredWidth">Scan in progress</td></tr></tbody></table></div>
+          <p class="step-caption" id="afmObservation" role="status"></p>
+          <div class="lesson-bottom"><button class="ghost" id="afmCsv" type="button" disabled>Download scan CSV</button><a href="#lab">Next lab · Lithography <span aria-hidden="true">↗</span></a></div>
+        </article>
+        <aside class="inspector" aria-label="AFM experiment settings">
+          <div class="inspector-title"><h2>Probe controls</h2></div>
+          <div class="control-block"><h3>Rigid spherical tip</h3><div class="control" id="afmRadiusControl"></div><div class="tip-presets"><button class="ghost" id="afmSharp" type="button">Sharp · 16 nm</button><button class="ghost" id="afmBlunt" type="button">Blunt · 96 nm</button></div><p id="afmContact"></p></div>
+          <div class="control-block lesson-task"><h3>Try it</h3><p>Use the middle line. Choose Inspect edge, then step once to watch the contact move. Finish the scan with each tip and compare the readings.</p></div>
+          <div class="control-block"><details id="afmCalibration"><summary>Calibration challenge</summary><p>Match a synthetic reference scan of known trenches by changing the tip radius. The residual compares your trace against the reference.</p><canvas id="calibrationChart" width="310" height="145" role="img" aria-label="Reference trench profile and candidate AFM trace"></canvas><p id="calibrationResult"></p><a href="https://doi.org/10.1007/s41871-025-00262-z" target="_blank" rel="noopener">Trench calibration study ↗</a></details></div>
+          <div class="control-block"><h3>Model</h3><p>A rigid tip follows a 2D section at 8 nm steps. Widths use the same half-height threshold. A transferred print is represented by a 40 nm raised pattern wherever the simulated resist cleared.</p><a href="https://www.nist.gov/publications/algorithms-scanned-probe-microscope-image-simulation-surface-reconstruction-and-tip" target="_blank" rel="noopener">Tip-shape simulation reference ↗</a></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="page" id="lab" aria-labelledby="labTitle" hidden>
+      <div class="intro">
+        <div class="intro-copy">
+          <p class="eyebrow">MECH6045 <span></span> OPTICAL LITHOGRAPHY</p>
+          <h1 id="labTitle">From mask to wafer<span>.</span></h1>
+          <p>See how diffraction changes a nanoscale pattern.<br class="hero-break"> Edit the mask and compare what prints.</p>
+        </div>
+        <figure class="hero-field">
+          <img src="assets/aerial-field.webp" alt="" width="1080" height="470">
+          <figcaption><span>SIMULATED AERIAL INTENSITY</span><span>193 nm · NA 0.85</span></figcaption>
+        </figure>
+      </div>
+      <div class="workbench">
+        <div class="workspace">
+          <div class="workspace-title"><h2>Pattern workspace</h2><span class="live"><i></i> Live simulation</span></div>
+          <div class="samples">
+            <div id="samples" role="group" aria-label="Target pattern"></div>
+          </div>
+          <div class="panel-switcher segmented" id="panelSwitcher" role="group" aria-label="Choose the active image on a small screen">
+            <button type="button" data-panel="target" aria-pressed="true">Target</button>
+            <button type="button" data-panel="mask" aria-pressed="false">Mask</button>
+            <button type="button" data-panel="wafer" aria-pressed="false">Wafer</button>
+          </div>
+          <div class="images" id="panelImages" data-panel="target">
+            <figure class="image-panel target-panel">
+              <figcaption><span class="dot target-color"></span> Target</figcaption>
+              <div class="stage"><canvas id="targetCanvas" width="368" height="368" role="img" aria-label="Desired wafer pattern"></canvas><span class="scale">100 nm</span></div>
+              <p>Desired wafer geometry</p>
+            </figure>
+            <figure class="image-panel mask-panel">
+              <figcaption><span class="dot mask-color"></span> Mask</figcaption>
+              <div class="stage"><canvas id="maskCanvas" width="368" height="368" role="img" aria-label="Photomask. Enable Draw to edit it with a pointer."></canvas><span class="scale">100 nm</span></div>
+              <p id="maskCaption">Binary mask transmission</p>
+            </figure>
+            <figure class="image-panel wafer-panel">
+              <figcaption><span class="dot wafer-color"></span> Wafer</figcaption>
+              <div class="stage"><canvas id="waferCanvas" width="368" height="368" role="img" aria-label="Simulated wafer output"></canvas><span class="scale">100 nm</span></div>
+              <p id="waferCaption">Regions cleared in positive resist</p>
+            </figure>
+          </div>
+          <div class="visual-tools">
+            <div id="viewModes" class="segmented" role="group" aria-label="Wafer view">
+              <button type="button" data-view="print" aria-pressed="true">Print</button>
+              <button type="button" data-view="error" aria-pressed="false">Error map</button>
+              <button type="button" data-view="intensity" aria-pressed="false">Aerial image</button>
+            </div>
+            <div id="legend" class="legend"><i class="dot wafer-color"></i> Cleared resist</div>
+          </div>
+          <div class="metrics" aria-label="Current print metrics">
+            <div><span>Pattern overlap (IoU)</span><strong id="iouValue">—</strong><small>Higher is better</small></div>
+            <div><span>Cleared area error</span><strong id="areaValue">—</strong><small>Relative to target area</small></div>
+            <div><span>Optical cutoff</span><strong id="cutoffValue">—</strong><small>Spatial frequency · cycles/µm</small></div>
+          </div>
+          <div class="hint"><svg class="icon" aria-hidden="true"><use href="#icon-bulb"></use></svg><div><strong id="hintTitle">Elbow</strong><p id="hintText"></p></div><a class="icon-text" href="#study">Compare across doses <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></a></div>
+          <div class="course-challenge transfer-box"><div><h3>Measure this print</h3><p>Carry the current design and simulated print into AFM and compare the two sources of width error.</p></div><button type="button" class="primary" id="sendToAfm">Send to AFM <span aria-hidden="true">↗</span></button></div>
+        </div>
+        <aside class="inspector" aria-label="Experiment controls">
+          <div class="inspector-title"><h2 class="icon-text"><svg class="icon" aria-hidden="true"><use href="#icon-adjustments-horizontal"></use></svg> Controls</h2><button type="button" id="reset" class="text-button"><svg class="icon" aria-hidden="true"><use href="#icon-rotate-clockwise"></use></svg> Reset</button></div>
+          <div class="control-block">
+            <h3 class="icon-text"><svg class="icon" aria-hidden="true"><use href="#icon-bolt"></use></svg> Exposure</h3>
+            <div class="control" id="controlWavelength"></div>
+            <div class="control" id="controlNa"></div>
+            <div class="control" id="controlDose"></div>
+            <details class="advanced"><summary>Resist settings</summary><div class="control" id="controlThreshold"></div></details>
+          </div>
+          <div class="control-block">
+            <div class="row"><h3>Mask correction</h3><span class="state" id="maskState">ORIGINAL</span></div>
+            <div class="control" id="controlBias"></div>
+            <div class="control" id="controlEnd"></div>
+            <div class="control" id="controlSerif"></div>
+            <div class="draw-tools" role="group" aria-label="Mask drawing">
+              <button type="button" id="draw" class="ghost" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#icon-pencil"></use></svg> Draw</button>
+              <button type="button" id="erase" class="ghost" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#icon-eraser"></use></svg> Erase</button>
+              <button type="button" id="undo" class="ghost" disabled><svg class="icon" aria-hidden="true"><use href="#icon-arrow-back-up"></use></svg> Undo</button>
+            </div>
+            <p class="helper" id="brushHelp" hidden>Brush size 56 nm. Drag on the mask or use arrow keys and Space.</p>
+            <button type="button" class="primary wide" id="optimize"><svg class="icon" aria-hidden="true"><use href="#icon-wand"></use></svg> Optimize at this dose</button>
+            <p class="helper status" role="status" id="searchStatus">Searches width, end and corner corrections.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="page" id="study" hidden aria-labelledby="studyTitle">
+      <div class="intro compact"><div><p class="eyebrow">MECH6045 <span></span> COMPARATIVE EXPERIMENT</p><h1 id="studyTitle">Dose robustness<span>.</span></h1><p>Compare masks optimized for one dose and for a range of doses.</p></div></div>
+      <div class="study-layout">
+        <article class="study-main">
+          <div class="section-title"><div><h2>Pattern overlap vs. dose</h2><p id="studySetup">Run the comparison with your current settings.</p></div><button class="ghost" type="button" id="exportCsv" disabled><svg class="icon" aria-hidden="true"><use href="#icon-download"></use></svg> Download CSV</button></div>
+          <div class="chart-shell" id="chartShell">
+            <canvas id="doseChart" width="880" height="340" role="img" aria-label="Pattern overlap by exposure dose for three mask designs"></canvas>
+            <div id="chartTip" class="chart-tip" hidden></div>
+          </div>
+          <div class="chart-legend" id="chartLegend"></div>
+          <div class="table-wrap"><table><thead><tr><th scope="col">Mask strategy</th><th scope="col">Centre IoU</th><th scope="col">Mean IoU</th><th scope="col">Worst IoU</th><th scope="col">Width / end / serif</th></tr></thead><tbody id="studyRows"><tr><td colspan="5">Run a comparison to populate the results.</td></tr></tbody></table></div>
+          <p id="finding" class="finding" role="status"></p>
+        </article>
+        <aside class="inspector study-controls">
+          <div class="inspector-title"><h2>Study setup</h2></div>
+          <div class="control-block">
+            <label class="select-label" for="studyPattern">Target structure</label>
+            <select id="studyPattern"></select>
+            <div class="control" id="controlSpan"></div>
+            <p class="helper" id="studyOptics"></p>
+            <button type="button" class="primary wide" id="runStudy"><svg class="icon" aria-hidden="true"><use href="#icon-chart-line"></use></svg> Run comparison</button>
+            <p class="helper status" id="studyStatus" role="status">Three designs · 21 evaluation doses</p>
+            <button type="button" class="ghost wide" id="applyRobust" disabled>View robust mask in workbench</button>
+          </div>
+          <div class="control-block"><h3>Experiment design</h3><p>The robust search uses five dose samples. The chart and table use a 21-point sweep over the same range. Both optimizers search the same geometry bounds.</p><a href="#notes">Read the method ↗</a></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="page" id="notes" hidden aria-labelledby="notesTitle">
+      <div class="intro compact"><div><p class="eyebrow">MECH6045 <span></span> METHOD &amp; REFERENCES</p><h1 id="notesTitle">Inside the model<span>.</span></h1><p>See how the simulation, optimization and evaluation fit together.</p></div></div>
+      <div class="notes-layout">
+        <article class="reading">
+          <h2>Projection and development</h2>
+          <p>The binary mask <em>M</em> defines the transmitted optical field. A circular pupil passes spatial frequencies up to NA/λ. A two-dimensional Fourier transform applies this pupil in frequency space. Squaring the magnitude of the reconstructed field produces the aerial intensity.</p>
+          <p class="equation">I = | F⁻¹ { P · F { M } } |²</p>
+          <p>A pixel clears when dose × intensity ≥ resist threshold. Open-field intensity is normalized to one. Calculations use a 128 × 128 grid at 8 nm per pixel. The displayed central field spans 736 nm. The FFT assumes periodic boundaries, with margin around the patterns and editable region. IoU and area error are measured over the full grid.</p>
+          <h2>Mask parameter search</h2>
+          <p>Width bias offsets all rectangle edges. End bias adds a shift along each bar’s long axis, or along both axes for square contacts. The serif adds square features at the corners of each rectangle. The search tests three initial masks, then searches axis-aligned neighbours at two step sizes.</p>
+          <p>Nominal search maximizes IoU at the centre dose. Robust search maximizes the average of mean and worst IoU at five doses. The table evaluates both on 21 doses in the same interval, including 16 points outside the training grid. IoU is the intersection area divided by the union area. The search is local and may return the original geometry. Brush edits are available for manual experiments and start from the displayed mask. Both automated searches use the preset geometry family.</p>
+          <h2>AI assistance</h2>
+          <p>The browser implementation, default benchmarks and initial teaching materials were prepared with AI assistance. The dimensions and performance values shown here are outputs of the simplified teaching models.</p>
+          <h2>Model assumptions</h2>
+          <p>The model uses coherent monochromatic illumination, a scalar aberration-free pupil, a thin amplitude mask and threshold development. Results depend on sampling and omit partially coherent illumination, focus variation, mask topography, resist chemistry and stochastic variation. The reported dose response is a comparison within this teaching model.</p>
+        </article>
+        <aside class="inspector references" aria-label="Course and research references">
+          <div class="inspector-title"><h2>Course &amp; research</h2></div>
+          <div class="control-block">
+            <h3>MECH6045 · L7</h3>
+            <p>Pages 26 and 37–39 introduce resolution, optical proximity correction and inverse lithography.</p>
+          </div>
+          <div class="control-block">
+            <h3>OpenILT research platform</h3>
+            <p>Informed the comparison under common metrics and process conditions.</p>
+            <a href="https://github.com/OpenOPC/OpenILT" target="_blank" rel="noopener">GitHub repository ↗</a>
+          </div>
+          <div class="control-block">
+            <h3>Curvy ILT · ISPD 2025</h3>
+            <p>GPU-accelerated inverse design explores freeform mask shapes and fabrication rules.</p>
+            <a href="https://github.com/NVlabs/curvyILT" target="_blank" rel="noopener">Paper and code ↗</a>
+          </div>
+          <div class="control-block">
+            <h3>Full-chip EUV · 2026</h3>
+            <p>He et al. combined learned forward models for thick masks with gradient-based inverse optimization.</p>
+            <a href="https://doi.org/10.37188/lam.2026.049" target="_blank" rel="noopener">Read the paper ↗</a>
+          </div>
+          <div class="control-block design-credit">
+            <h3>Interface assets</h3>
+            <p><a href="https://github.com/tabler/tabler-icons/tree/v3.43.0" target="_blank" rel="noopener">Tabler Icons · MIT</a><br><a href="https://github.com/ibm/plex" target="_blank" rel="noopener">IBM Plex · OFL 1.1</a></p>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer><span>NanoFab Studio <em>·</em> MECH6045 <em>·</em> Zongrui Cai</span><a href="#notes">Model assumptions &amp; sources ↗</a></footer>
+
+  <dialog id="guide" aria-labelledby="guideTitle">
+    <div class="section-title"><div><p class="eyebrow">QUICK GUIDE</p><h2 id="guideTitle">Your first exposure</h2></div><form method="dialog"><button class="ghost" aria-label="Close guide">×</button></form></div>
+    <ol>
+      <li><strong>Optics.</strong> Follow the three steps, then test display zoom and numerical aperture separately.</li>
+      <li><strong>AFM.</strong> Step the tip across a line edge. Compare a sharp scan with a blunt scan.</li>
+      <li><strong>Lithography.</strong> Improve a print, then choose <strong>Send to AFM</strong> to measure your result.</li>
+    </ol>
+    <p lang="zh-Hans">按课程顺序做「光学分辨 → AFM 扫描 → 光刻修正」。综合任务从光刻开始，点击 Send to AFM 传递样品，再比较设计线宽、成形线宽和 AFM 读数。</p>
+    <form method="dialog"><button class="primary">Start experiment ↗</button></form>
+  </dialog>
+</body>
+</html>
