@@ -11,6 +11,44 @@ globalThis.NanoLessons = (() => {
   };
   const color = { purple: '#6c409e', grey: '#635871', line: '#e8dfeb', sage: '#2a7970', warm: '#c16a3b', ink: '#20182e' };
 
+  const samples = model.compareSamples(lab);
+  let caseStage = 0;
+  function casePath(heights) {
+    // Crop to the first bar at the same lateral scale for both panels.
+    const first = 19, last = 62;
+    const x = index => (8 + (index - first) * 268 / (last - first)).toFixed(2);
+    const y = height => (76 - 1.6 * height).toFixed(2);
+    return Array.from(heights.slice(first, last + 1), (height, i) =>
+      (i ? 'L' : 'M') + x(first + i) + ' ' + y(height)).join(' ');
+  }
+  function showCase(stage) {
+    caseStage = stage;
+    const keys = ['first', 'retest', 'print'];
+    const key = keys[stage];
+    for (const [index, letter] of ['A', 'B'].entries()) {
+      const result = samples[index];
+      el('caseWidth' + letter).textContent = result[key].width + ' nm';
+      el('caseTrace' + letter).setAttribute('d', casePath(result[key].heights));
+      el('caseComparison' + letter).setAttribute('d', stage === 2 ? casePath(result.retest.heights) : '');
+    }
+    el('caseStage').textContent = ['First scan', 'Same-probe retest', 'Simulated print'][stage];
+    el('caseLegend').textContent = stage === 2
+      ? 'Solid shows the simulated print. Dashed shows the 16 nm tip scan. Both use the same axes.'
+      : 'Height profiles on identical axes. Dotted line marks half height (20 nm).';
+    el('caseNext').textContent = ['Scan both with a 16 nm tip', 'Reveal the printed shapes', 'Restart the comparison'][stage];
+    el('caseRepeat').hidden = stage !== 0;
+    const a = samples[0], b = samples[1];
+    el('caseFeedback').textContent = ['', 'The same probe reads ' + a.retest.width + ' and ' + b.retest.width + ' nm. Is either reading the width of the print?',
+      'The prints are ' + a.print.width + ' and ' + b.print.width + ' nm wide. The retest still adds ' + (a.retest.width - a.print.width) + ' nm to each. The first scans used tip radii of ' +
+        a.radius + ' and ' + b.radius + ' nm. Exposure doses were ' + a.dose.toFixed(2) + ' and ' + b.dose.toFixed(2) + '.'][stage];
+  }
+  el('caseNext').addEventListener('click', () => showCase((caseStage + 1) % 3));
+  el('caseRepeat').addEventListener('click', () => {
+    showCase(0);
+    el('caseFeedback').textContent = 'Both still read ' + samples[0].first.width + ' nm. Repeating an unchanged scan preserves its probe bias. Try one shared tip.';
+  });
+  showCase(0);
+
   function control(rootId, id, title, min, max, step, initial, display, changed) {
     const label = document.createElement('label');
     label.htmlFor = id;
@@ -373,7 +411,7 @@ globalThis.NanoLessons = (() => {
     el('afmDesignWidth').textContent = widthText(design);
     el('afmPrintWidth').textContent = widthText(printed);
     el('afmMeasuredWidth').textContent = finished ? widthText(apparent) : 'Finish scan to read';
-    el('afmCsv').disabled = !finished;
+    el('afmCsv').disabled = el('afmAnalyse').disabled = !finished;
     let observation = afm.runs.length ? 'Watch how the contact point moves when the tip reaches an edge.' : 'This row misses the intended geometry. Pick a row that crosses a feature.';
     if (finished && afm.runs.length) {
       if ([design, printed, apparent].every(item => item.nm !== undefined)) {
@@ -402,6 +440,14 @@ globalThis.NanoLessons = (() => {
       + (r.rms < .005 ? ' · Reference matched.' : '');
   }
 
+  el('afmAnalyse').addEventListener('click', () => {
+    if(afm.position !== lab.N - 1) return;
+    const title=afm.sample.label+' (simulated)';
+    const info='Simulated AFM scan, row '+(afm.row+1)+', tip radius '+afm.radius+' nm, nominal relief '+afm.sample.relief+' nm.';
+    const x=Float64Array.from({length:lab.N},(_,i)=>i*lab.DX);
+    globalThis.NanoMetrology.acceptScan(x, afm.scan.height.slice(), title, info, afm.sample.relief);
+    location.hash='#measure';
+  });
   el('afmCsv').addEventListener('click', () => {
     if (afm.position !== lab.N - 1) return;
     const { sample, row, radius, design, surface, scan } = afm;

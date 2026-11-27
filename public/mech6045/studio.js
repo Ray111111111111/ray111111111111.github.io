@@ -545,7 +545,7 @@ byId('sendToAfm').addEventListener('click', () => {
 
 function route() {
   const requested = location.hash.slice(1);
-  const pages = ['course', 'optics', 'afm', 'lab', 'study', 'notes'];
+  const pages = ['course', 'optics', 'afm', 'lab', 'study', 'notes', 'measure', 'compare'];
   const page = pages.includes(requested) ? requested : 'course';
   for (const id of pages) byId(id).hidden = id !== page;
   for (const link of document.querySelectorAll('nav a')) {
@@ -555,6 +555,7 @@ function route() {
   window.scrollTo(0, 0);
   if (page === 'study') { updateStudySettings(); drawChart(); }
   globalThis.NanoLessons.show(page);
+  if (page === 'measure') globalThis.NanoMetrology.show();
 }
 window.addEventListener('hashchange', route);
 byId('guideButton').addEventListener('click', () => byId('guide').showModal());

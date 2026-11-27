@@ -101,5 +101,20 @@ globalThis.NanoLearning = (() => {
     return { surface: calibrationSurface, reference: calibrationTrace, prediction, rms };
   }
 
-  return { rayleigh, airy, optical, scan, intervals, width, section, trainingSample, calibration, calibrationPitch };
+  // Both scans cross the left bar of the same target on displayed row 65.
+  function compareSamples(lab) {
+    const target = lab.buildMask('ends', [0, 0, 0]);
+    const image = lab.aerial(target, lab.defaults);
+    const design = section(target, lab.N, 64, 40);
+    const features = intervals(design, 20);
+    const read = heights => ({ heights, width: width(heights, features, 0, 20, lab.DX).nm });
+    return [[1, 96], [1.30, 52]].map(([dose, radius]) => {
+      const print = section(lab.develop(image, dose, lab.defaults.threshold), lab.N, 64, 40);
+      return { dose, radius, design: read(design), print: read(print),
+        first: read(scan(print, lab.DX, radius).height),
+        retest: read(scan(print, lab.DX, 16).height) };
+    });
+  }
+
+  return { rayleigh, airy, optical, scan, intervals, width, section, trainingSample, calibration, calibrationPitch, compareSamples };
 })();

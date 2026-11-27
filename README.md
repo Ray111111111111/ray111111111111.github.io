@@ -59,4 +59,4 @@ ROOF 项目主页：https://lu-yidan.github.io/ROOF/
 
 ## MECH6045 课程作业 /mech6045/
 
-独立的 NanoFab Studio 互动实验页位于 `public/mech6045/`，构建时原样复制到 GitHub Pages。包含光学分辨、AFM 扫描、光刻修正和剂量对比，标注课程与作者。页面提供 11 页演示稿 PDF、PowerPoint、离线作业包和基准 CSV。模型脚本沿用本地课程项目，保留字体、图标许可和 AI 辅助说明。演示稿的作业包链接已改为该网站的公开下载地址。
+独立的 NanoFab Studio 互动实验页位于 `public/mech6045/`，构建时原样复制到 GitHub Pages。包含光学分辨、AFM 扫描、NIST 真实数据测量、扫描对比、光刻修正和剂量对比，标注课程与作者。页面提供 12 页演示稿 PDF、PowerPoint、含源码的离线作业包和基准 CSV。模型脚本沿用本地课程项目，保留 NIST 数据来源、字体和图标许可，以及 AI 辅助说明。演示稿的网页入口已改为公开地址。静态资源和下载链接携带内容版本，以便更新后加载最新文件。

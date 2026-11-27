@@ -4,16 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f4f3f0">
-  <meta name="description" content="An interactive MECH6045 teaching lab for diffraction, optical proximity correction and dose robustness.">
+  <meta name="description" content="Explore optical imaging, AFM metrology and nanofabrication. Measure an instrument trace and analyse your own profiles offline.">
   <title>NanoFab Studio · MECH6045 · Zongrui Cai</title>
   <meta name="author" content="Zongrui Cai 蔡宗睿">
   <link rel="canonical" href="https://ray111111111111.github.io/mech6045/">
-  <link rel="stylesheet" href="studio.css">
-  <link rel="stylesheet" href="course.css">
-  <script defer src="model.js"></script>
-  <script defer src="learning-model.js"></script>
-  <script defer src="learning.js"></script>
-  <script defer src="studio.js"></script>
+  <link rel="stylesheet" href="studio.css?v=9c29fa544b1f">
+  <link rel="stylesheet" href="course.css?v=9c29fa544b1f">
+  <script defer src="model.js?v=9c29fa544b1f"></script>
+  <script defer src="learning-model.js?v=9c29fa544b1f"></script>
+  <script defer src="learning.js?v=9c29fa544b1f"></script>
+  <script defer src="afm-data.js?v=9c29fa544b1f"></script>
+  <script defer src="metrology.js?v=9c29fa544b1f"></script>
+  <script defer src="course.js?v=9c29fa544b1f"></script>
+  <script defer src="studio.js?v=9c29fa544b1f"></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="icon-sprite" aria-hidden="true">
@@ -88,6 +91,7 @@
         <a href="#course" aria-current="page">Course map</a>
         <a href="#optics">Optics</a>
         <a href="#afm">AFM</a>
+        <a href="#measure">Measure data</a>
         <a href="#lab">Lithography</a>
         <a href="#study">Dose study</a>
         <a href="#notes">Model &amp; research</a>
@@ -96,17 +100,18 @@
     </div>
   </header>
   <main>
-    <section class="page" id="course" aria-labelledby="courseTitle">
-      <div class="intro">
-        <div class="intro-copy">
-          <p class="eyebrow">MECH6045 <span></span> THREE VIRTUAL EXPERIMENTS</p>
-          <h1 id="courseTitle">See, measure, make<span>.</span></h1>
-          <p>Follow a nanoscale feature from an optical image to a probe scan and a printed pattern.</p>
+    <section class="page course-home" id="course" aria-labelledby="courseTitle">
+      <div class="course-hero" data-luminous>
+        <div class="course-hero-copy">
+          <p class="course-context">HKU MECH6045 <span></span> NANOTECHNOLOGY</p>
+          <h1 id="courseTitle">See, measure,<br>make<span>.</span></h1>
+          <p>Simulate how nanoscale features form and how instruments see them. Then put your measurements to the test on real AFM data.</p>
           <p class="course-author">Zongrui Cai <span lang="zh-Hans">蔡宗睿</span> · The University of Hong Kong</p>
+          <a class="course-start" href="#measure">Measure a real scan <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></a>
         </div>
-        <figure class="hero-field">
-          <img src="assets/aerial-field.webp" alt="" width="1080" height="470">
-          <figcaption><span>SIMULATED AERIAL INTENSITY</span><span>193 nm · NA 0.85</span></figcaption>
+        <figure class="course-field">
+          <img src="assets/aerial-field.webp" width="1080" height="470" alt="">
+          <figcaption class="course-field-caption"><i aria-hidden="true"></i><span><strong>Simulated exposure field</strong><small>193 nm wavelength · NA 0.85</small></span></figcaption>
         </figure>
       </div>
       <section class="course-materials" aria-labelledby="materialsTitle">
@@ -115,38 +120,203 @@
           <p>MECH6045 Nanotechnology · Fundamentals and Applications</p>
         </div>
         <div class="materials-links">
-          <a class="primary" href="materials/NanoFab-Studio-MECH6045-Learning-Lab.pdf" target="_blank" rel="noopener">View slides <span>PDF ↗</span></a>
-          <a class="ghost" href="materials/NanoFab-Studio-MECH6045-Learning-Lab.pptx" download>PowerPoint <span>PPTX ↓</span></a>
-          <a class="ghost" href="materials/NanoFab-Studio.zip" download>Offline bundle <span>ZIP ↓</span></a>
-          <a class="ghost" href="materials/NanoFab-Benchmark.csv" download>Benchmark data <span>CSV ↓</span></a>
+          <a class="primary" href="materials/NanoFab-Studio-MECH6045-Learning-Lab.pdf?v=9c29fa544b1f" target="_blank" rel="noopener">View slides <span>PDF ↗</span></a>
+          <a class="ghost" href="materials/NanoFab-Studio-MECH6045-Learning-Lab.pptx?v=9c29fa544b1f" download>PowerPoint <span>PPTX ↓</span></a>
+          <a class="ghost" href="materials/NanoFab-Studio.zip?v=9c29fa544b1f" download>Offline bundle <span>ZIP ↓</span></a>
+          <a class="ghost" href="materials/NanoFab-Benchmark.csv?v=9c29fa544b1f" download>Benchmark data <span>CSV ↓</span></a>
         </div>
       </section>
-      <div class="station-grid">
-        <a class="station" href="#optics">
-          <span class="station-kicker">L3–L4 · OPTICAL MICROSCOPY</span>
-          <svg class="icon station-icon" aria-hidden="true"><use href="#icon-microscope"></use></svg>
-          <h2>Resolve two points</h2>
-          <p>Follow two emitters from the sample to the image, then test which setting separates them.</p>
-          <strong>Open optics lab <span aria-hidden="true">↗</span></strong>
-        </a>
-        <a class="station" href="#afm">
-          <span class="station-kicker">L6 · SCANNING PROBE MICROSCOPY</span>
-          <svg class="icon station-icon" aria-hidden="true"><use href="#icon-scan"></use></svg>
-          <h2>Trace an AFM scan</h2>
-          <p>Walk a probe across the surface and find out where it touches when the tip cannot reach a gap.</p>
-          <strong>Open AFM lab <span aria-hidden="true">↗</span></strong>
-        </a>
-        <a class="station" href="#lab">
-          <span class="station-kicker">L7 · OPTICAL LITHOGRAPHY</span>
-          <svg class="icon station-icon" aria-hidden="true"><use href="#icon-layers-intersect"></use></svg>
-          <h2>Make a pattern</h2>
-          <p>Change a mask, compare the printed result and test the correction across exposure doses.</p>
-          <strong>Open lithography lab <span aria-hidden="true">↗</span></strong>
-        </a>
+      <div class="course-heading">
+        <h2 id="labDirectory">Explore the labs</h2>
+        <p class="course-hover-help">Move across an image to try the experiment</p>
+        <p class="course-keyboard-help">Choose “Try preview” to explore with a slider</p>
       </div>
-      <div class="course-challenge">
-        <div><h2>Can a wrong print look right?</h2><p>Load the default Facing ends case. Send it to AFM and check whether a blunt tip can hide a fabrication error.</p></div>
-        <button type="button" id="courseChallenge" class="primary">Load the Facing ends case <span aria-hidden="true">↗</span></button>
+      <div class="course-grid" aria-labelledby="labDirectory">
+        <article class="course-lab course-lab-optics" aria-labelledby="preview-optics-title" data-luminous data-experiment="optics">
+          <div class="gallery-media">
+            <img class="gallery-cover" src="assets/cover-optics.webp" alt="" width="760" height="500">
+            <div class="gallery-caption">
+              <span>Airy diffraction pattern</span>
+              <small>Calculated illustration</small>
+            </div>
+            <button class="gallery-toggle" type="button" aria-expanded="false" aria-controls="demo-optics" aria-label="Try preview: Airy diffraction pattern">
+              <span>Try preview</span> <span aria-hidden="true">+</span>
+            </button>
+            <div class="gallery-live" id="demo-optics" hidden>
+              <canvas width="540" height="207" role="img" aria-label="Interactive airy diffraction pattern preview"></canvas>
+              <div class="gallery-control">
+                <output for="setting-optics"></output>
+                <input type="range" id="setting-optics" min="0" max="45" value="0" step="1" aria-label="Numerical aperture">
+              </div>
+            </div>
+          </div>
+          <div class="course-lab-copy">
+            <div class="course-lab-meta"><svg class="icon" aria-hidden="true"><use href="#icon-microscope"></use></svg><span>L3–L4 · OPTICAL MICROSCOPY</span></div>
+            <h3 id="preview-optics-title">Resolve two points</h3>
+            <p id="preview-optics-description">Watch two emitters form an image, then see what changes when you adjust numerical aperture.</p>
+            <a class="course-lab-link" href="#optics"><span>Open Optics</span><span class="course-arrow"><svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></span></a>
+          </div>
+        </article>
+        <article class="course-lab course-lab-afm" aria-labelledby="preview-afm-title" data-luminous data-experiment="afm">
+          <div class="gallery-media">
+            <img class="gallery-cover" src="assets/cover-afm.webp" alt="" width="760" height="500">
+            <div class="gallery-caption">
+              <span>AFM cantilever and tip</span>
+              <small>Instrument illustration</small>
+            </div>
+            <button class="gallery-toggle" type="button" aria-expanded="false" aria-controls="demo-afm" aria-label="Try preview: AFM cantilever and tip">
+              <span>Try preview</span> <span aria-hidden="true">+</span>
+            </button>
+            <div class="gallery-live" id="demo-afm" hidden>
+              <canvas width="540" height="207" role="img" aria-label="Interactive afm cantilever and tip preview"></canvas>
+              <div class="gallery-control">
+                <output for="setting-afm"></output>
+                <input type="range" id="setting-afm" min="0" max="20" value="0" step="1" aria-label="Tip radius">
+              </div>
+            </div>
+          </div>
+          <div class="course-lab-copy">
+            <div class="course-lab-meta"><svg class="icon" aria-hidden="true"><use href="#icon-scan"></use></svg><span>L6 · PROBE SIMULATION</span></div>
+            <h3 id="preview-afm-title">Trace an AFM scan</h3>
+            <p id="preview-afm-description">Step through the contact and see when a wider tip makes two features appear as one.</p>
+            <a class="course-lab-link" href="#afm"><span>Open AFM</span><span class="course-arrow"><svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></span></a>
+          </div>
+        </article>
+        <article class="course-lab course-lab-measure" aria-labelledby="preview-measure-title" data-luminous data-experiment="measure">
+          <div class="gallery-media">
+            <img class="gallery-cover" src="assets/cover-measure.webp" alt="" width="760" height="500">
+            <div class="gallery-caption">
+              <span>SiC surface terraces</span>
+              <small>NIST AFM data</small>
+            </div>
+            <button class="gallery-toggle" type="button" aria-expanded="false" aria-controls="demo-measure" aria-label="Try preview: SiC surface terraces">
+              <span>Try preview</span> <span aria-hidden="true">+</span>
+            </button>
+            <div class="gallery-live" id="demo-measure" hidden>
+              <canvas width="540" height="207" role="img" aria-label="Interactive sic atomic terraces preview"></canvas>
+              <div class="gallery-control">
+                <output for="setting-measure"></output>
+                <input type="range" id="setting-measure" min="0" max="20" value="0" step="1" aria-label="Tilt compensation">
+              </div>
+            </div>
+          </div>
+          <div class="course-lab-copy">
+            <div class="course-lab-meta"><svg class="icon" aria-hidden="true"><use href="#icon-adjustments-horizontal"></use></svg><span>L6 · EXPERIMENTAL DATA</span></div>
+            <h3 id="preview-measure-title">Measure a real scan</h3>
+            <p id="preview-measure-description">Select terraces on a NIST scan, remove tilt and export evidence from your own measurements.</p>
+            <a class="course-lab-link" href="#measure"><span>Open Measure data</span><span class="course-arrow"><svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></span></a>
+          </div>
+        </article>
+        <article class="course-lab course-lab-litho" aria-labelledby="preview-litho-title" data-luminous data-experiment="litho">
+          <div class="gallery-media">
+            <img class="gallery-cover" src="assets/cover-litho.webp" alt="" width="760" height="500">
+            <div class="gallery-caption">
+              <span>Patterned silicon wafer</span>
+              <small>Wafer illustration</small>
+            </div>
+            <button class="gallery-toggle" type="button" aria-expanded="false" aria-controls="demo-litho" aria-label="Try preview: Patterned silicon wafer">
+              <span>Try preview</span> <span aria-hidden="true">+</span>
+            </button>
+            <div class="gallery-live" id="demo-litho" hidden>
+              <canvas width="540" height="207" role="img" aria-label="Interactive patterned silicon wafer preview"></canvas>
+              <div class="gallery-control">
+                <output for="setting-litho"></output>
+                <input type="range" id="setting-litho" min="0" max="2" value="0" step="1" aria-label="Exposure stage">
+              </div>
+            </div>
+          </div>
+          <div class="course-lab-copy">
+            <div class="course-lab-meta"><svg class="icon" aria-hidden="true"><use href="#icon-layers-intersect"></use></svg><span>L7 · OPTICAL LITHOGRAPHY</span></div>
+            <h3 id="preview-litho-title">Make a pattern</h3>
+            <p id="preview-litho-description">Edit a mask and inspect which corners and narrow features survive exposure and development.</p>
+            <a class="course-lab-link" href="#lab"><span>Open Lithography</span><span class="course-arrow"><svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></span></a>
+          </div>
+        </article>
+        <article class="course-lab course-lab-dose" aria-labelledby="preview-dose-title" data-luminous data-experiment="dose">
+          <div class="gallery-media">
+            <img class="gallery-cover" src="assets/cover-dose.webp" alt="" width="760" height="500">
+            <div class="gallery-caption">
+              <span>Line-space test patterns</span>
+              <small>Sample illustration</small>
+            </div>
+            <button class="gallery-toggle" type="button" aria-expanded="false" aria-controls="demo-dose" aria-label="Try preview: Line-space test patterns">
+              <span>Try preview</span> <span aria-hidden="true">+</span>
+            </button>
+            <div class="gallery-live" id="demo-dose" hidden>
+              <canvas width="540" height="207" role="img" aria-label="Interactive line-space test patterns preview"></canvas>
+              <div class="gallery-control">
+                <output for="setting-dose"></output>
+                <input type="range" id="setting-dose" min="0" max="20" value="0" step="1" aria-label="Relative dose">
+              </div>
+            </div>
+          </div>
+          <div class="course-lab-copy">
+            <div class="course-lab-meta"><svg class="icon" aria-hidden="true"><use href="#icon-chart-line"></use></svg><span>L7 · PROCESS WINDOW</span></div>
+            <h3 id="preview-dose-title">Test dose robustness</h3>
+            <p id="preview-dose-description">Compare two mask strategies when the exposure dose drifts across the same range.</p>
+            <a class="course-lab-link" href="#study"><span>Open Dose study</span><span class="course-arrow"><svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></span></a>
+          </div>
+        </article>
+        <article class="course-lab course-lab-compare" aria-labelledby="preview-compare-title" data-luminous data-experiment="compare">
+          <div class="gallery-media">
+            <img class="gallery-cover" src="assets/cover-compare.webp" alt="" width="760" height="500">
+            <div class="gallery-caption">
+              <span>Paired silicon samples</span>
+              <small>Sample illustration</small>
+            </div>
+            <button class="gallery-toggle" type="button" aria-expanded="false" aria-controls="demo-compare" aria-label="Try preview: Paired silicon samples">
+              <span>Try preview</span> <span aria-hidden="true">+</span>
+            </button>
+            <div class="gallery-live" id="demo-compare" hidden>
+              <canvas width="540" height="207" role="img" aria-label="Interactive paired silicon samples preview"></canvas>
+              <div class="gallery-control">
+                <output for="setting-compare"></output>
+                <input type="range" id="setting-compare" min="0" max="2" value="0" step="1" aria-label="Measurement stage">
+              </div>
+            </div>
+          </div>
+          <div class="course-lab-copy">
+            <div class="course-lab-meta"><svg class="icon" aria-hidden="true"><use href="#icon-scan"></use></svg><span>L6 + L7 · COMPARATIVE EXERCISE</span></div>
+            <h3 id="preview-compare-title">Investigate matching readings</h3>
+            <p id="preview-compare-description">Two prints both read 224 nm. Measure them again using the same probe.</p>
+            <a class="course-lab-link" href="#compare"><span>Open the exercise</span><span class="course-arrow"><svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></span></a>
+          </div>
+        </article>
+      </div>
+      <div class="course-challenge course-transfer">
+        <div><h2>Follow one sample across two labs</h2><p>Load Facing ends in Lithography, then send the simulated print to AFM and compare probe sizes.</p></div>
+        <button type="button" id="courseChallenge" class="ghost">Load Facing ends <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></button>
+      </div>
+    </section>
+
+    <section class="page" id="compare" aria-labelledby="caseTitle" hidden>
+      <a class="back-course" href="#course">&#8592; Course map</a>
+      <div class="case-hero" aria-labelledby="caseTitle">
+        <div class="case-copy">
+          <p class="case-kicker">MECH6045 / SIMULATED AFM EXPERIMENT</p>
+          <h1 id="caseTitle">Both read 224 nm.<br>Are they the same size?</h1>
+          <p id="casePrompt">Two samples share a 216 nm design. Their first atomic force microscope scans give the same width. What happens if you measure both with one probe?</p>
+          <div class="case-actions">
+            <button id="caseNext" type="button" class="case-primary">Scan both with a 16 nm tip</button>
+            <button id="caseRepeat" type="button" class="case-secondary">Repeat original scans</button>
+          </div>
+          <p class="case-feedback" role="status" id="caseFeedback"></p>
+        </div>
+        <div class="case-monitor" aria-label="Simulated AFM profiles">
+          <h2 id="caseStage">First scan</h2>
+          <div class="case-panels"><figure class="case-scan">
+                <figcaption><span>Sample A</span><strong id="caseWidthA"></strong></figcaption>
+                <svg viewBox="0 0 284 90" role="img" aria-label="Height profile of simulated sample A. The dotted horizontal line marks half height.">
+                  <path d="M8 44 H276" class="case-mid"/><path id="caseComparisonA" class="case-compare"/><path id="caseTraceA" class="case-trace"/>
+                </svg>
+              </figure><figure class="case-scan">
+                <figcaption><span>Sample B</span><strong id="caseWidthB"></strong></figcaption>
+                <svg viewBox="0 0 284 90" role="img" aria-label="Height profile of simulated sample B. The dotted horizontal line marks half height.">
+                  <path d="M8 44 H276" class="case-mid"/><path id="caseComparisonB" class="case-compare"/><path id="caseTraceB" class="case-trace"/>
+                </svg>
+              </figure></div>
+          <p class="case-legend" id="caseLegend">Height profiles on identical axes. Dotted line marks half height (20 nm).</p>
+        </div>
       </div>
     </section>
 
@@ -202,14 +372,48 @@
           <div class="control afm-readout"><label for="afmFeature">Feature to measure</label><select id="afmFeature"></select></div>
           <div class="table-wrap"><table class="widths"><caption>Widths at half the nominal feature height</caption><thead><tr><th scope="col">Design width</th><th scope="col">Simulated sample width</th><th scope="col">AFM reading</th></tr></thead><tbody><tr><td id="afmDesignWidth">—</td><td id="afmPrintWidth">—</td><td id="afmMeasuredWidth">Scan in progress</td></tr></tbody></table></div>
           <p class="step-caption" id="afmObservation" role="status"></p>
-          <div class="lesson-bottom"><button class="ghost" id="afmCsv" type="button" disabled>Download scan CSV</button><a href="#lab">Next lab · Lithography <span aria-hidden="true">↗</span></a></div>
+          <div class="lesson-bottom"><button class="primary" id="afmAnalyse" type="button" disabled>Analyse this scan</button><button class="ghost" id="afmCsv" type="button" disabled>Download scan CSV</button><a href="#lab">Next lab · Lithography <span aria-hidden="true">↗</span></a></div>
         </article>
         <aside class="inspector" aria-label="AFM experiment settings">
           <div class="inspector-title"><h2>Probe controls</h2></div>
           <div class="control-block"><h3>Rigid spherical tip</h3><div class="control" id="afmRadiusControl"></div><div class="tip-presets"><button class="ghost" id="afmSharp" type="button">Sharp · 16 nm</button><button class="ghost" id="afmBlunt" type="button">Blunt · 96 nm</button></div><p id="afmContact"></p></div>
           <div class="control-block lesson-task"><h3>Try it</h3><p>Use the middle line. Choose Inspect edge, then step once to watch the contact move. Finish the scan with each tip and compare the readings.</p></div>
-          <div class="control-block"><details id="afmCalibration"><summary>Calibration challenge</summary><p>Match a synthetic reference scan of known trenches by changing the tip radius. The residual compares your trace against the reference.</p><canvas id="calibrationChart" width="310" height="145" role="img" aria-label="Reference trench profile and candidate AFM trace"></canvas><p id="calibrationResult"></p><a href="https://doi.org/10.1007/s41871-025-00262-z" target="_blank" rel="noopener">Trench calibration study ↗</a></details></div>
+          <div class="control-block"><a href="#measure">Measure a real AFM trace &#8599;</a></div>
+            <div class="control-block"><details id="afmCalibration"><summary>Calibration challenge</summary><p>Match a synthetic reference scan of known trenches by changing the tip radius. The residual compares your trace against the reference.</p><canvas id="calibrationChart" width="310" height="145" role="img" aria-label="Reference trench profile and candidate AFM trace"></canvas><p id="calibrationResult"></p><a href="https://doi.org/10.1007/s41871-025-00262-z" target="_blank" rel="noopener">Trench calibration study ↗</a></details></div>
           <div class="control-block"><h3>Model</h3><p>A rigid tip follows a 2D section at 8 nm steps. Widths use the same half-height threshold. A transferred print is represented by a 40 nm raised pattern wherever the simulated resist cleared.</p><a href="https://www.nist.gov/publications/algorithms-scanned-probe-microscope-image-simulation-surface-reconstruction-and-tip" target="_blank" rel="noopener">Tip-shape simulation reference ↗</a></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="page" id="measure" aria-labelledby="metTitle" hidden>
+      <div class="intro compact"><div><p class="eyebrow">L6 <span></span> AFM METROLOGY</p><h1 id="metTitle">Measure a step<span>.</span></h1><p>Put a measuring window on each terrace to separate surface tilt from step height.</p></div></div>
+      <div class="learning-layout met-layout">
+        <article class="workspace met-work">
+          <div class="inspector-title"><h2 id="metSourceName">NIST silicon carbide scan</h2></div>
+          <div class="met-plots">
+            <figure class="lesson-figure" id="metMapPanel"><figcaption>Choose a horizontal scan line</figcaption><canvas id="metMap" width="320" height="320" role="img" aria-label="AFM edge contrast map. Click to select a row, or use the scan row control."></canvas><small>3 µm field. Contrast shows changes in height. The line marks the selected row.</small></figure>
+            <figure class="lesson-figure"><figcaption>Height profile near the cursors</figcaption><canvas id="metProfile" width="510" height="270" role="img" aria-label="Height versus distance in nanometres, with terrace windows A and B"></canvas><small id="metPlotCaption">Click or drag on the profile to move the nearest cursor.</small></figure>
+          </div>
+          <div class="met-readings" aria-live="polite"><div><span>Raw rise per step</span><strong id="metRaw">&ndash;</strong></div><div><span>Tilt-corrected rise per step</span><strong id="metHeight">&ndash;</strong></div><div><span>Spacing per interval</span><strong id="metPitch">&ndash;</strong></div></div>
+          <p id="metResult" class="met-result" role="status"></p>
+          <p id="metRepeatability" class="met-result"></p>
+          <div class="lesson-bottom"><button class="primary" id="metExport" type="button">Export measurement CSV</button><button class="ghost" id="metPng" type="button">Save annotated figure</button></div>
+          <details class="met-method"><summary>How the measurement is calculated</summary><p>Each cursor averages its window. The fit uses a separate height offset for each window and one common local slope. Subtracting that slope over the distance between the two window centres gives the corrected rise. Choose flat terrace interiors and enter the number of step intervals crossed. Cursors on edges can bias the fit.</p><p>Spacing is the distance between window centres divided by your interval count. For a periodic sample choose corresponding landmarks. Terrace spacing in this SiC sample varies. It has a height reference only.</p></details>
+        </article>
+        <aside class="inspector" aria-label="Measurement settings">
+          <div class="inspector-title"><h2>Measurement controls</h2><button type="button" class="text-button" id="metReset">Load NIST example</button></div>
+          <div class="control-block"><p id="metOrigin"></p><a id="metSourceLink" href="https://github.com/usnistgov/AFM-Staircase#examplealink" target="_blank" rel="noopener">NIST source and method &#8599;</a></div>
+          <div class="control-block met-controls">
+            <label id="metRowLabel">Scan row <output id="metRowValue"></output><input id="metRow" type="range" min="1" max="256" value="129"></label>
+            <label id="metAverageLabel" class="met-check"><input id="metAverage" type="checkbox"> Average rows within ±4 of this line</label>
+            <label>Cursor A <output id="metAValue"></output><input id="metA" type="range"></label>
+            <label>Cursor B <output id="metBValue"></output><input id="metB" type="range"></label>
+            <label>Window half-width (points) <input id="metWindow" type="number" min="1" max="40" step="1" value="2"></label>
+            <label>Intervals crossed <input id="metCount" type="number" min="1" max="1000" step="1" value="1"></label>
+            <label>Reference height per step (nm, optional) <input id="metRef" type="number" min="0" step="any" value="0.75576"></label>
+            <label class="met-check"><input id="metLevel" type="checkbox" checked> Plot tilt-corrected profile</label>
+          </div>
+          <div class="control-block"><h3>Use your own profile</h3><p>Import two columns with headers <code>distance_nm,height_nm</code> or <code>distance_um,height_nm</code>. AFM lab scan exports also work. Distances must increase.</p><label class="met-file">Open CSV<input id="metImport" type="file" accept=".csv,.tsv,.txt,text/csv"></label><p id="metImportMsg" role="status"></p></div>
         </aside>
       </div>
     </section>
@@ -338,7 +542,7 @@
           <p>Width bias offsets all rectangle edges. End bias adds a shift along each bar’s long axis, or along both axes for square contacts. The serif adds square features at the corners of each rectangle. The search tests three initial masks, then searches axis-aligned neighbours at two step sizes.</p>
           <p>Nominal search maximizes IoU at the centre dose. Robust search maximizes the average of mean and worst IoU at five doses. The table evaluates both on 21 doses in the same interval, including 16 points outside the training grid. IoU is the intersection area divided by the union area. The search is local and may return the original geometry. Brush edits are available for manual experiments and start from the displayed mask. Both automated searches use the preset geometry family.</p>
           <h2>AI assistance</h2>
-          <p>The browser implementation, default benchmarks and initial teaching materials were prepared with AI assistance. The dimensions and performance values shown here are outputs of the simplified teaching models.</p>
+          <p>AI assisted with software implementation, benchmark analysis and slide preparation. The Measure data bench uses the bundled NIST experimental trace, whose provenance accompanies the dataset.</p>
           <h2>Model assumptions</h2>
           <p>The model uses coherent monochromatic illumination, a scalar aberration-free pupil, a thin amplitude mask and threshold development. Results depend on sampling and omit partially coherent illumination, focus variation, mask topography, resist chemistry and stochastic variation. The reported dose response is a comparison within this teaching model.</p>
         </article>
