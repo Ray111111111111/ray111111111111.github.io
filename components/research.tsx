@@ -33,6 +33,7 @@ export function Research({ language }: { language: Language }) {
         <div className="study-actions">
           <a href={projectUrl}>{t("项目主页","Project page")} <ArrowUpRight/></a>
           <a href={projectUrl + "#film"}><Play/>{t("流程视频","Walkthrough")}</a>
+          <a href={projectUrl + "#curriculum"}>{t("高程地图课程","Map curriculum")} <ArrowUpRight/></a>
           <a href={projectUrl + "#learn"}>{t("Qwen 训练方案","Qwen training plan")} <ArrowUpRight/></a>
         </div>
       </div>
