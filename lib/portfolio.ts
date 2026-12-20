@@ -4,6 +4,13 @@ export const CONTACT = {
   "github": "https://github.com/Ray111111111111",
   "repository": "https://github.com/Ray111111111111/G1Recovery_AMP"
 };
+export const SENSE2RISE = {
+  url: "./sense2rise/",
+  poster: "./sense2rise/media/x2_blocked_box.png",
+  title: "Sense2Rise",
+  status: "进行中",
+  statusEn: "In progress",
+};
 export const ROOF_DEMO = {
   "projectUrl": "https://lu-yidan.github.io/ROOF/",
   "video": "./media/roof-public-demo.mp4",
@@ -40,10 +47,10 @@ export const experiences = [
     "companyEn": "超维动力",
     "title": "强化学习运动控制算法实习",
     "titleEn": "RL motion-control internship",
-    "date": "2026.11 · 即将入职",
-    "dateEn": "Nov 2026 · Upcoming",
-    "status": "即将开启",
-    "statusEn": "Upcoming",
+    "date": "原定 2026.11",
+    "dateEn": "Planned for Nov 2026",
+    "status": "计划入职",
+    "statusEn": "Planned",
     "text": "拟参与人形机器人全身运动控制、强化学习与动作模仿，支持运动数据处理、策略训练及部署测试。",
     "textEn": "Planned work on humanoid whole-body control, reinforcement learning, motion imitation, motion-data processing, policy training, and deployment tests.",
     "tags": [

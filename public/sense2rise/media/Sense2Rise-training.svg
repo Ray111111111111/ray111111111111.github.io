@@ -99,7 +99,7 @@
 <path d="M12 12 Q5 20 12 20 Q18 20 12 12Z" fill="#FFE675" stroke="none"/>
 </g>
 <text x="411" y="72.374" font-size="7.35" fill="#9B4916" text-anchor="start" font-weight="bold">Turn residual</text>
-<text x="448" y="87.261" font-size="7" fill="#43516A" text-anchor="middle">Checkpoint 700</text>
+<text x="448" y="87.261" font-size="7" fill="#43516A" text-anchor="middle">Skill design</text>
 </g>
 </g>
 <g id="p:outcome">
@@ -121,7 +121,7 @@
   <path d="m7 3 3 6h4" />
 
 </g>
-<text x="322" y="108.293" font-size="7.1" fill="#233F77" text-anchor="start" font-weight="bold">Fixed S0 · ideal map · development case 02</text>
+<text x="322" y="108.293" font-size="7.1" fill="#233F77" text-anchor="start" font-weight="bold">Example labels · frozen controller</text>
 <path d="M3 114L501 114" fill="none" stroke="#AFBBC9" stroke-width="0.52" stroke-linejoin="round" stroke-linecap="round"/>
 <g id="n:start" data-kind="node">
 <text x="35" y="125.471" font-size="7.65" fill="#233F77" text-anchor="middle" font-weight="bold">Initial pose</text>
@@ -160,10 +160,10 @@
 <text x="403" y="130.245" font-size="6.95" fill="#233F77" text-anchor="middle" font-weight="bold">Left 15°</text>
 <text x="441" y="130.245" font-size="6.95" fill="#233F77" text-anchor="middle" font-weight="bold">Left 45°</text>
 <text x="479" y="130.245" font-size="6.95" fill="#233F77" text-anchor="middle" font-weight="bold">Right 60°</text>
-<text x="293" y="145.332" font-size="7.22" fill="#172235" text-anchor="start">Time to target</text>
-<text x="403" y="145.332" font-size="7.22" fill="#172235" text-anchor="middle">1.00 s</text>
-<text x="441" y="145.332" font-size="7.22" fill="#172235" text-anchor="middle">1.94 s</text>
-<text x="479" y="145.332" font-size="7.22" fill="#172235" text-anchor="middle">3.90 s</text>
+<text x="293" y="145.332" font-size="7.22" fill="#172235" text-anchor="start">Direction</text>
+<text x="403" y="145.332" font-size="7.22" fill="#172235" text-anchor="middle">Left</text>
+<text x="441" y="145.332" font-size="7.22" fill="#172235" text-anchor="middle">Left</text>
+<text x="479" y="145.332" font-size="7.22" fill="#172235" text-anchor="middle">Right</text>
 <text x="293" y="159.732" font-size="7.22" fill="#172235" text-anchor="start">No contact</text>
 <circle cx="403" cy="157.4" r="3.52" fill="#087562" stroke="none" stroke-width="0.55"/>
 <path d="M401.3 157.4l1.15 1.27 2.45 -2.63" fill="none" stroke="#FFFFFF" stroke-width="0.88" stroke-linejoin="round" stroke-linecap="round"/>
@@ -181,7 +181,7 @@
 <circle cx="479" cy="171.8" r="3.52" fill="#087562" stroke="none" stroke-width="0.55"/>
 <path d="M477.3 171.8l1.15 1.27 2.45 -2.63" fill="none" stroke="#FFFFFF" stroke-width="0.88" stroke-linejoin="round" stroke-linecap="round"/>
 <rect x="288" y="178.6" width="212" height="15.4" rx="1.7" fill="#E7F6F2" stroke="none" stroke-width="0.54"/>
-<text x="293" y="188.532" font-size="7.22" fill="#087562" text-anchor="start" font-weight="bold">Passed at 2 s</text>
+<text x="293" y="188.532" font-size="7.22" fill="#087562" text-anchor="start" font-weight="bold">Rebraced</text>
 <circle cx="403" cy="186.2" r="3.52" fill="#AF3744" stroke="none" stroke-width="0.55"/>
 <path d="M401.77 187.42999999999998L404.23 184.97" fill="none" stroke="#FFFFFF" stroke-width="0.91" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M401.77 184.97L404.23 187.42999999999998" fill="none" stroke="#FFFFFF" stroke-width="0.91" stroke-linejoin="round" stroke-linecap="round"/>
@@ -191,7 +191,7 @@
 <path d="M477.77 187.42999999999998L480.23 184.97" fill="none" stroke="#FFFFFF" stroke-width="0.91" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M477.77 184.97L480.23 187.42999999999998" fill="none" stroke="#FFFFFF" stroke-width="0.91" stroke-linejoin="round" stroke-linecap="round"/>
 </g>
-<text x="252" y="206.277" font-size="7.05" fill="#43516A" text-anchor="middle" font-style="italic">All three turns reached their targets. Images show each pose 2 s later. Contact is evaluated over the entire maneuver.</text>
+<text x="252" y="206.277" font-size="7.05" fill="#43516A" text-anchor="middle" font-style="italic">Illustrative labels for one starting pose. Check for contact throughout the turn and for support after the turn.</text>
 </g>
 <g id="p:finetune">
 <text x="3" y="221.036" font-size="9.4" fill="#172235" text-anchor="start" font-weight="bold">(c)</text>
