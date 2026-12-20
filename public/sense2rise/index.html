@@ -1,0 +1,943 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sense2Rise · 智元灵犀 X2 · 受限空间中的人形机器人自主脱困与起身</title>
+<meta name="description" content="从机载三路感知、Qwen-VL 决策到 PPO 全身控制，展示 Sense2Rise 的系统设计、仿真证据和下一步实验。">
+<style>@font-face{font-family:Manrope;src:url('media/Manrope.ttf') format('truetype');font-weight:200 800;font-display:swap}
+:root{--n:#122845;--c:#235bda;--b:#dce5ee;--t:#008575;--p:#445a72;--sub:#60738b;--bg:#f5f8fc;--ice:#ebf2ff;--gap:clamp(24px,4vw,68px);font:16px/1.75 Manrope,"Microsoft YaHei UI","Microsoft YaHei","PingFang SC",sans-serif;color:var(--n);scroll-behavior:smooth;scroll-padding-top:66px}
+*{box-sizing:border-box}body,h1,h2,h3,p,figure,ol{margin:0}body{background:white;overflow-wrap:anywhere}img,video{display:block;width:100%}button,input,a{color:inherit;font:inherit}button,a{cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .2s,background .2s,box-shadow .2s}button{background:none;border:0;padding:0}a{text-decoration:none}a:hover,button:hover,.active{color:var(--c)}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #5183f4;outline-offset:4px}button:disabled{opacity:.45}[hidden]{display:none!important}
+::selection{color:var(--n);background:#dbe9ff}.ico{width:1.2em;height:1.2em;vertical-align:-.18em;stroke-width:1.85;flex:none}
+.wrap,.top{width:min(1112px,90%);margin-inline:auto}.top,.logo,nav,.tool,.actions,.bar,.tabs,.choices,.first,.vbar,.caption,.legend,.legend span,.kicker,.link,summary,.back{display:flex;align-items:center}
+header{position:sticky;top:0;background:rgb(255 255 255/.96);z-index:10;box-shadow:0 1px #132d4614;backdrop-filter:blur(16px)}
+.top{height:66px;gap:36px;width:min(1220px,94%)}.logo{font-size:20px;font-weight:800;letter-spacing:-.85px;gap:8px}.logo svg{width:34px}nav{margin-left:auto;gap:clamp(18px,2.2vw,36px);color:#485971;font-size:14px;white-space:nowrap}nav a[aria-current]{color:var(--c);font-weight:700}.tool{font-size:17px;width:38px;height:38px;border:1px solid var(--b);border-radius:50%;justify-content:center}#menu{display:none}#read{position:absolute;bottom:-1px;height:2px;inset-inline:0;transform:scaleX(0);transform-origin:left;background:var(--c)}
+h1,h2,h3{line-height:1.4;letter-spacing:-.025em;font-weight:750;text-wrap:balance}
+h2{font-size:clamp(27px,2.6vw,38px)}h3{font-size:21px}p{color:var(--p);line-height:1.95;text-wrap:pretty}p+p{margin-top:10px}
+.hero{text-align:center;padding:clamp(44px,4.5vw,76px) 0 46px}
+.kicker,.eyebrow,.meta{font-size:12px;line-height:1.6;color:var(--c);font-weight:800;letter-spacing:.145em}.kicker{justify-content:center;gap:11px;color:var(--sub);font-size:11px}
+.kicker i{width:7px;height:7px;border-radius:50%;background:#10a88b;box-shadow:0 0 0 4px #e1f5f1}.kicker span{width:1px;height:12px;background:var(--b);margin:0 5px}
+h1{font-size:clamp(59px,6.65vw,98px);line-height:1.15;letter-spacing:-.068em;font-weight:800;margin:11px 0 12px}h1 span{color:var(--c)}
+.hero h2{font-size:clamp(23px,2.35vw,34px);font-weight:700}.hero p{font-size:17px;margin:11px auto 0}
+.actions{justify-content:center;gap:13px;margin:23px auto 26px}.actions>*{border-radius:40px;padding:11px 22px;font-size:15px;line-height:24px;display:flex;align-items:center;gap:9px;font-weight:650;border:1px solid var(--b)}.actions a:hover{background:var(--bg)}.actions .primary{color:white;border-color:var(--c);background:var(--c);box-shadow:0 5px 13px #205ada20}.primary:hover{background:#1848bb}.primary .ico{fill:currentColor;width:16px}.primary small{font-size:12px;opacity:.82}
+.sceneGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.sceneGrid button{position:relative;min-width:0}.sceneGrid img{height:clamp(140px,15vw,220px);object-fit:contain;transition:transform .32s}.sceneGrid button:hover img{transform:translateY(-5px)}.sceneGrid span{font-size:14px;font-weight:700;display:flex;gap:9px;justify-content:center;align-items:center;margin-top:10px}.sceneGrid b{font-size:11px;min-width:26px;background:var(--ice);color:var(--c);width:22px;line-height:22px;border-radius:6px}.sceneGrid .ico{color:var(--sub);width:15px}.scope,.note,.footnote,.muted,.videoCaption,#sceneLabel{font-size:14px;color:var(--sub);line-height:1.85}.scope{margin-top:24px}
+section{padding:clamp(56px,5vw,82px) 0;border-top:1px solid #e2e9f2}.eyebrow{margin-bottom:11px}.lead{max-width:960px;font-size:17px;margin:15px 0 34px}.wash{background:var(--bg)}.paper{text-align:center}.paper button{position:relative;width:100%;padding:18px;border:1px solid var(--b);border-radius:14px;cursor:zoom-in;box-shadow:0 6px 23px #1f446009;background:white}.paper button:hover{border-color:#9cb9f5}.paper button span{position:absolute;right:9px;bottom:9px;background:white;border:1px solid var(--b);padding:6px 10px;border-radius:50%}
+.paper figcaption{font-size:14px;color:var(--sub);margin:12px 0 36px}.paper figcaption b{color:var(--n);padding-right:10px}.notions{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}.notions .ico{color:var(--c);width:27px;height:27px}.notions h3{margin-top:12px;font-size:19px}h3+p{margin-top:8px}.notions p,.expl p{font-size:15px}
+.ink{background:#0f213b;color:white}.ink .eyebrow{color:#90b9ff}.ink p{color:#c3d2e7}.watch{display:grid;grid-template-columns:minmax(0,1fr) 225px;gap:24px;align-items:center}.watch video{aspect-ratio:16/9;max-height:73vh;border-radius:12px;background:#071425}
+#chapters{display:grid;gap:1px}#chapters button,.transcript p{display:flex;gap:16px;align-items:baseline;color:#cad8ec;text-align:left;border-radius:6px;font-size:14px;padding:7px 13px}#chapters button.here,#chapters button:hover{background:#264472;color:white}time,.transcript button{font-weight:700;font-size:13px;color:#97baf1;font-variant-numeric:tabular-nums}.here time{color:#76e1c9}
+details{border-block:1px solid var(--b);margin:30px 0}details[open]{padding-bottom:23px}summary{list-style:none;cursor:pointer;justify-content:space-between;font-size:16px;font-weight:700;gap:16px;padding:20px 0}summary::-webkit-details-marker{display:none}details[open] summary .ico{transform:rotate(180deg)}.transcript{border-color:#304462;margin:28px 0 0}.transcript summary{font-size:14px;font-weight:500;color:#cedeef}.transcript p{margin:0;padding:8px 0}.transcript button:hover{color:white}
+.duo,.split,.two,.expGrid,.heatWrap,.mapStrip{display:grid;gap:var(--gap);align-items:center;grid-template-columns:repeat(2,minmax(0,1fr))}.duo,.expGrid{grid-template-columns:minmax(0,1.22fr) minmax(0,1fr)}
+.tabs{gap:3px;border-radius:11px;padding:4px;background:#edf2f8;width:fit-content}.tabs button,.choices button{border-radius:8px;padding:7px 15px;line-height:1.6;font-size:14px;font-weight:600;color:var(--p)}.tabs .active{color:var(--c);background:white;box-shadow:0 1px 5px #1939661c}.tabs button:hover,.choices button:hover{color:var(--c)}.cloud .tabs,.scene .tabs{margin:auto}
+.cloud img{height:320px;object-fit:contain;margin:16px 0}.legend{gap:17px;font-size:12px;color:var(--p);font-weight:650;justify-content:center;flex-wrap:wrap}.legend span{gap:6px}.legend span:before{content:"";width:10px;height:10px;border-radius:3px;background:var(--k)}
+.depthRow{display:flex;gap:12px;text-align:center;color:var(--sub);font-size:13px;margin:15px 0 12px}.depthRow div{flex:1;min-width:0;transition:opacity .2s}.depthRow img{border-radius:6px}.depthRow b{display:block;margin-top:6px;color:var(--n)}.single .depthRow div+div{opacity:.31}.reading{font-weight:700;display:flex;align-items:baseline;gap:12px}.reading strong{font-size:49px;line-height:1.45;color:var(--c);letter-spacing:-.045em}.observation p,.split p{font-size:15px}.meta{font-size:12px;letter-spacing:.12em}.split{margin-top:42px;border-top:1px solid var(--b);padding-top:36px;grid-template-columns:1.25fr 1fr}.mapStrip{gap:9px}.mapStrip img{height:180px;object-fit:contain}.mapStrip figcaption{text-align:center;font-size:13px;color:var(--sub);font-weight:700}.link,.back{gap:8px;color:var(--c);font-size:15px;width:fit-content;font-weight:650}.link{margin-top:17px}.link:hover{text-decoration:underline}
+.example{background:white;border:1px solid var(--b);border-radius:18px;padding:28px 34px;margin-bottom:15px;box-shadow:0 10px 35px #18355806}.bar,.caption{justify-content:space-between;gap:15px}.bar small{color:var(--sub)}.example .duo{grid-template-columns:1fr 1fr;margin-top:25px;gap:36px}.scene img{height:252px;object-fit:contain;margin-bottom:10px}#sceneLabel{margin:10px auto 0;text-align:center}.small button{font-size:13px;padding:5px 12px}.decision{padding:5px 0}.decision h3{font-size:24px}.decision p,.copy{font-size:16px}.first{border-block:1px solid var(--b);margin:15px 0;padding:14px 0;gap:19px}.first small,.subcap{font-size:14px;color:var(--sub);flex-shrink:0}.first b{font-size:16px}.choices{gap:7px;margin:9px 0 14px;flex-wrap:wrap}.choices button{border:1px solid var(--b);font-size:13px;padding:8px 11px}.choices button.active{border-color:#92b6fa;color:var(--c);background:var(--ice)}#response{background:#eaf8f4;color:#006d5d;border-radius:8px;padding:13px;font-weight:600;font-size:15px}#response.stop{background:#fff4e7;color:#98430e}.note+h3{margin-top:31px}
+.policy{display:grid;grid-template-columns:1.14fr .95fr 1fr 1fr;gap:15px 6%;text-align:center;padding:8px 0 34px}.policy>div{position:relative;background:var(--bg);border-radius:12px;border:1px solid var(--b);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px 4px}.policy>div:not(.output):after{content:'→';position:absolute;left:100%;margin-left:14%;font-size:23px;color:#6a86ad}.policy>div:nth-child(1):after,.policy>div:nth-child(3):after{margin-left:11%}.policy small{color:var(--p);font-size:13px}.policy b,.policy span{font-weight:800}.policy small+b{margin-top:5px}.policy .encode{background:#f1f9f8;color:var(--t);border-color:#c7e9e3}.policy .join,.policy .output{grid-column:3;grid-row:1 / 3}.join .ico{margin:14px 0;color:var(--c)}.policy .output{grid-column:4;background:var(--n);color:white;border:none}.policy .output small{color:#bfd5fd}.output strong{font-size:48px;line-height:1.4}.expl,.mapStudy{align-items:start}.mapStudy{padding-top:12px}.caption{font-weight:800;font-size:15px}.caption span,#mapScale{font-size:12px;color:var(--sub);font-weight:600}.sm{display:inline-flex;margin:13px 12px 7px 0}.sm button{font-size:13px;padding:4px 10px}
+table{border-collapse:collapse;width:100%;margin:16px 0;text-align:left;font-size:14px;font-variant-numeric:tabular-nums}th,td{padding:10px 5px;border-bottom:1px solid var(--b)}.focus{color:var(--c);background:var(--ice)}.barLine{display:grid;align-items:center;grid-template-columns:165px 1fr 43px;gap:9px;font-size:13px;margin:15px 0;line-height:1.55}.barLine label{color:var(--p);font-weight:600}.barLine span{border-radius:4px;background:#edf2f8}.barLine i{height:10px;display:block;border-radius:4px;background:var(--c)}.barLine strong{text-align:right;font-size:15px}.barLine small{font-size:12px;color:var(--sub);font-weight:500;padding-left:3px}#mapBars .barLine{grid-template-columns:106px 1fr 92px;margin:11px 0}#funnel .barLine:last-child i{background:var(--t)}.take{font-size:15px;color:var(--p);margin-top:21px;background:var(--bg);border-left:3px solid #81a4e9;padding:14px 20px}.take b{margin-right:16px;color:var(--n)}.rise{display:grid;grid-template-columns:25% 1fr;align-items:center;gap:30px}.rise img{height:221px;object-fit:contain}.rise h3{margin-top:9px}
+.trials{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}.trials figure{border:1px solid var(--b);border-radius:12px;background:white;padding:10px 8px 15px;text-align:center;font-size:16px;font-weight:800}.trials img{height:150px;object-fit:contain;mix-blend-mode:multiply}.trials small,.crawlStats small{display:block;color:var(--sub);font-weight:500;font-size:13px}.trials .best{border-color:#7bc4b4}.best figcaption,.best small{color:var(--t)}.road{padding:0;margin:28px 0 0;list-style:none}.road li{padding:18px 0;border-top:1px solid var(--b);display:grid;grid-template-columns:60px 1fr 76px;gap:18px;align-items:start}.road b{font-size:19px;color:var(--c);font-weight:800}.road h3{font-size:18px}.road p{font-size:15px;margin-top:4px}.road span{background:#e2f4ef;color:var(--t);font-size:13px;font-weight:bold;text-align:center;border-radius:8px;padding:3px}.road li:nth-child(5) span{background:#e6ecf6;color:var(--p)}
+article{border-top:1px solid var(--b);padding:37px 0}article h3{font-size:24px}article>p{margin-bottom:25px}.expGrid video{margin:18px 0 11px;border-radius:9px;background:var(--n)}.expGrid{align-items:start}.expGrid .caption{margin:6px 0 13px}.bigline{display:flex;align-items:center;gap:20px;border-top:1px solid var(--b);padding-top:18px;margin-top:21px}.bigline strong{font-size:44px;color:var(--t);letter-spacing:-.05em}.bigline p{font-size:14px;line-height:1.8}.footnote{margin-top:17px}.heatWrap{grid-template-columns:minmax(0,2.55fr) minmax(0,1fr);align-items:center}.heatMap{min-width:0}
+#heat{display:grid;grid-template-columns:36px repeat(64,minmax(0,1fr));grid-auto-rows:18px;gap:2px;align-items:stretch;margin:20px 0 12px}
+#heat button{background:#dfe6ef;border-radius:2px}#heat button.pass{background:#1858d1}#heat button.extra{background:#10a188}#heat button.sel{outline:2px solid #ee9132;outline-offset:1px;z-index:1}#heat span,#heat small{font-size:10px;font-weight:700;color:var(--sub)}#heat small{text-align:center}#cellInfo{margin-top:15px;text-align:center;font-size:13px;color:var(--p);min-height:24px}.wait{border-radius:12px;padding:24px;background:#f4f8fe}.timer{color:var(--c);font-weight:700}.timer output{font-size:44px}#limit{accent-color:var(--c);width:100%;margin:0;cursor:pointer}.scale{display:flex;justify-content:space-between;font-size:11px;color:var(--sub)}.waitStat{padding:12px 0 0;margin-top:16px;border-top:1px solid var(--b);display:flex;gap:12px;align-items:center;font-size:15px}.waitStat b{font-size:26px}.waitStat small{color:var(--p)}
+#crawlChart svg{width:100%}.crawlStats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:13px 0}.crawlStats strong{font-size:22px;color:var(--c)}.next{border-top:1px solid var(--b);padding:44px 5% 0;text-align:center}.next h2{margin:10px 0 14px}.next p{max-width:855px;margin-inline:auto}
+footer{padding:36px 0;background:var(--bg)}footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px}footer strong{font-size:19px;font-weight:800;letter-spacing:-.04em}footer p,footer small{font-size:13px;color:var(--sub)}footer small a{text-decoration:underline;text-underline-offset:3px}.back{flex-shrink:0}
+.modal{overflow:hidden}dialog{border:0;border-radius:12px;color:var(--n);width:96vw;max-width:96vw;height:94dvh;max-height:94dvh;padding:0;overflow:hidden}dialog::backdrop{background:#0a1a30c9}.vbar{height:58px;padding:0 18px;border-bottom:1px solid var(--b);gap:10px}.vbar b{margin-right:auto;line-height:1.2}.vbar button{border-radius:7px;font-weight:700;border:1px solid var(--b);min-height:34px;min-width:34px;font-size:16px}.vbar #fit{font-size:13px;padding:5px 10px;white-space:nowrap}#pan{height:calc(100% - 58px);overflow:auto;display:flex;cursor:zoom-in;overscroll-behavior:contain}#pan.magnified{cursor:grab}#pan img{flex:none;align-self:flex-start;margin:auto;user-select:none}
+@media(max-width:990px){
+.top{gap:19px}nav{gap:15px;font-size:13px}.watch{grid-template-columns:minmax(0,1fr) 188px;gap:15px}#chapters button{padding:4px 9px;font-size:13px}.example{padding:22px}.example .duo{gap:22px}.cloud img{height:257px}.mapStrip img{height:140px}.barLine{grid-template-columns:144px 1fr 36px;font-size:12px;margin:11px 0}.bigline{gap:12px}.bigline strong{font-size:36px}.heatWrap{grid-template-columns:minmax(0,2.2fr) minmax(220px,1fr)}.wait{padding:17px}#heat{gap:1px}.trials img{height:125px}.sceneGrid span{font-size:13px}.two.mapStudy{grid-template-columns:1fr}.notions p{font-size:14px}
+}
+@media(max-width:820px){
+#menu{display:flex}nav{display:none}nav.show{position:absolute;top:100%;left:0;right:0;display:grid;gap:0;background:white;box-shadow:0 14px 22px #0c213215;font-size:15px;padding:9px 5% 16px}.show a{padding:9px 0}#full{margin-left:auto}.top{gap:10px;width:91%;height:58px}.lead{font-size:16px}.watch,.duo,.example .duo,.split,.two,.expGrid,.heatWrap{grid-template-columns:minmax(0,1fr)}#chapters{grid-template-columns:repeat(3,1fr);gap:6px}#chapters button{gap:9px;padding:7px 10px}.hero p{max-width:510px}.hero{padding-bottom:32px}.sceneGrid{gap:5px}.sceneGrid span{font-size:12px;gap:5px;line-height:1.4}.sceneGrid .ico{display:none}.cloud img{height:290px}.depthRow img{max-height:104px;object-fit:contain}.observation{border-top:1px solid var(--b);padding-top:26px}.notions{grid-template-columns:1fr;gap:20px}.notions a{padding-left:42px;position:relative}.notions .ico{position:absolute;top:1px;left:0}.notions h3{margin:0}.notions p{margin-top:4px;font-size:15px}.mapStrip img{height:176px}.scene img{height:225px}.trials img{height:100px}.policy{font-size:14px}.policy small{font-size:12px}.policy>div:not(.output):after{margin-left:10%}.rise{grid-template-columns:21% 1fr;gap:15px}.road li{grid-template-columns:40px 1fr 60px;gap:10px}.expGrid{gap:20px}.barLine{grid-template-columns:162px 1fr 36px;font-size:13px}.wait{padding:20px}.waitStat{display:inline-flex;margin-right:22px}.scope{font-size:13px}.heatMap .caption span{display:none}article h3{font-size:21px}
+}
+@media(max-width:560px){
+:root{font-size:15px}.wrap{width:90%}.top{gap:7px}.logo{font-size:18px}.tool{width:34px;height:34px}.hero{padding-top:36px}.hero p,.lead,.decision p,.copy{font-size:15px}.hero h2{max-width:15em;margin:auto;font-size:22px}.kicker{font-size:9px;gap:7px;letter-spacing:.09em}.hero p{text-align:left}.actions{gap:9px;margin:18px 0}.actions>*{padding:9px 12px;font-size:13px;gap:6px}.actions small{display:none}.sceneGrid img{height:102px}.sceneGrid span{font-size:11px;display:block;margin-top:4px}.sceneGrid b{display:block;margin:0 auto 5px;font-size:10px;width:18px;line-height:18px}.scope{text-align:left;margin-top:18px}section{padding:42px 0}h2{font-size:25px}h3{font-size:19px}.eyebrow{font-size:10px}.lead{margin-bottom:22px}.paper button{padding:5px;border-radius:7px}.paper button span{bottom:3px;right:3px;padding:2px 6px;font-size:12px}.paper figcaption{text-align:left;font-size:12px;margin-bottom:26px}
+#chapters{grid-template-columns:1fr 1fr;gap:3px}#chapters button{font-size:12px;gap:7px;padding:6px}time{font-size:12px}.transcript p{gap:10px}.cloud img{height:211px}.legend{gap:10px;font-size:11px}.mapStrip img{height:117px}.tabs button{font-size:13px;padding:7px 10px}.depthRow{gap:6px;font-size:12px}.bar{flex-wrap:wrap;gap:9px}.bar small{font-size:12px}.example{padding:15px}.example .duo{margin-top:12px}.scene img{height:182px}.scene p{font-size:12px}.decision h3{font-size:21px}.choices button{font-size:12px;padding:6px 9px}.choices{gap:6px}.first{gap:10px}.first b{font-size:14px}
+.policy{grid-template-columns:1fr 1fr;gap:12px 11%;font-size:13px}.policy>div{padding:11px}.policy>div:not(.output):after{font-size:18px;margin-left:7%}.policy .join{grid-row:3;grid-column:1}.policy .output{grid-row:3;grid-column:2}.policy .encode:after{display:none}.policy .join .ico{margin:5px}.rise{display:block}.rise img{height:140px;margin-bottom:10px}.trials{grid-template-columns:1fr 1fr;gap:8px}.trials figure{font-size:14px}.trials small{font-size:12px}.road li{grid-template-columns:30px 1fr;gap:6px}.road h3,.road b{font-size:16px}.road p{font-size:14px}.road span{grid-column:2;width:58px;font-size:11px}
+details summary{font-size:14px}.caption{font-size:14px}.caption span{font-size:11px}.barLine{grid-template-columns:144px 1fr 32px;font-size:12px}.barLine strong{font-size:13px}table{font-size:12px}th,td{padding:9px 3px}.waitStat{margin-right:10px;gap:7px}.waitStat b{font-size:21px}.waitStat small{font-size:11px}.heatMap{overflow:auto}#heat{grid-template-columns:25px repeat(64,minmax(0,1fr));grid-auto-rows:16px}.crawlStats{gap:4px}.crawlStats strong{font-size:18px}.crawlStats small{font-size:11px}.bigline strong{font-size:31px}.next{padding-inline:0;text-align:left}footer .wrap{display:grid}footer small,footer p{font-size:12px}.vbar{gap:4px;padding:0 7px}.vbar b{font-size:12px}.vbar #fit{padding:4px}.vbar button{min-width:30px}
+}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}
+@media print{header,.actions,#chapters,.transcript,.link,.back,.paper button span{display:none}.wrap{width:100%}section,.hero{padding:20px 0}figure,.policy,video,.duo,.trials,.rise,.two,.expGrid,.heatWrap,article,.paper,.watch{break-inside:avoid}.watch{display:block}.ink,.ink p,.ink .eyebrow{background:white;color:var(--n)}.watch video{width:62%;margin:auto}.paper img{max-height:65vh;object-fit:contain}body{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+
+#saveFilm{display:flex;align-items:center;gap:8px;color:#c7ddff;font-size:14px;margin-top:20px;width:fit-content}#saveFilm:hover{color:white}#saveFilm small{font-size:12px;color:#a9bddd}#saveFilm+.transcript{margin-top:14px}
+.hero h2 span{display:inline-block}.policy>div:not(.output):after{margin-left:0;left:100%;text-align:center;width:clamp(32px,5.4vw,66px)}
+@media(max-width:560px){.policy>div:not(.output):after{width:9.8vw}.hero h2 span{display:block}.hero h2{font-size:clamp(19px,5.55vw,23px)}.sceneGrid span{min-height:50px}.hero p{text-align:center}.hero p,.scope{text-wrap:pretty}}
+@media(max-height:790px) and (min-width:821px){#film{padding-top:40px}#film .lead{margin-bottom:20px}.watch video{max-height:60vh}#chapters button{padding-block:5px}}
+
+#film .lead{margin-bottom:19px}.langrow,.langselect{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.langrow{justify-content:space-between;margin:0 0 19px}.langrow small{font-size:13px;color:#b9cde8}.langselect{gap:3px;padding:4px;background:#213b5f;border-radius:12px}.langselect button{padding:6px 15px;color:#d0def9;border-radius:9px;font-size:14px;font-weight:bold}.langselect button.active{color:#102c50;background:#fff}.langselect button:not(.active):hover{background:#31547d;color:white}.langselect time{margin-left:6px;font-size:11px}.langselect button.active time{color:#3861aa}#words[lang="en"] span{font-size:15px;line-height:1.7}#chapters[lang="en"] button{font-weight:600}
+@media(max-width:560px){.langrow{gap:9px}.langselect button{padding:6px 10px}.langrow small{font-size:12px}.langselect time{margin-left:4px}.watch #chapters[lang="en"] button{font-size:11px}}
+@media (max-height:820px) and (min-width:821px){#film{padding-top:28px}#film .lead{margin:8px 0 14px}.langrow{margin-bottom:12px}.watch video{max-height:55vh}}
+.sceneGrid img{object-fit:contain}.sceneGrid button{align-self:start}.sceneGrid button:first-child img{transform:scale(1.04)}.sceneGrid button:first-child:hover img{transform:translateY(-5px) scale(1.04)}
+@media(max-width:1040px){.sceneGrid span{font-size:13px;gap:6px}.sceneGrid .ico{display:none}}
+@media(max-width:820px){.sceneGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}.sceneGrid img{height:clamp(128px,26vw,197px)}.sceneGrid span{margin:4px 0 0;min-height:0;display:flex;align-items:center;font-size:14px}.example .bar{flex-wrap:wrap}}
+@media(max-width:560px){.sceneGrid{gap:13px 5px}.sceneGrid img{height:clamp(105px,30vw,156px)}.sceneGrid span{font-size:11.5px;gap:4px}.sceneGrid b{display:inline-block;margin:0;min-width:20px}.example .bar .tabs{display:grid;grid-template-columns:repeat(2,1fr);width:100%}.example .bar .tabs button{min-height:35px}.example .bar{gap:10px}.hero{padding-bottom:26px}}
+@media(max-width:360px){.sceneGrid span{font-size:10px}}
+</style>
+<script type="text/plain" id="licenses">ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+Copyright 2018 The Manrope Project Authors (https://github.com/googlefonts/manrope)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+
+AgibotTech / agibot_x2_urdf · X2 Ultra 1.4.0
+木兰宽松许可证， 第2版
+
+2020年1月 http://license.coscl.org.cn/MulanPSL2
+
+您对"软件"的复制、使用、修改及分发受木兰宽松许可证，第2版（"本许可证"）的如下条款的约束：
+
+0. 定义
+
+"软件" 是指由"贡献"构成的许可在"本许可证"下的程序和相关文档的集合。
+
+"贡献" 是指由任一"贡献者"许可在"本许可证"下的受版权法保护的作品。
+
+"贡献者" 是指将受版权法保护的作品许可在"本许可证"下的自然人或"法人实体"。
+
+"法人实体" 是指提交贡献的机构及其"关联实体"。
+
+"关联实体" 是指，对"本许可证"下的行为方而言，控制、受控制或与其共同受控制的机构，此处的控制是指有受控方或共同受控方至少50%直接或间接的投票权、资金或其他有价证券。
+
+1. 授予版权许可
+
+每个"贡献者"根据"本许可证"授予您永久性的、全球性的、免费的、非独占的、不可撤销的版权许可，您可以复制、使用、修改、分发其"贡献"，不论修改与否。
+
+2. 授予专利许可
+
+每个"贡献者"根据"本许可证"授予您永久性的、全球性的、免费的、非独占的、不可撤销的（根据本条规定撤销除外）专利许可，供您制造、委托制造、使用、许诺销售、销售、进口其"贡献"或以其他方式转移其"贡献"。前述专利许可仅限于"贡献者"现在或将来拥有或控制的其"贡献"本身或其"贡献"与许可"贡献"时的"软件"结合而将必然会侵犯的专利权利要求，不包括对"贡献"的修改或包含"贡献"的其他结合。如果您或您的"关联实体"直接或间接地，就"软件"或其中的"贡献"对任何人发起专利侵权诉讼（包括反诉或交叉诉讼）或其他专利维权行动，指控其侵犯专利权，则"本许可证"授予您对"软件"的专利许可自您提起诉讼或发起维权行动之日终止。
+
+3. 无商标许可
+
+"本许可证"不提供对"贡献者"的商品名称、商标、服务标志或产品名称的商标许可，但您为满足第4条规定的声明义务而必须使用除外。
+
+4. 分发限制
+
+您可以在任何媒介中将"软件"以源程序形式或可执行形式重新分发，不论修改与否，但您必须向接收者提供"本许可证"的副本，并保留"软件"中的版权、商标、专利及免责声明。
+
+5. 免责声明与责任限制
+
+"软件"及其中的"贡献"在提供时不带任何明示或默示的担保。在任何情况下，"贡献者"或版权所有者不对任何人因使用"软件"或其中的"贡献"而引发的任何直接或间接损失承担责任，不论因何种原因导致或者基于何种法律理论，即使其曾被建议有此种损失的可能性。
+
+6. 语言
+
+"本许可证"以中英文双语表述，中英文版本具有同等法律效力。如果中英文版本存在任何冲突不一致，以中文版为准。
+
+条款结束
+
+---
+
+Mulan Permissive Software License, Version 2 (Mulan PSL v2)
+
+January 2020 http://license.coscl.org.cn/MulanPSL2
+
+Your reproduction, use, modification and distribution of the Software shall be subject to Mulan PSL v2 (this License) with the following terms and conditions:
+
+0. Definition
+
+Software means the program and related documents which are licensed under this License and comprise all Contribution(s).
+
+Contribution means the copyrightable work licensed by a particular Contributor under this License.
+
+Contributor means the Individual or Legal Entity who licenses its copyrightable work under this License.
+
+Legal Entity means the entity making a Contribution and all its Affiliates.
+
+Affiliates means entities that control, are controlled by, or are under common control with the acting entity under this License, 'control' means direct or indirect ownership of at least fifty percent (50%) of the voting power, capital or other securities of controlled or commonly controlled entity.
+
+1. Grant of Copyright License
+
+Subject to the terms and conditions of this License, each Contributor hereby grants to you a perpetual, worldwide, royalty-free, non-exclusive, irrevocable copyright license to reproduce, use, modify, or distribute its Contribution, with modification or not.
+
+2. Grant of Patent License
+
+Subject to the terms and conditions of this License, each Contributor hereby grants to you a perpetual, worldwide, royalty-free, non-exclusive, irrevocable (except for revocation under this Section) patent license to make, have made, use, offer for sale, sell, import or otherwise transfer its Contribution, where such patent license is only limited to the patent claims owned or controlled by such Contributor now or in future which will be necessarily infringed by its Contribution alone, or by combination of the Contribution with the Software to which the Contribution was contributed. The patent license shall not apply to any modification of the Contribution, and any other combination which includes the Contribution. If you or your Affiliates directly or indirectly institute patent litigation (including a cross claim or counterclaim in a litigation) or other patent enforcement activities against any individual or entity by alleging that the Software or any Contribution in it infringes patents, then any patent license granted to you under this License for the Software shall terminate as of the date such litigation or activity is filed or taken.
+
+3. No Trademark License
+
+No trademark license is granted to use the trade names, trademarks, service marks, or product names of Contributor, except as required to fulfill notice requirements in section 4.
+
+4. Distribution Restriction
+
+You may distribute the Software in any medium with or without modification, whether in source or executable forms, provided that you provide recipients with a copy of this License and retain copyright, patent, trademark and disclaimer statements in the Software.
+
+5. Disclaimer of Warranty and Limitation of Liability
+
+THE SOFTWARE AND CONTRIBUTION IN IT ARE PROVIDED WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED. IN NO EVENT SHALL ANY CONTRIBUTOR OR COPYRIGHT HOLDER BE LIABLE TO YOU FOR ANY DAMAGES, INCLUDING, BUT NOT LIMITED TO ANY DIRECT, OR INDIRECT, SPECIAL OR CONSEQUENTIAL DAMAGES ARISING FROM YOUR USE OR INABILITY TO USE THE SOFTWARE OR THE CONTRIBUTION IN IT, NO MATTER HOW IT'S CAUSED OR BASED ON WHICH LEGAL THEORY, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
+
+6. Language
+
+THIS LICENSE IS WRITTEN IN BOTH CHINESE AND ENGLISH, AND THE CHINESE VERSION AND ENGLISH VERSION SHALL HAVE THE SAME LEGAL EFFECT. IN THE CASE OF DIVERGENCE BETWEEN THE CHINESE AND ENGLISH VERSIONS, THE CHINESE VERSION SHALL PREVAIL.
+
+END OF THE TERMS AND CONDITIONS
+</script></head>
+<body>
+<header><div class="top">
+<a class="logo" href="#top" aria-label="Sense2Rise 首页"><svg viewBox="0 0 36 32" aria-hidden="true"><path fill="#245ce2" d="M1 26 15 3h9L10 26Z"/><path fill="#122946" d="m14 26 9-15 11 15h-9l-2-4-2 4z"/><circle fill="#0aa693" cx="30.5" cy="5.5" r="3.5"/></svg>Sense2Rise</a>
+<nav id="nav" aria-label="章节"><a href="#system">系统框架</a><a href="#film">视频</a><a href="#sense">主动感知</a><a href="#rua">RUA 决策</a><a href="#s0">运动控制</a><a href="#learn">训练</a><a href="#results">实验进度</a></nav>
+<button class="tool" id="full" aria-label="全屏展示" title="全屏展示"><svg aria-hidden="true" class="ico"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M8 3H5a2 2 0 0 0-2 2v3" />
+  <path d="M21 8V5a2 2 0 0 0-2-2h-3" />
+  <path d="M3 16v3a2 2 0 0 0 2 2h3" />
+  <path d="M16 21h3a2 2 0 0 0 2-2v-3" />
+</svg>
+</button>
+<button class="tool" id="menu" aria-label="展开目录" aria-controls="nav" aria-expanded="false"><svg aria-hidden="true" class="ico"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M4 5h16" />
+  <path d="M4 12h16" />
+  <path d="M4 19h16" />
+</svg>
+</button>
+</div><div id="read"></div></header>
+<main id="top">
+<div class="hero wrap">
+<div class="kicker"><i></i> AGIBOT X2 ULTRA <span></span> RESEARCH UPDATE &nbsp; 2026.12.20</div>
+<h1>Sense<span>2</span>Rise</h1>
+<h2>受限空间中的<span>人形机器人自主脱困与起身</span></h2>
+<p>当小臂既要撑住身体，又要带动相机观察，机器人怎样看清出口，选出下一步能做的动作？</p>
+<div class="actions"><button class="primary" data-start="0"><svg aria-hidden="true" class="ico"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" />
+</svg>
+ <span id="filmButton">播放流程讲解</span> <small></small></button><a href="#system"><svg aria-hidden="true" class="ico"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" />
+  <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />
+  <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" />
+</svg>
+ 查看系统框架</a></div>
+<div class="sceneGrid" aria-label="受困场景入口" lang="en">
+<button data-demo="0"><img data-asset="table" alt="AgiBot X2 lying prone under a table"><span><b>A</b> Under a table <svg aria-hidden="true" class="ico"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m7 7 10 10" />
+  <path d="M17 7v10H7" />
+</svg>
+</span></button>
+<button data-demo="1"><img data-asset="supine" alt="Supine robot pinned by a cushion and books"><span><b>B1</b> Pinned on the floor <svg aria-hidden="true" class="ico"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m7 7 10 10" />
+  <path d="M17 7v10H7" />
+</svg>
+</span></button>
+<button data-demo="2"><img data-asset="stairs" alt="Robot pinned by a suitcase while lying across the stairs"><span><b>B2</b> Pinned on stairs <svg aria-hidden="true" class="ico"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m7 7 10 10" />
+  <path d="M17 7v10H7" />
+</svg>
+</span></button>
+<button data-demo="3"><img data-asset="gap_end" alt="Robot wedged sideways between a sofa and a wall"><span><b>C</b> Wedged sideways <svg aria-hidden="true" class="ico"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m7 7 10 10" />
+  <path d="M17 7v10H7" />
+</svg>
+</span></button>
+</div>
+<div class="scope"><b>智元灵犀 X2 Ultra</b>　点击四个场景，比较脱困策略。场景为概念示意，实验数据与视频来自 G1 仿真。</div>
+</div>
+<section id="system"><div class="wrap">
+<div class="eyebrow">01 &nbsp; / &nbsp; SYSTEM ARCHITECTURE</div>
+<h2>先判断能做什么，再让全身协调执行</h2>
+<p class="lead">Sense2Rise 从已经受困的姿态开始。S1 根据机载观测、身体姿态和执行反馈，每次提议一项技能。管理器检查执行条件，S0 负责具体动作。机器人离开约束后，还要通过独立的起身检查。</p>
+<figure class="paper"><button data-zoom="fig" aria-label="放大英文系统框架图"><img data-asset="fig" alt="Sense2Rise system design, support-aware sensing and matched skill outcomes"><span><svg aria-hidden="true" class="ico"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="11" cy="11" r="8" />
+  <line x1="21" x2="16.65" y1="21" y2="16.65" />
+  <line x1="11" x2="11" y1="8" y2="14" />
+  <line x1="8" x2="14" y1="11" y2="11" />
+</svg>
+</span></button>
+<figcaption><b>Fig. 1</b> 灵犀 X2 概念示意　·　深度观测和转向样本来自 G1。火焰表示该阶段更新参数，雪花表示冻结。点击图片可放大查看。</figcaption></figure>
+<div class="notions">
+<a href="#sense"><svg aria-hidden="true" class="ico"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M3 7V5a2 2 0 0 1 2-2h2" />
+  <path d="M17 3h2a2 2 0 0 1 2 2v2" />
+  <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
+  <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
+  <circle cx="12" cy="12" r="1" />
+  <path d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0" />
+</svg>
+<h3>观察也要消耗支撑</h3><p>左臂离地取景之前，先确认右臂能够承重。收回左臂后，再检查能否恢复支撑。</p></a>
+<a href="#rua"><svg aria-hidden="true" class="ico"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 13h4" />
+  <path d="M12 18h6a2 2 0 0 1 2 2v1" />
+  <path d="M12 8h8" />
+  <path d="M12 9a4.17 4.17 0 0 1-3 4" />
+  <path d="M16 8V5a2 2 0 0 1 2-2" />
+  <path d="M6 18a4 4 0 0 1-2-7.465" />
+  <path d="M6.004 5.125a4 4 0 0 0-2.526 5.77" />
+  <path d="M6.294 6.294A3 3 0 1 1 12 5v13a4 4 0 1 1-7.967-.518" />
+  <circle cx="16" cy="13" r=".5" fill="currentColor" />
+  <circle cx="18" cy="3" r=".5" fill="currentColor" />
+  <circle cx="20" cy="21" r=".5" fill="currentColor" />
+  <circle cx="20" cy="8" r=".5" fill="currentColor" />
+</svg>
+<h3>决策随反馈改变</h3><p>同样是桌下俯卧，看到空隙和看到挡路的桌腿，应当触发不同的下一步。</p></a>
+<a href="#learn"><svg aria-hidden="true" class="ico"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 6a9 9 0 0 0-9 9V3" />
+  <circle cx="18" cy="6" r="3" />
+  <circle cx="6" cy="18" r="3" />
+</svg>
+<h3>用执行结果训练选择</h3><p>从同一个姿态尝试不同动作，比较接触、停稳和下一项技能能否接上。</p></a>
+</div></div></section>
+<section id="film" class="ink"><div class="wrap">
+<div class="eyebrow">02 &nbsp; / &nbsp; NARRATED WALKTHROUGH</div>
+<h2>从桌下观察到站稳，完整流程怎样运转？</h2>
+<p class="lead">视频沿用 G1 的独立仿真回放与原始流程动画。灵犀 X2 的实际控制接口、技能迁移和完整脱困仍待验证。</p>
+<div class="langrow"><div class="langselect" role="group" aria-label="选择视频语言"><button data-lang="zh">中文 <time>03:34</time></button><button data-lang="en" lang="en">English <time>03:22</time></button></div><small id="filmNote" aria-live="polite"></small></div>
+<div class="watch"><video controls playsinline id="workflow" preload="metadata" aria-label="Sense2Rise 项目流程讲解"></video><div id="chapters" aria-label="视频章节"></div></div>
+<a id="saveFilm" download="Sense2Rise-Workflow-ZH.mp4"><svg aria-hidden="true" class="ico"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 5v14" />
+  <path d="m19 12-7 7-7-7" />
+</svg>
+ <span id="filmSaveLabel">保存中文版视频</span> <small>MP4 · 1080p</small></a><details class="transcript"><summary><span id="textLabel">阅读中文讲解稿</span> <svg aria-hidden="true" class="ico"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m6 9 6 6 6-6" />
+</svg>
+</summary><div id="words"></div></details>
+</div></section>
+<section id="sense"><div class="wrap">
+<div class="eyebrow">03 &nbsp; / &nbsp; ONBOARD PERCEPTION</div>
+<h2>小臂相机能看到躯干视角遗漏的桌底</h2>
+<p class="lead">以下为 G1 仿真记录。切换同一时刻的相机组合。三路深度先按相机位姿投到同一坐标系，再写入局部地图。虚线勾出桌体供读图参考，机器人没有观测到的区域仍然未知。</p>
+<div class="perception duo">
+<div class="cloud"><div class="tabs"><button data-view="0">仅躯干</button><button data-view="1">躯干与双小臂</button></div>
+<img id="pointCloud" alt="同帧点云重建"><div class="legend" lang="en"><span style="--k:#0a9a8b">Floor</span><span style="--k:#f49a1d">Overhead</span><span style="--k:#dc506a">Other hits</span><span style="--k:#4265cf">Camera</span></div>
+</div>
+<div class="observation">
+<div class="meta">ENV 03 &nbsp; / &nbsp; FRAME 0 &nbsp; · &nbsp; 64 × 36 DEPTH</div>
+<div class="depthRow" lang="en"><div><img data-asset="depth" alt="Torso depth"><b>Torso</b>0 cells</div><div><img data-asset="left_wrist_depth" alt="Left depth"><b>Left forearm</b>83 cells</div><div><img data-asset="right_wrist_depth" alt="Right depth"><b>Right forearm</b>24 cells</div></div>
+<div class="reading"><strong id="cells">107</strong> 个上方有效栅格</div><p id="cellNote" aria-live="polite"></p>
+<p>在 1,600 帧记录中，1,014 帧同时观测到地面与上方。这个比例描述相机覆盖情况，脱困成功率需要另行评测。</p>
+</div></div>
+<div class="split"><div><h3>怎样保留一次补看的信息？</h3><p>地图覆盖 3.2 m × 3.2 m，每格 5 cm。六个通道分别记录地面高度、上方障碍物下表面高度、低处障碍、地面和上方的观测有效性，以及高处非顶面障碍。</p>
+<p>同帧融合已经有仿真记录。接下来要验证短时记忆，让小臂收回后，刚看到的桌腿仍能影响选路。还要测试姿态估计误差和旧观测失效的影响。</p>
+<button class="link" data-zoom="sense"><svg aria-hidden="true" class="ico"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="11" cy="11" r="8" />
+  <line x1="21" x2="16.65" y1="21" y2="16.65" />
+  <line x1="11" x2="11" y1="8" y2="14" />
+  <line x1="8" x2="14" y1="11" y2="11" />
+</svg>
+ 查看英文感知框架图</button></div>
+<div class="mapStrip" lang="en"><figure><img data-asset="stack" alt="Layered local geometry"><figcaption>Map layers</figcaption></figure><figure><img data-asset="measured" alt="Observed local geometry"><figcaption>Observed cells</figcaption></figure></div></div>
+</div></section>
+<section id="rua" class="wash"><div class="wrap">
+<div class="eyebrow">04 &nbsp; / &nbsp; S1 · QWEN-VL &amp; RUA</div>
+<h2>姿态和反馈如何改变下一步选择？</h2>
+<p class="lead">S1 里的几何工具负责建图和查询。一个 Qwen-VL 读取机载图像、局部净空、当前支撑和动作记录，在可用技能中作出选择。RUA 把技能提议、核验、执行和反馈连成循环。</p>
+<div class="example"><div class="bar"><div class="tabs"><button data-case="0">桌下受困</button><button data-case="1">仰卧受压</button><button data-case="2">楼梯受压</button><button data-case="3">窄缝侧倾</button></div><small>设计示例 · 尚未接入模型</small></div>
+<div class="duo"><div class="scene"><img id="sceneImg" alt="受困场景示意"><div class="tabs small" id="variants"><button data-var="0">原桌</button><button data-var="1">纸箱挡路</button><button data-var="2">椅子挡路</button></div><p id="sceneLabel"></p></div>
+<div class="decision"><h3 id="sceneQuestion"></h3><p id="pose"></p>
+<div class="first"><small>技能提议</small><b id="proposal"></b></div>
+<div class="subcap">切换执行反馈</div><div class="choices"><button data-evidence="0"></button><button data-evidence="1"></button></div>
+<div id="response" aria-live="polite"></div></div></div></div>
+<p class="note">示意图采用外部视角，部署方案只用机载信息。桌下的纸箱和椅子按固定障碍处理。受压场景还需验证物体可动性、支撑和手臂回收空间，楼梯场景另需评估滑落风险。</p>
+<h3>什么时候重新调用 Qwen？</h3>
+<p class="copy">初次受困、补看完成、技能结束、碰撞风险上升或位移不足时，上层重新选动作。管理器独立核验支撑、净空和动作边界。没有合适技能时，系统可以保持姿态、请求补看或停止尝试。高频控制无需等待大模型逐帧回复。</p>
+</div></section>
+<section id="s0"><div class="wrap">
+<div class="eyebrow">05 &nbsp; / &nbsp; S0 · WHOLE-BODY CONTROL</div>
+<h2>G1 基线如何输出 29 个关节目标？</h2>
+<p class="lead">S0 的目标是用一个共享策略完成观察、转向和爬行。PPO 在仿真中训练策略，部署时动作网络每秒运行 50 次。图中维度对应 G1 的 S0-C 基线。迁移到灵犀 X2 时需要重新适配关节和传感器。</p>
+<div class="policy" lang="en"><div><b>Body history</b><small>5 × 96</small><b>Skill command</b><small>7 values</small></div><div class="encode"><span>MLP</span><small>64 features</small></div>
+<div><b>Local map</b><small>6 × 64 × 64</small></div><div class="encode"><span>CNN</span><small>2,048 features</small></div>
+<div class="join"><b>Fused features</b><small>2,112 values</small><svg aria-hidden="true" class="ico"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 5v14" />
+  <path d="m19 12-7 7-7-7" />
+</svg>
+<b>Actor</b><small>PPO training</small></div>
+<div class="output"><b>Joint targets</b><strong>29</strong><small>50 Hz</small></div></div>
+<div class="two expl"><div><h3>指令描述目标</h3><p>七个数编码剩余角度的正弦和余弦、目标速度、剩余距离，以及观察、转向和爬行三个模式标记。支撑保持可用零角转向和支撑状态表达。</p></div>
+<div><h3>控制器落实动作</h3><p>本体历史和指令由 MLP 编码，地图由 CNN 提取空间特征。两路拼接后，动作网络输出关节目标。转向达到指定角度，还要把支撑和速度调整到下一项技能可以接手的状态。</p></div></div>
+<details><summary>底层需要完整地图吗？查看推理耗时与地图输入对照 <svg aria-hidden="true" class="ico"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m6 9 6 6 6-6" />
+</svg>
+</summary><div class="mapStudy two">
+<div><div class="caption">Median inference time (ms) <span>Batch size 1</span></div>
+<table><thead><tr><th>Policy</th><th>Geometry</th><th>Params</th><th>CPU</th><th>GPU</th></tr></thead>
+<tbody><tr><th>S0-A</th><td>None</td><td>130k</td><td>0.041</td><td>0.219</td></tr>
+<tr><th>S0-B</th><td>12 values</td><td>132k</td><td>0.040</td><td>0.215</td></tr>
+<tr class="focus"><th>S0-C</th><td>Full map</td><td>671k</td><td>0.373</td><td>0.454</td></tr></tbody></table>
+<p class="muted">单位为 ms。A、B 仅为计时原型，C 已训练。计时不含采集、建图与通信。</p></div>
+<div><div class="caption">Map input intervention <span>Policy 700 / n = 768</span></div><div class="tabs sm" id="mapTabs"><button data-metric="1">严格复撑</button><button data-metric="0">转向到位</button></div><span id="mapScale"></span><div id="mapBars"></div></div>
+</div>
+<div class="take"><b>下一项对照</b>分别训练 A、B、C，再比较接触、复撑与爬行交接。当前的输入干预只能检验同一策略对地图的敏感性。</div>
+</details>
+<div class="rise"><img data-asset="rise" alt="AgiBot X2 standing upright"><div><div class="meta">RECOVERY &nbsp; / &nbsp; FROZEN AMP</div>
+<h3>什么时候能站起来？</h3><p>设计上，全身净空、稳定支撑且无家具接触持续 1 秒后，才允许切换到独立的 AMP 起身策略。最终验收要求连续站稳 2 秒。</p>
+<p>G1 桌外独立测试中，16 次都获准起身，只有 1 次曾持续站稳 2 秒，最后 2 秒达标的有 0 次。起身后的稳定性还需要改进。</p></div></div>
+</div></section>
+<section id="learn" class="wash"><div class="wrap">
+<div class="eyebrow">06 &nbsp; / &nbsp; LEARNING FROM EXECUTION</div>
+<h2>让 Qwen 学会比较同一起点的不同选择</h2>
+<p class="lead">下面三条指令从同一个姿态出发，都转到了目标角度。只有左转 45° 通过了两秒复撑检查。右转 60° 的问题发生在运动中，只看结束姿态就会漏掉这次接触。</p>
+<div class="trials" lang="en">
+<figure><img data-asset="turn_start" alt="Start 02"><figcaption>Start 02<small>Same initial state</small></figcaption></figure>
+<figure><img data-asset="turn15" alt="Left 15 degrees"><figcaption>Left 15°<small>Unsteady at 2 s</small></figcaption></figure>
+<figure class="best"><img data-asset="turn45" alt="Left 45 degrees"><figcaption>Left 45°<small>Passed at 2 s</small></figcaption></figure>
+<figure><img data-asset="turn60" alt="Right 60 degrees"><figcaption>Right 60°<small>Furniture contact</small></figcaption></figure>
+</div>
+<p class="note">G1 原桌仿真 · 理想地图 · 策略 700 · 开发起点 02。图中为到位后 2 秒的姿态，训练标签来自整段记录。</p>
+<ol class="road">
+<li><b>P1</b><div><h3>先把技能练到可以连续交接</h3><p>地图课程拟从理想地图过渡到遮挡地图，再换成深度观测图。训练支撑、转向和定距爬行，重点检查复撑与制动。比较三种底层输入，让动作误差与上层选路误差可以分开测量。</p></div><span>进行中</span></li>
+<li><b>P2</b><div><h3>用仿真参考规划检验技能组合</h3><p>从同一初态尝试不同动作序列，区分缺少可用技能、执行失败和上层选错路线。</p></div></li>
+<li><b>P3</b><div><h3>验证主动观察和短期记忆</h3><p>依次比较固定视角、换臂取景和跨帧融合，同时衡量新增可见空间与失去支撑的代价。</p></div></li>
+<li><b>P4</b><div><h3>固定 S0，用执行结果监督微调 Qwen-VL</h3><p>按同一初态采样多条分支，记录接触、稳定、交接和最终站稳。拟用 LoRA 学习约束识别、动作比较和技能调用。未来结果只作监督，模型输入限于当时可见的信息。</p></div></li>
+<li><b>P5</b><div><h3>按需要引入 GRPO</h3><p>当底层技能可靠、各条路线有可区分的回报，且选路仍限制表现时，冻结 S0，只优化上层多步决策。</p></div><span>可选</span></li>
+<li><b>P6</b><div><h3>扩展环境与实机验证</h3><p>先测试未见过的桌型和障碍布局，再逐步加入可推物体、仰卧受压、楼梯受压与侧倾窄缝，最终验证机载感知和控制延迟。</p></div></li>
+</ol><button class="link" data-zoom="train"><svg aria-hidden="true" class="ico"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="11" cy="11" r="8" />
+  <line x1="21" x2="16.65" y1="21" y2="16.65" />
+  <line x1="11" x2="11" y1="8" y2="14" />
+  <line x1="8" x2="14" y1="11" y2="11" />
+</svg>
+ 查看英文训练框架图</button>
+</div></section>
+<section id="results"><div class="wrap">
+<div class="eyebrow">07 &nbsp; / &nbsp; G1 SIMULATION RESULTS</div>
+<h2>当前瓶颈是让两个动作接得上</h2>
+<p class="lead">现阶段单项技能的结果说明，转到目标角度不代表已经恢复支撑，爬过目标区域也不代表能在指定位置停下。以下测试分别评估这两处误差。</p>
+<article><h3>转向后，多少次能重新稳住？</h3>
+<p>原桌、理想地图、转向策略 700。64 个开发起点，每个起点执行 12 条指令。这些起点参与过模型选择，结果仅用于诊断当前技能。</p>
+<div class="expGrid">
+<div><div class="tabs" id="turnTabs"><button data-replay="pass">通过样本</button><button data-replay="fail">失败样本</button></div>
+<video id="turnVid" preload="metadata" controls playsinline muted aria-label="转向策略仿真对比"></video><div class="videoCaption" id="turnCap"></div></div>
+<div><div class="caption">Cumulative criteria <span>Commands retained</span></div><div id="funnel"></div>
+<div class="bigline"><strong>10.4%</strong><p>80 条指令通过原协议。<br>能否接上爬行，还需在线测试。</p></div></div></div>
+<div class="footnote">首段限时 4 秒。到位后再检查 2 秒，要求末秒持续满足朝向、支撑与静稳条件，且从发令起无家具接触。</div>
+</article>
+<article id="wait"><h3>把等待上限从 2 秒改到 4 秒，哪些起点受益？</h3>
+<p>拖动滑块，查看同一批轨迹在不同等待上限下的通过情况。每格代表一条指令，横轴为起点，纵轴为转向角。选择一个格子可查看对应记录。</p>
+<div class="heatWrap">
+<div class="heatMap"><div class="caption">Turn × starting pose <span>64 starts / 12 angles</span></div>
+<div id="heat"></div><div class="legend"><span style="--k:#1858d1">Pass at 2 s</span><span style="--k:#10a188">Additional pass</span><span style="--k:#dfe6ef">No pass</span></div>
+<div id="cellInfo" aria-live="polite"></div></div>
+<div class="wait"><div class="caption">等待上限 <span>离线重计</span></div><div class="timer"><output id="seconds">4.0</output> s</div>
+<input id="limit" aria-label="复撑等待上限（秒）" type="range" min="2" max="4" value="4" step=".5"><div class="scale"><span>2 s</span><span>2.5</span><span>3</span><span>3.5</span><span>4 s</span></div>
+<div class="waitStat"><b id="nPass"></b><small>通过指令 / 768</small></div><div class="waitStat"><b id="nStarts"></b><small>至少一条通过的起点 / 64</small></div></div>
+</div>
+<div class="take"><b>从 2 秒延至 4 秒</b>新增 76 条通过指令，但只多覆盖 3 个起点。重计没有改变控制器，也没有实际下发爬行指令。</div>
+</article>
+<article id="crawl"><h3>爬行经过目标区，为什么还不达标？</h3>
+<p>原桌、共享策略 3191。该组测试与上面的转向测试使用不同策略。每种距离分别测试 64 次，切换前爬距离可比较视频和分布。绿色阴影为目标区，每个蓝点代表一次试验。</p>
+<div class="expGrid">
+<div><div class="tabs" id="crawlTabs"><button data-crawl="25">前爬 25 cm</button><button data-crawl="40">前爬 40 cm</button></div>
+<video id="crawlVid" controls muted playsinline preload="metadata" aria-label="定距爬行仿真回放"></video>
+<div class="videoCaption">原速回放 · 样本 00　/　俯视镜头隐藏桌板，便于观察机器人和桌腿。</div></div>
+<div><div class="caption">Travel at segment end <span>64 trials / cm</span></div><div id="crawlChart"></div>
+<div class="crawlStats"><div><strong id="nReached"></strong><small>经过目标区</small></div><div><strong id="nStopped"></strong><small>严格完成</small></div><div><strong id="travel"></strong><small>前进距离中位数</small></div></div>
+<p class="muted" id="crawlExplain"></p></div></div>
+<div class="take"><b>控制器改进</b>按剩余距离降低目标速度，加入提前制动与复撑奖励，单独统计超调距离、停稳和后续技能交接。</div>
+</article>
+<div class="next" id="next"><div class="meta">NEXT EXPERIMENT</div>
+<h2>下一步，让机器人转完直接接着爬</h2>
+<p>保留转向结束时的姿态、动量和观测历史，不重置机器人，接着前爬 25 cm。用相同的起点、指令和总时限，比较固定等待 2 秒与 2–4 秒内满足条件即交接。</p>
+<p>以全部 768 条指令为分母，分别报告交接、停稳、家具接触和起点覆盖。完成这项验证后，再接入主动观察和 Qwen 自主选路。</p></div>
+</div></section>
+</main>
+<footer><div class="wrap"><div><strong>Sense2Rise</strong><p>智元灵犀 X2 概念版　·　G1 仿真进度 2026.12.20　/　系统图 v3.4 · 感知与训练图 v3.2</p>
+<p>机器人模型来自 <a href="https://github.com/AgibotTech/agibot_x2_urdf/tree/575cc6b988f976c23550e0db85aa1e5475d3652d/X2_URDF-v1.4.0" target="_blank" rel="noopener noreferrer">智元官方 X2 Ultra · OmniHand</a>，按 Mulan PSL v2 授权。受困姿态与小臂相机为本项目示意设计。</p><small>页面设计参考 <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank" rel="noopener noreferrer">Academic Project Page Template</a>　图标 <a href="https://github.com/lucide-icons/lucide" target="_blank" rel="noopener noreferrer">Lucide</a>　英文字体 Manrope</small></div>
+<a href="#top" class="back">回到顶部 <svg aria-hidden="true" class="ico"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m5 12 7-7 7 7" />
+  <path d="M12 19V5" />
+</svg>
+</a></div></footer>
+<dialog id="viewer" aria-labelledby="viewTitle"><div class="vbar"><b id="viewTitle"></b><button data-size="-1" aria-label="缩小">−</button><button id="fit">适应窗口</button><button data-size="1" aria-label="放大">＋</button><button id="close" aria-label="关闭"><svg aria-hidden="true" class="ico"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+</svg>
+</button></div><div id="pan"><img id="enlarged" alt="英文框架图放大版"></div></dialog>
+<noscript>请启用 JavaScript 查看内嵌图片和视频。</noscript>
+<script>const D={"assets":{"table":"media/x2_table.png","blocked_box":"media/x2_blocked_box.png","blocked_chair":"media/x2_blocked_chair.png","gap_end":"media/x2_gap_end.png","rise":"media/x2_rise.png","supine":"media/x2_supine.png","stairs":"media/x2_stairs.png","cloud":"media/cloud.png","torso":"media/torso.png","stack":"media/stack.png","measured":"media/measured.png","depth":"media/depth.png","left_wrist_depth":"media/left_wrist_depth.png","right_wrist_depth":"media/right_wrist_depth.png","turn_start":"media/turn_start.png","turn15":"media/turn15.png","turn45":"media/turn45.png","turn60":"media/turn60.png","fig":"media/Sense2Rise-system.svg","train":"media/Sense2Rise-training.svg","sense":"media/Sense2Rise-sensing.svg"},"video":{"pass":["media/pass.jpg","media/pass.mp4"],"fail":["media/fail.jpg","media/fail.mp4"],"c25":["media/c25.jpg","media/c25.mp4"],"c40":["media/c40.jpg","media/c40.mp4"]},"turns":[[0,90,1,0.0,54,2176],[0,75,1,0.0,54,1792],[0,60,1,0.0,54,1408],[0,45,1,0.0,54,1024],[0,30,1,0.0,54,640],[0,15,1,0.0,54,256],[0,-15,1,0.0,54,448],[0,-30,1,0.0,54,832],[0,-45,1,0.0,54,1216],[0,-60,1,0.0,54,1600],[0,-75,1,0.0,54,1984],[0,-90,1,0.0,54,2368],[1,90,0,0.0,62,2177],[1,75,0,0.0,62,1793],[1,60,0,0.0,62,1409],[1,45,0,0.0,62,1025],[1,30,0,0.0,62,641],[1,15,0,0.0,62,257],[1,-15,3,0.0,62,449],[1,-30,0,0.0,62,833],[1,-45,3,0.0,62,1217],[1,-60,0,0.0,62,1601],[1,-75,0,0.0,62,1985],[1,-90,0,0.0,62,2369],[2,90,4,2.06,19,2178],[2,75,5,2.0,19,1794],[2,60,5,2.0,19,1410],[2,45,5,2.0,19,1026],[2,30,5,2.0,19,642],[2,15,4,2.02,19,258],[2,-15,2,0.0,19,450],[2,-30,5,2.0,19,834],[2,-45,5,2.0,19,1218],[2,-60,1,0.0,19,1602],[2,-75,1,0.0,19,1986],[2,-90,1,0.0,19,2370],[3,90,5,2.0,54,2179],[3,75,5,2.0,54,1795],[3,60,5,2.0,54,1411],[3,45,5,2.0,54,1027],[3,30,4,2.04,54,643],[3,15,4,2.74,54,259],[3,-15,5,2.0,54,451],[3,-30,4,0.0,54,835],[3,-45,4,2.08,54,1219],[3,-60,3,0.0,54,1603],[3,-75,3,0.0,54,1987],[3,-90,3,0.0,54,2371],[4,90,1,0.0,49,2180],[4,75,0,0.0,49,1796],[4,60,5,2.0,49,1412],[4,45,5,2.0,49,1028],[4,30,2,0.0,49,644],[4,15,4,2.8,49,260],[4,-15,2,0.0,49,452],[4,-30,1,0.0,49,836],[4,-45,1,0.0,49,1220],[4,-60,2,0.0,49,1604],[4,-75,3,0.0,49,1988],[4,-90,4,0.0,49,2372],[5,90,0,0.0,68,2181],[5,75,0,0.0,68,1797],[5,60,0,0.0,68,1413],[5,45,0,0.0,68,1029],[5,30,0,0.0,68,645],[5,15,0,0.0,68,261],[5,-15,3,0.0,68,453],[5,-30,0,0.0,68,837],[5,-45,3,0.0,68,1221],[5,-60,0,0.0,68,1605],[5,-75,0,0.0,68,1989],[5,-90,0,0.0,68,2373],[6,90,5,2.0,35,2182],[6,75,3,2.02,35,1798],[6,60,4,2.04,35,1414],[6,45,5,2.0,35,1030],[6,30,5,2.0,35,646],[6,15,4,2.7,35,262],[6,-15,5,2.0,35,454],[6,-30,4,2.58,35,838],[6,-45,5,2.0,35,1222],[6,-60,4,2.54,35,1606],[6,-75,3,0.0,35,1990],[6,-90,3,0.0,35,2374],[7,90,0,0.0,81,2183],[7,75,0,0.0,81,1799],[7,60,0,0.0,81,1415],[7,45,0,0.0,81,1031],[7,30,0,0.0,81,647],[7,15,0,0.0,81,263],[7,-15,3,2.1,81,455],[7,-30,0,0.0,81,839],[7,-45,3,0.0,81,1223],[7,-60,0,0.0,81,1607],[7,-75,3,0.0,81,1991],[7,-90,0,0.0,81,2375],[8,90,5,2.0,49,2184],[8,75,3,3.06,49,1800],[8,60,4,2.12,49,1416],[8,45,5,2.0,49,1032],[8,30,4,2.06,49,648],[8,15,4,2.78,49,264],[8,-15,3,0.0,49,456],[8,-30,5,2.0,49,840],[8,-45,5,2.0,49,1224],[8,-60,4,2.56,49,1608],[8,-75,4,2.68,49,1992],[8,-90,4,0.0,49,2376],[9,90,1,0.0,27,2185],[9,75,2,0.0,27,1801],[9,60,5,2.0,27,1417],[9,45,5,2.0,27,1033],[9,30,5,2.0,27,649],[9,15,4,2.58,27,265],[9,-15,0,0.0,27,457],[9,-30,0,0.0,27,841],[9,-45,1,0.0,27,1225],[9,-60,1,0.0,27,1609],[9,-75,1,0.0,27,1993],[9,-90,1,0.0,27,2377],[10,90,0,0.0,74,2186],[10,75,0,0.0,74,1802],[10,60,0,0.0,74,1418],[10,45,0,0.0,74,1034],[10,30,0,0.0,74,650],[10,15,0,0.0,74,266],[10,-15,0,0.0,74,458],[10,-30,0,0.0,74,842],[10,-45,0,0.0,74,1226],[10,-60,0,0.0,74,1610],[10,-75,0,0.0,74,1994],[10,-90,0,0.0,74,2378],[11,90,4,2.04,49,2187],[11,75,4,2.02,49,1803],[11,60,4,3.1,49,1419],[11,45,5,2.0,49,1035],[11,30,4,2.06,49,651],[11,15,4,2.74,49,267],[11,-15,5,2.0,49,459],[11,-30,4,2.54,49,843],[11,-45,5,2.0,49,1227],[11,-60,4,2.72,49,1611],[11,-75,4,0.0,49,1995],[11,-90,4,0.0,49,2379],[12,90,0,0.0,101,2188],[12,75,0,0.0,101,1804],[12,60,0,0.0,101,1420],[12,45,0,0.0,101,1036],[12,30,0,0.0,101,652],[12,15,0,0.0,101,268],[12,-15,0,0.0,101,460],[12,-30,0,0.0,101,844],[12,-45,0,0.0,101,1228],[12,-60,0,0.0,101,1612],[12,-75,0,0.0,101,1996],[12,-90,0,0.0,101,2380],[13,90,4,2.08,42,2189],[13,75,5,2.0,42,1805],[13,60,4,2.1,42,1421],[13,45,4,2.06,42,1037],[13,30,5,2.0,42,653],[13,15,4,2.18,42,269],[13,-15,5,2.0,42,461],[13,-30,4,2.14,42,845],[13,-45,4,2.42,42,1229],[13,-60,4,2.52,42,1613],[13,-75,3,0.0,42,1997],[13,-90,3,0.0,42,2381],[14,90,0,0.0,48,2190],[14,75,0,0.0,48,1806],[14,60,0,0.0,48,1422],[14,45,0,0.0,48,1038],[14,30,2,0.0,48,654],[14,15,4,0.0,48,270],[14,-15,0,0.0,48,462],[14,-30,1,0.0,48,846],[14,-45,1,0.0,48,1230],[14,-60,1,0.0,48,1614],[14,-75,0,0.0,48,1998],[14,-90,1,0.0,48,2382],[15,90,0,0.0,55,2191],[15,75,0,0.0,55,1807],[15,60,0,0.0,55,1423],[15,45,0,0.0,55,1039],[15,30,2,0.0,55,655],[15,15,0,0.0,55,271],[15,-15,0,0.0,55,463],[15,-30,0,0.0,55,847],[15,-45,1,0.0,55,1231],[15,-60,1,0.0,55,1615],[15,-75,0,0.0,55,1999],[15,-90,1,0.0,55,2383],[16,90,0,0.0,89,2192],[16,75,0,0.0,89,1808],[16,60,0,0.0,89,1424],[16,45,0,0.0,89,1040],[16,30,0,0.0,89,656],[16,15,0,0.0,89,272],[16,-15,0,0.0,89,464],[16,-30,0,0.0,89,848],[16,-45,3,0.0,89,1232],[16,-60,0,0.0,89,1616],[16,-75,0,0.0,89,2000],[16,-90,0,0.0,89,2384],[17,90,0,0.0,81,2193],[17,75,0,0.0,81,1809],[17,60,0,0.0,81,1425],[17,45,0,0.0,81,1041],[17,30,0,0.0,81,657],[17,15,0,0.0,81,273],[17,-15,0,0.0,81,465],[17,-30,0,0.0,81,849],[17,-45,0,0.0,81,1233],[17,-60,0,0.0,81,1617],[17,-75,0,0.0,81,2001],[17,-90,0,0.0,81,2385],[18,90,1,0.0,48,2194],[18,75,1,0.0,48,1810],[18,60,1,0.0,48,1426],[18,45,1,0.0,48,1042],[18,30,1,0.0,48,658],[18,15,1,0.0,48,274],[18,-15,1,0.0,48,466],[18,-30,1,0.0,48,850],[18,-45,1,0.0,48,1234],[18,-60,1,0.0,48,1618],[18,-75,0,0.0,48,2002],[18,-90,0,0.0,48,2386],[19,90,0,0.0,99,2195],[19,75,0,0.0,99,1811],[19,60,0,0.0,99,1427],[19,45,0,0.0,99,1043],[19,30,0,0.0,99,659],[19,15,0,0.0,99,275],[19,-15,0,0.0,99,467],[19,-30,0,0.0,99,851],[19,-45,0,0.0,99,1235],[19,-60,0,0.0,99,1619],[19,-75,0,0.0,99,2003],[19,-90,0,0.0,99,2387],[20,90,5,2.0,54,2196],[20,75,0,0.0,54,1812],[20,60,5,2.0,54,1428],[20,45,3,0.0,54,1044],[20,30,5,2.0,54,660],[20,15,4,2.64,54,276],[20,-15,0,0.0,54,468],[20,-30,1,0.0,54,852],[20,-45,1,0.0,54,1236],[20,-60,1,0.0,54,1620],[20,-75,1,0.0,54,2004],[20,-90,1,0.0,54,2388],[21,90,0,0.0,89,2197],[21,75,0,0.0,89,1813],[21,60,0,0.0,89,1429],[21,45,0,0.0,89,1045],[21,30,0,0.0,89,661],[21,15,0,0.0,89,277],[21,-15,0,0.0,89,469],[21,-30,0,0.0,89,853],[21,-45,0,0.0,89,1237],[21,-60,0,0.0,89,1621],[21,-75,0,0.0,89,2005],[21,-90,0,0.0,89,2389],[22,90,4,2.04,54,2198],[22,75,4,3.1,54,1814],[22,60,4,3.08,54,1430],[22,45,5,2.0,54,1046],[22,30,3,2.06,54,662],[22,15,4,2.66,54,278],[22,-15,3,0.0,54,470],[22,-30,4,2.12,54,854],[22,-45,5,2.0,54,1238],[22,-60,3,0.0,54,1622],[22,-75,3,0.0,54,2006],[22,-90,3,0.0,54,2390],[23,90,0,0.0,89,2199],[23,75,0,0.0,89,1815],[23,60,0,0.0,89,1431],[23,45,0,0.0,89,1047],[23,30,0,0.0,89,663],[23,15,0,0.0,89,279],[23,-15,0,0.0,89,471],[23,-30,0,0.0,89,855],[23,-45,0,0.0,89,1239],[23,-60,0,0.0,89,1623],[23,-75,0,0.0,89,2007],[23,-90,0,0.0,89,2391],[24,90,4,2.98,54,2200],[24,75,3,3.5,54,1816],[24,60,3,3.66,54,1432],[24,45,5,2.0,54,1048],[24,30,4,2.08,54,664],[24,15,4,2.64,54,280],[24,-15,3,0.0,54,472],[24,-30,4,2.06,54,856],[24,-45,5,2.0,54,1240],[24,-60,3,0.0,54,1624],[24,-75,3,0.0,54,2008],[24,-90,3,0.0,54,2392],[25,90,0,0.0,47,2201],[25,75,0,0.0,47,1817],[25,60,0,0.0,47,1433],[25,45,0,0.0,47,1049],[25,30,2,0.0,47,665],[25,15,4,2.78,47,281],[25,-15,0,0.0,47,473],[25,-30,0,0.0,47,857],[25,-45,1,0.0,47,1241],[25,-60,0,0.0,47,1625],[25,-75,1,0.0,47,2009],[25,-90,0,0.0,47,2393],[26,90,0,0.0,62,2202],[26,75,0,0.0,62,1818],[26,60,0,0.0,62,1434],[26,45,0,0.0,62,1050],[26,30,0,0.0,62,666],[26,15,0,0.0,62,282],[26,-15,3,0.0,62,474],[26,-30,0,0.0,62,858],[26,-45,3,0.0,62,1242],[26,-60,0,0.0,62,1626],[26,-75,0,0.0,62,2010],[26,-90,0,0.0,62,2394],[27,90,1,0.0,54,2203],[27,75,1,0.0,54,1819],[27,60,1,0.0,54,1435],[27,45,1,0.0,54,1051],[27,30,1,0.0,54,667],[27,15,1,0.0,54,283],[27,-15,1,0.0,54,475],[27,-30,1,0.0,54,859],[27,-45,1,0.0,54,1243],[27,-60,1,0.0,54,1627],[27,-75,1,0.0,54,2011],[27,-90,1,0.0,54,2395],[28,90,0,0.0,98,2204],[28,75,0,0.0,98,1820],[28,60,0,0.0,98,1436],[28,45,0,0.0,98,1052],[28,30,5,2.0,98,668],[28,15,4,2.72,98,284],[28,-15,3,2.54,98,476],[28,-30,3,0.0,98,860],[28,-45,3,0.0,98,1244],[28,-60,3,0.0,98,1628],[28,-75,3,0.0,98,2012],[28,-90,0,0.0,98,2396],[29,90,5,2.0,48,2205],[29,75,4,2.06,48,1821],[29,60,4,2.12,48,1437],[29,45,5,2.0,48,1053],[29,30,4,2.02,48,669],[29,15,4,2.06,48,285],[29,-15,2,0.0,48,477],[29,-30,4,2.06,48,861],[29,-45,5,2.0,48,1245],[29,-60,1,0.0,48,1629],[29,-75,1,0.0,48,2013],[29,-90,1,0.0,48,2397],[30,90,0,0.0,81,2206],[30,75,0,0.0,81,1822],[30,60,0,0.0,81,1438],[30,45,0,0.0,81,1054],[30,30,0,0.0,81,670],[30,15,0,0.0,81,286],[30,-15,0,0.0,81,478],[30,-30,0,0.0,81,862],[30,-45,1,0.0,81,1246],[30,-60,0,0.0,81,1630],[30,-75,0,0.0,81,2014],[30,-90,0,0.0,81,2398],[31,90,0,0.0,99,2207],[31,75,0,0.0,99,1823],[31,60,0,0.0,99,1439],[31,45,0,0.0,99,1055],[31,30,0,0.0,99,671],[31,15,0,0.0,99,287],[31,-15,0,0.0,99,479],[31,-30,0,0.0,99,863],[31,-45,0,0.0,99,1247],[31,-60,0,0.0,99,1631],[31,-75,0,0.0,99,2015],[31,-90,0,0.0,99,2399],[32,90,0,0.0,55,2208],[32,75,3,2.16,55,1824],[32,60,4,0.0,55,1440],[32,45,0,0.0,55,1056],[32,30,4,2.08,55,672],[32,15,4,2.68,55,288],[32,-15,5,2.0,55,480],[32,-30,3,0.0,55,864],[32,-45,3,0.0,55,1248],[32,-60,5,2.0,55,1632],[32,-75,3,0.0,55,2016],[32,-90,0,0.0,55,2400],[33,90,0,0.0,48,2209],[33,75,0,0.0,48,1825],[33,60,0,0.0,48,1441],[33,45,0,0.0,48,1057],[33,30,2,0.0,48,673],[33,15,0,0.0,48,289],[33,-15,0,0.0,48,481],[33,-30,0,0.0,48,865],[33,-45,1,0.0,48,1249],[33,-60,1,0.0,48,1633],[33,-75,1,0.0,48,2017],[33,-90,1,0.0,48,2401],[34,90,0,0.0,49,2210],[34,75,1,0.0,49,1826],[34,60,1,0.0,49,1442],[34,45,1,0.0,49,1058],[34,30,1,0.0,49,674],[34,15,1,0.0,49,290],[34,-15,1,0.0,49,482],[34,-30,1,0.0,49,866],[34,-45,1,0.0,49,1250],[34,-60,1,0.0,49,1634],[34,-75,1,0.0,49,2018],[34,-90,0,0.0,49,2402],[35,90,0,0.0,81,2211],[35,75,0,0.0,81,1827],[35,60,0,0.0,81,1443],[35,45,0,0.0,81,1059],[35,30,0,0.0,81,675],[35,15,0,0.0,81,291],[35,-15,0,0.0,81,483],[35,-30,0,0.0,81,867],[35,-45,0,0.0,81,1251],[35,-60,0,0.0,81,1635],[35,-75,0,0.0,81,2019],[35,-90,0,0.0,81,2403],[36,90,0,0.0,55,2212],[36,75,0,0.0,55,1828],[36,60,0,0.0,55,1444],[36,45,0,0.0,55,1060],[36,30,0,0.0,55,676],[36,15,0,0.0,55,292],[36,-15,1,0.0,55,484],[36,-30,1,0.0,55,868],[36,-45,1,0.0,55,1252],[36,-60,0,0.0,55,1636],[36,-75,1,0.0,55,2020],[36,-90,1,0.0,55,2404],[37,90,0,0.0,99,2213],[37,75,0,0.0,99,1829],[37,60,0,0.0,99,1445],[37,45,0,0.0,99,1061],[37,30,0,0.0,99,677],[37,15,0,0.0,99,293],[37,-15,0,0.0,99,485],[37,-30,0,0.0,99,869],[37,-45,0,0.0,99,1253],[37,-60,0,0.0,99,1637],[37,-75,0,0.0,99,2021],[37,-90,0,0.0,99,2405],[38,90,0,0.0,97,2214],[38,75,0,0.0,97,1830],[38,60,0,0.0,97,1446],[38,45,0,0.0,97,1062],[38,30,0,0.0,97,678],[38,15,0,0.0,97,294],[38,-15,0,0.0,97,486],[38,-30,0,0.0,97,870],[38,-45,3,0.0,97,1254],[38,-60,0,0.0,97,1638],[38,-75,0,0.0,97,2022],[38,-90,0,0.0,97,2406],[39,90,0,0.0,62,2215],[39,75,0,0.0,62,1831],[39,60,0,0.0,62,1447],[39,45,0,0.0,62,1063],[39,30,0,0.0,62,679],[39,15,0,0.0,62,295],[39,-15,0,0.0,62,487],[39,-30,0,0.0,62,871],[39,-45,0,0.0,62,1255],[39,-60,0,0.0,62,1639],[39,-75,0,0.0,62,2023],[39,-90,0,0.0,62,2407],[40,90,4,2.04,27,2216],[40,75,5,2.0,27,1832],[40,60,4,3.1,27,1448],[40,45,5,2.0,27,1064],[40,30,4,2.14,27,680],[40,15,4,2.04,27,296],[40,-15,2,0.0,27,488],[40,-30,5,2.0,27,872],[40,-45,5,2.0,27,1256],[40,-60,3,0.0,27,1640],[40,-75,5,2.0,27,2024],[40,-90,4,0.0,27,2408],[41,90,0,0.0,89,2217],[41,75,0,0.0,89,1833],[41,60,0,0.0,89,1449],[41,45,0,0.0,89,1065],[41,30,0,0.0,89,681],[41,15,0,0.0,89,297],[41,-15,0,0.0,89,489],[41,-30,0,0.0,89,873],[41,-45,0,0.0,89,1257],[41,-60,1,0.0,89,1641],[41,-75,0,0.0,89,2025],[41,-90,0,0.0,89,2409],[42,90,0,0.0,81,2218],[42,75,0,0.0,81,1834],[42,60,0,0.0,81,1450],[42,45,0,0.0,81,1066],[42,30,0,0.0,81,682],[42,15,0,0.0,81,298],[42,-15,0,0.0,81,490],[42,-30,0,0.0,81,874],[42,-45,1,0.0,81,1258],[42,-60,0,0.0,81,1642],[42,-75,0,0.0,81,2026],[42,-90,0,0.0,81,2410],[43,90,0,0.0,89,2219],[43,75,0,0.0,89,1835],[43,60,0,0.0,89,1451],[43,45,0,0.0,89,1067],[43,30,0,0.0,89,683],[43,15,0,0.0,89,299],[43,-15,0,0.0,89,491],[43,-30,0,0.0,89,875],[43,-45,3,0.0,89,1259],[43,-60,0,0.0,89,1643],[43,-75,0,0.0,89,2027],[43,-90,0,0.0,89,2411],[44,90,0,0.0,97,2220],[44,75,0,0.0,97,1836],[44,60,0,0.0,97,1452],[44,45,0,0.0,97,1068],[44,30,0,0.0,97,684],[44,15,0,0.0,97,300],[44,-15,0,0.0,97,492],[44,-30,0,0.0,97,876],[44,-45,3,0.0,97,1260],[44,-60,0,0.0,97,1644],[44,-75,0,0.0,97,2028],[44,-90,0,0.0,97,2412],[45,90,0,0.0,98,2221],[45,75,0,0.0,98,1837],[45,60,0,0.0,98,1453],[45,45,0,0.0,98,1069],[45,30,0,0.0,98,685],[45,15,0,0.0,98,301],[45,-15,0,0.0,98,493],[45,-30,0,0.0,98,877],[45,-45,0,0.0,98,1261],[45,-60,1,0.0,98,1645],[45,-75,0,0.0,98,2029],[45,-90,1,0.0,98,2413],[46,90,0,0.0,55,2222],[46,75,1,0.0,55,1838],[46,60,0,0.0,55,1454],[46,45,0,0.0,55,1070],[46,30,1,0.0,55,686],[46,15,1,0.0,55,302],[46,-15,1,0.0,55,494],[46,-30,1,0.0,55,878],[46,-45,1,0.0,55,1262],[46,-60,1,0.0,55,1646],[46,-75,1,0.0,55,2030],[46,-90,0,0.0,55,2414],[47,90,0,0.0,98,2223],[47,75,3,0.0,98,1839],[47,60,0,0.0,98,1455],[47,45,0,0.0,98,1071],[47,30,3,0.0,98,687],[47,15,4,2.56,98,303],[47,-15,2,0.0,98,495],[47,-30,3,0.0,98,879],[47,-45,3,0.0,98,1263],[47,-60,3,0.0,98,1647],[47,-75,1,0.0,98,2031],[47,-90,0,0.0,98,2415],[48,90,5,2.0,49,2224],[48,75,5,2.0,49,1840],[48,60,5,2.0,49,1456],[48,45,5,2.0,49,1072],[48,30,5,2.0,49,688],[48,15,4,2.82,49,304],[48,-15,0,0.0,49,496],[48,-30,1,0.0,49,880],[48,-45,2,0.0,49,1264],[48,-60,2,0.0,49,1648],[48,-75,4,0.0,49,2032],[48,-90,4,0.0,49,2416],[49,90,0,0.0,99,2225],[49,75,0,0.0,99,1841],[49,60,0,0.0,99,1457],[49,45,0,0.0,99,1073],[49,30,0,0.0,99,689],[49,15,0,0.0,99,305],[49,-15,0,0.0,99,497],[49,-30,0,0.0,99,881],[49,-45,0,0.0,99,1265],[49,-60,0,0.0,99,1649],[49,-75,0,0.0,99,2033],[49,-90,0,0.0,99,2417],[50,90,0,0.0,97,2226],[50,75,0,0.0,97,1842],[50,60,0,0.0,97,1458],[50,45,0,0.0,97,1074],[50,30,0,0.0,97,690],[50,15,0,0.0,97,306],[50,-15,0,0.0,97,498],[50,-30,0,0.0,97,882],[50,-45,3,0.0,97,1266],[50,-60,0,0.0,97,1650],[50,-75,0,0.0,97,2034],[50,-90,0,0.0,97,2418],[51,90,5,2.0,27,2227],[51,75,4,2.02,27,1843],[51,60,4,2.08,27,1459],[51,45,5,2.0,27,1075],[51,30,5,2.0,27,691],[51,15,4,2.18,27,307],[51,-15,5,2.0,27,499],[51,-30,4,2.6,27,883],[51,-45,5,2.0,27,1267],[51,-60,5,2.0,27,1651],[51,-75,4,0.0,27,2035],[51,-90,3,0.0,27,2419],[52,90,1,0.0,54,2228],[52,75,1,0.0,54,1844],[52,60,1,0.0,54,1460],[52,45,1,0.0,54,1076],[52,30,5,2.0,54,692],[52,15,4,2.66,54,308],[52,-15,2,0.0,54,500],[52,-30,4,2.02,54,884],[52,-45,5,2.0,54,1268],[52,-60,1,0.0,54,1652],[52,-75,1,0.0,54,2036],[52,-90,1,0.0,54,2420],[53,90,5,2.0,47,2229],[53,75,5,2.0,47,1845],[53,60,5,2.0,47,1461],[53,45,5,2.0,47,1077],[53,30,4,2.06,47,693],[53,15,4,2.64,47,309],[53,-15,5,2.0,47,501],[53,-30,4,2.12,47,885],[53,-45,5,2.0,47,1269],[53,-60,4,0.0,47,1653],[53,-75,3,0.0,47,2037],[53,-90,3,0.0,47,2421],[54,90,0,0.0,62,2230],[54,75,0,0.0,62,1846],[54,60,0,0.0,62,1462],[54,45,0,0.0,62,1078],[54,30,0,0.0,62,694],[54,15,0,0.0,62,310],[54,-15,0,0.0,62,502],[54,-30,0,0.0,62,886],[54,-45,0,0.0,62,1270],[54,-60,0,0.0,62,1654],[54,-75,0,0.0,62,2038],[54,-90,0,0.0,62,2422],[55,90,4,2.04,19,2231],[55,75,4,2.04,19,1847],[55,60,4,2.08,19,1463],[55,45,5,2.0,19,1079],[55,30,5,2.0,19,695],[55,15,5,2.0,19,311],[55,-15,5,2.0,19,503],[55,-30,5,2.0,19,887],[55,-45,5,2.0,19,1271],[55,-60,0,0.0,19,1655],[55,-75,4,2.66,19,2039],[55,-90,4,0.0,19,2423],[56,90,0,0.0,89,2232],[56,75,0,0.0,89,1848],[56,60,0,0.0,89,1464],[56,45,0,0.0,89,1080],[56,30,0,0.0,89,696],[56,15,0,0.0,89,312],[56,-15,0,0.0,89,504],[56,-30,0,0.0,89,888],[56,-45,0,0.0,89,1272],[56,-60,0,0.0,89,1656],[56,-75,0,0.0,89,2040],[56,-90,0,0.0,89,2424],[57,90,0,0.0,97,2233],[57,75,0,0.0,97,1849],[57,60,0,0.0,97,1465],[57,45,0,0.0,97,1081],[57,30,0,0.0,97,697],[57,15,0,0.0,97,313],[57,-15,3,0.0,97,505],[57,-30,0,0.0,97,889],[57,-45,0,0.0,97,1273],[57,-60,0,0.0,97,1657],[57,-75,0,0.0,97,2041],[57,-90,0,0.0,97,2425],[58,90,0,0.0,55,2234],[58,75,0,0.0,55,1850],[58,60,0,0.0,55,1466],[58,45,0,0.0,55,1082],[58,30,0,0.0,55,698],[58,15,0,0.0,55,314],[58,-15,0,0.0,55,506],[58,-30,1,0.0,55,890],[58,-45,1,0.0,55,1274],[58,-60,1,0.0,55,1658],[58,-75,0,0.0,55,2042],[58,-90,1,0.0,55,2426],[59,90,0,0.0,81,2235],[59,75,0,0.0,81,1851],[59,60,0,0.0,81,1467],[59,45,0,0.0,81,1083],[59,30,0,0.0,81,699],[59,15,0,0.0,81,315],[59,-15,0,0.0,81,507],[59,-30,0,0.0,81,891],[59,-45,0,0.0,81,1275],[59,-60,0,0.0,81,1659],[59,-75,0,0.0,81,2043],[59,-90,0,0.0,81,2427],[60,90,5,2.0,17,2236],[60,75,5,2.0,17,1852],[60,60,5,2.0,17,1468],[60,45,5,2.0,17,1084],[60,30,5,2.0,17,700],[60,15,5,2.0,17,316],[60,-15,0,0.0,17,508],[60,-30,1,0.0,17,892],[60,-45,1,0.0,17,1276],[60,-60,1,0.0,17,1660],[60,-75,3,0.0,17,2044],[60,-90,4,0.0,17,2428],[61,90,0,0.0,48,2237],[61,75,0,0.0,48,1853],[61,60,0,0.0,48,1469],[61,45,0,0.0,48,1085],[61,30,2,0.0,48,701],[61,15,0,0.0,48,317],[61,-15,0,0.0,48,509],[61,-30,0,0.0,48,893],[61,-45,1,0.0,48,1277],[61,-60,0,0.0,48,1661],[61,-75,1,0.0,48,2045],[61,-90,1,0.0,48,2429],[62,90,0,0.0,97,2238],[62,75,0,0.0,97,1854],[62,60,0,0.0,97,1470],[62,45,0,0.0,97,1086],[62,30,0,0.0,97,702],[62,15,0,0.0,97,318],[62,-15,1,0.0,97,510],[62,-30,1,0.0,97,894],[62,-45,0,0.0,97,1278],[62,-60,1,0.0,97,1662],[62,-75,0,0.0,97,2046],[62,-90,0,0.0,97,2430],[63,90,0,0.0,97,2239],[63,75,0,0.0,97,1855],[63,60,0,0.0,97,1471],[63,45,0,0.0,97,1087],[63,30,0,0.0,97,703],[63,15,0,0.0,97,319],[63,-15,0,0.0,97,511],[63,-30,0,0.0,97,895],[63,-45,0,0.0,97,1279],[63,-60,0,0.0,97,1663],[63,-75,0,0.0,97,2047],[63,-90,0,0.0,97,2431]],"funnel":[768,351,235,219,162,80],"crawl":{"25":{"n":64,"near":64,"passed":0,"med":82.4,"samples":[84.46,82.74,83.73,81.7,81.69,83.03,81.95,83.21,81.97,79.72,81.01,79.58,83.46,84.31,83.05,82.36,85.63,81.76,83.9,82.03,83.19,84.55,84.22,81.71,81.23,81.35,82.35,83.37,84.07,81.8,82.24,80.37,82.94,82.84,84.65,83.19,80.91,80.28,83.25,82.41,81.89,85.88,81.48,81.86,84.83,82.07,86.56,81.95,80.37,82.6,81.18,81.02,83.31,82.56,81.36,83.49,82.07,82.25,83.18,83.79,80.51,81.68,82.43,81.41],"speed":18.6},"40":{"n":64,"near":61,"passed":0,"med":86.0,"samples":[88.94,84.76,85.9,85.25,85.61,86.82,82.84,87.27,85.08,84.9,82.19,84.03,86.05,85.62,86.52,85.13,89.87,86.17,88.29,85.07,87.29,86.49,86.91,86.45,84.49,85.14,84.59,88.17,86.65,86.06,83.72,86.66,86.57,84.99,89.38,86.04,82.18,86.61,86.18,84.08,84.37,87.0,85.1,86.02,88.06,86.61,87.76,87.36,86.02,84.78,86.88,83.12,86.44,83.7,86.27,87.17,84.83,84.47,85.53,86.64,84.44,82.39,86.99,86.86],"speed":18.8}},"conditions":[[347,79],[346,80],[351,80],[359,75],[415,54]],"poster":"media/x2-cover.svg","editions":{"zh":{"chapters":[{"start":0.0,"end":37.65,"name":"Overview","lines":[[0.38,6.93,"老师好，今天我想介绍一下我们目前正在开展的研究项目，Sense2Rise。"],[7.09,12.12,"我们关注的是人形机器人在复杂受限空间中的自主脱困问题。"],[12.28,21.5,"例如，当机器人意外跌倒在桌子下方时，由于上方空间受到限制，它很难直接完成起身动作。"],[21.66,28.5,"因此，我们希望机器人能够主动观察周围环境，结合自身的身体姿态，"],[28.66,33.86,"判断合适的脱困方向，并通过转向、爬行等一系列动作，"],[34.02,37.13,"最终移动到安全区域，完成起身。"]],"subs":[[0.38,5.177666666666666,"老师好，今天我想介绍一下我们目前正在开展的研究项目，"],[5.177666666666666,6.93,"Sense2Rise。"],[7.09,12.12,"我们关注的是人形机器人在复杂受限空间中的自主脱困问题。"],[12.28,16.212791666666668,"例如，当机器人意外跌倒在桌子下方时，"],[16.212791666666668,21.5,"由于上方空间受到限制，它很难直接完成起身动作。"],[21.66,26.258541666666666,"因此，我们希望机器人能够主动观察周围环境，"],[26.258541666666666,28.5,"结合自身的身体姿态，"],[28.66,33.86,"判断合适的脱困方向，并通过转向、爬行等一系列动作，"],[34.02,37.13,"最终移动到安全区域，完成起身。"]]},{"start":37.65,"end":55.2,"name":"Architecture","lines":[[0.38000000000000256,8.770000000000003,"我们把系统分成两层。上层根据周围环境、身体姿态和上次执行的结果，决定下一步做什么。"],[8.985,17.035000000000004,"管理器先检查动作条件。底层每秒更新五十次关节目标，再把执行结果反馈给上层。"]],"subs":[[0.38000000000000256,2.451333333333338,"我们把系统分成两层。"],[2.451333333333338,8.770000000000003,"上层根据周围环境、身体姿态和上次执行的结果，决定下一步做什么。"],[8.985,14.449166666666663,"管理器先检查动作条件。底层每秒更新五十次关节目标，"],[14.449166666666663,17.035000000000004,"再把执行结果反馈给上层。"]]},{"start":55.2,"end":74.75,"name":"Perception","lines":[[0.37999999999999545,5.849999999999994,"看这个仿真画面。躯干上的相机能看到地面，却看不到桌底。"],[6.064999999999998,11.754999999999995,"加上两侧小臂的相机，同一帧里就多看见了一百零七个桌底栅格。"],[11.969999999999999,19.049999999999997,"我们把深度数据投到机器人周围的网格里，分层记录地面、障碍物和上方净空。"]],"subs":[[0.37999999999999545,5.849999999999994,"看这个仿真画面。躯干上的相机能看到地面，却看不到桌底。"],[6.064999999999998,11.754999999999995,"加上两侧小臂的相机，同一帧里就多看见了一百零七个桌底栅格。"],[11.969999999999999,15.808416666666659,"我们把深度数据投到机器人周围的网格里，"],[15.808416666666659,19.049999999999997,"分层记录地面、障碍物和上方净空。"]]},{"start":74.75,"end":86.3,"name":"Active sensing","lines":[[0.37999999999999545,4.694999999999993,"但这里有个难点。装着相机的小臂，还得撑住身体。"],[4.909999999999997,11.030000000000001,"比如想看左边，就得先让右臂承重。左臂看完以后，还要重新撑稳。"]],"subs":[[0.37999999999999545,4.694999999999993,"但这里有个难点。装着相机的小臂，还得撑住身体。"],[4.909999999999997,8.198958333333337,"比如想看左边，就得先让右臂承重。"],[8.198958333333337,11.030000000000001,"左臂看完以后，还要重新撑稳。"]]},{"start":86.3,"end":106.7,"name":"Decision","lines":[[0.38000000000000966,5.730000000000004,"我们计划让千问模型结合新的画面和身体姿态，判断下一步该怎么走。"],[5.945000000000007,11.375,"左边能过，就提议左转。如果桌腿挡住了路，就再看看右边。"],[11.590000000000003,19.894999999999996,"被杂物压住时，要先判断哪些东西能安全移开。侧身卡在窄缝里，就得沿着缝隙找出口。"]],"subs":[[0.38000000000000966,4.029166666666683,"我们计划让千问模型结合新的画面和身体姿态，"],[4.029166666666683,5.730000000000004,"判断下一步该怎么走。"],[5.945000000000007,11.375,"左边能过，就提议左转。如果桌腿挡住了路，就再看看右边。"],[11.590000000000003,16.156916666666675,"被杂物压住时，要先判断哪些东西能安全移开。"],[16.156916666666675,19.894999999999996,"侧身卡在窄缝里，就得沿着缝隙找出口。"]]},{"start":106.7,"end":128.95,"name":"Motor control","lines":[[0.37999999999999545,8.069999999999993,"底层策略结合五帧本体信息、七维动作指令和局部地图，算出二十九个关节的目标位置。"],[8.284999999999997,14.61,"在桌下测试中，七百六十八条转向指令里，有三百五十一条转到了目标角度。"],[14.825000000000003,21.769999999999996,"如果还要求全程不碰家具，最后一秒保持朝向、撑稳身体，达标的就只剩八十条。"]],"subs":[[0.37999999999999545,5.424458333333334,"底层策略结合五帧本体信息、七维动作指令和局部地图，"],[5.424458333333334,8.069999999999993,"算出二十九个关节的目标位置。"],[8.284999999999997,11.81454166666667,"在桌下测试中，七百六十八条转向指令里，"],[11.81454166666667,14.61,"有三百五十一条转到了目标角度。"],[14.825000000000003,17.144958333333335,"如果还要求全程不碰家具，"],[17.144958333333335,21.769999999999996,"最后一秒保持朝向、撑稳身体，达标的就只剩八十条。"]]},{"start":128.95,"end":143.25,"name":"Handoff","lines":[[0.3800000000000239,7.860000000000014,"离线回放时，我们把等待上限从两秒放宽到四秒，通过的指令增加到一百五十六条。"],[8.075000000000017,13.780000000000001,"但至少有一个转向能通过的起点，只从二十一个增加到二十四个。"]],"subs":[[0.3800000000000239,4.842541666666705,"离线回放时，我们把等待上限从两秒放宽到四秒，"],[4.842541666666705,7.860000000000014,"通过的指令增加到一百五十六条。"],[8.075000000000017,13.780000000000001,"但至少有一个转向能通过的起点，只从二十一个增加到二十四个。"]]},{"start":143.25,"end":157.6,"name":"Braking","lines":[[0.37999999999999545,6.7450000000000045,"再看爬行。我们让机器人向前爬二十五厘米，六十四次测试都经过了目标区。"],[6.960000000000008,13.840000000000003,"可它一次也没能及时停稳。第一段动作结束时，前进距离的中位数已经超过了八十厘米。"]],"subs":[[0.37999999999999545,4.139083333333332,"再看爬行。我们让机器人向前爬二十五厘米，"],[4.139083333333332,6.7450000000000045,"六十四次测试都经过了目标区。"],[6.960000000000008,10.819583333333355,"可它一次也没能及时停稳。第一段动作结束时，"],[10.819583333333355,13.840000000000003,"前进距离的中位数已经超过了八十厘米。"]]},{"start":157.6,"end":181.6,"name":"Learning","lines":[[0.37999999999999545,6.7549999999999955,"为什么要用运动结果来训练上层决策？看这三个例子，每次都转到了目标角度。"],[6.969999999999999,14.969999999999999,"但只有左转四十五度，在两秒内重新撑稳。这个差别，正好可以用来教模型怎么选动作。"],[15.185000000000002,23.485000000000014,"我们计划固定底层策略，用动作结果微调千问。真正做决策时，模型只能看到动作之前的信息。"]],"subs":[[0.37999999999999545,3.4914166666666517,"为什么要用运动结果来训练上层决策？"],[3.4914166666666517,6.7549999999999955,"看这三个例子，每次都转到了目标角度。"],[6.969999999999999,10.932416666666654,"但只有左转四十五度，在两秒内重新撑稳。"],[10.932416666666654,14.969999999999999,"这个差别，正好可以用来教模型怎么选动作。"],[15.185000000000002,19.360000000000014,"我们计划固定底层策略，用动作结果微调千问。"],[19.360000000000014,23.485000000000014,"真正做决策时，模型只能看到动作之前的信息。"]]},{"start":181.6,"end":196.65,"name":"Recovery","lines":[[0.37999999999999545,7.094999999999999,"起身之前，还得单独检查全身净空和支撑。画面里是桌外的独立起身测试。"],[7.310000000000002,14.564999999999998,"十六次测试中，只有一次曾经站稳两秒。如果要求最后两秒都站稳，就没有一次达标。"]],"subs":[[0.37999999999999545,4.271208333333334,"起身之前，还得单独检查全身净空和支撑。"],[4.271208333333334,7.094999999999999,"画面里是桌外的独立起身测试。"],[7.310000000000002,10.771541666666678,"十六次测试中，只有一次曾经站稳两秒。"],[10.771541666666678,14.564999999999998,"如果要求最后两秒都站稳，就没有一次达标。"]]},{"start":196.65,"end":213.8,"name":"Next experiment","lines":[[0.37999999999999545,8.094999999999999,"下一步，我们会让机器人转向、重新撑稳，再爬到指定位置，中间不做任何重置。"],[8.310000000000002,16.639999999999986,"之后再接入主动观察和上层决策，看看机器人能不能自己找到出口，爬出去，再稳稳地站起来。"]],"subs":[[0.37999999999999545,4.446791666666655,"下一步，我们会让机器人转向、重新撑稳，"],[4.446791666666655,8.094999999999999,"再爬到指定位置，中间不做任何重置。"],[8.310000000000002,11.379958333333349,"之后再接入主动观察和上层决策，"],[11.379958333333349,16.639999999999986,"看看机器人能不能自己找到出口，爬出去，再稳稳地站起来。"]]}],"movie":"media/Sense2Rise-Workflow-ZH.mp4"},"en":{"chapters":[{"start":0.0,"end":18.35,"name":"Overview","lines":[[0.38,6.79,"This is Sense2Rise, a project on helping humanoid robots escape from confined spaces."],[7.005,11.155,"How can a robot get back up when a table is in the way?"],[11.37,17.83,"It needs to find an exit, crawl clear of the table, and only then get to its feet."]],"subs":[[0.38,2.0977916666666667,"This is Sense2Rise,"],[2.0977916666666667,6.79,"a project on helping humanoid robots escape from confined spaces."],[7.005,11.155,"How can a robot get back up when a table is in the way?"],[11.37,15.392791666666666,"It needs to find an exit, crawl clear of the table,"],[15.392791666666666,17.83,"and only then get to its feet."]]},{"start":18.35,"end":35.35,"name":"Architecture","lines":[[0.379999999999999,8.599999999999998,"The system has two layers. The upper layer uses the scene, body pose, and the last action's outcome to propose a skill."],[8.814999999999998,16.494999999999997,"A manager checks the proposal. The lower layer updates joint targets fifty times a second and reports what happened."]],"subs":[[0.379999999999999,4.421374999999998,"The system has two layers. The upper layer uses the scene,"],[4.421374999999998,8.599999999999998,"body pose, and the last action's outcome to propose a skill."],[8.814999999999998,10.866166666666665,"A manager checks the proposal."],[10.866166666666665,16.494999999999997,"The lower layer updates joint targets fifty times a second and reports what happened."]]},{"start":35.35,"end":56.7,"name":"Perception","lines":[[0.37999999999999545,6.6299999999999955,"In this example, the torso camera sees the floor but misses the underside of the table."],[6.844999999999999,13.292208333333335,"With a camera on each arm, we see a hundred and seven new overhead cells in that very same frame."],[13.507208333333331,20.83720833333333,"We project the depth readings onto a local grid, with separate layers for the floor, obstacles, and overhead clearance."]],"subs":[[0.37999999999999545,3.432208333333328,"In this example, the torso camera sees the"],[3.432208333333328,6.6299999999999955,"floor but misses the underside of the table."],[6.844999999999999,8.568083333333334,"With a camera on each arm,"],[8.568083333333334,13.292208333333335,"we see a hundred and seven new overhead cells in that very same frame."],[13.507208333333331,16.478833333333334,"We project the depth readings onto a local grid,"],[16.478833333333334,20.83720833333333,"with separate layers for the floor, obstacles, and overhead clearance."]]},{"start":56.7,"end":70.8,"name":"Active sensing","lines":[[0.37999999999999545,6.469999999999999,"But both arms have two jobs. They carry the cameras and support the robot's weight."],[6.684999999999995,13.579666666666668,"To look left, the robot would shift its weight to the right arm, scan with the left, then brace again."]],"subs":[[0.37999999999999545,2.639416666666662,"But both arms have two jobs."],[2.639416666666662,6.469999999999999,"They carry the cameras and support the robot's weight."],[6.684999999999995,10.986041666666665,"To look left, the robot would shift its weight to the right arm,"],[10.986041666666665,13.579666666666668,"scan with the left, then brace again."]]},{"start":70.8,"end":92.55,"name":"Decision","lines":[[0.38000000000000966,7.760000000000005,"We plan to use the new view and the robot's posture to help the model choose its next move."],[7.9750000000000085,14.355000000000004,"If the left side is clear, turn left. If a table leg blocks the way, check the right side."],[14.570000000000007,21.22500000000001,"If the robot is trapped under boxes, can it move them safely? In a narrow gap, which end is clear?"]],"subs":[[0.38000000000000966,3.9622500000000116,"We plan to use the new view and the robot's"],[3.9622500000000116,7.760000000000005,"posture to help the model choose its next move."],[7.9750000000000085,10.57287500000001,"If the left side is clear, turn left."],[10.57287500000001,14.355000000000004,"If a table leg blocks the way, check the right side."],[14.570000000000007,17.039666666666676,"If the robot is trapped under boxes,"],[17.039666666666676,21.22500000000001,"can it move them safely? In a narrow gap, which end is clear?"]]},{"start":92.55,"end":116.3,"name":"Motor control","lines":[[0.38000000000000966,8.740000000000009,"The controller combines five frames of body history, a seven-dimensional command, and a local map to set joint targets."],[8.954999999999998,15.460000000000008,"Out of seven hundred and sixty-eight turns, three hundred and fifty-one reached the target angle."],[15.674999999999997,23.22500000000001,"Only eighty passed all checks. They avoided furniture and kept a steady pose and heading throughout the final second."]],"subs":[[0.38000000000000966,4.078083333333339,"The controller combines five frames of body history,"],[4.078083333333339,8.740000000000009,"a seven-dimensional command, and a local map to set joint targets."],[8.954999999999998,11.633624999999995,"Out of seven hundred and sixty-eight turns,"],[11.633624999999995,15.460000000000008,"three hundred and fifty-one reached the target angle."],[15.674999999999997,17.645875000000004,"Only eighty passed all checks."],[17.645875000000004,23.22500000000001,"They avoided furniture and kept a steady pose and heading throughout the final second."]]},{"start":116.3,"end":131.55,"name":"Handoff","lines":[[0.38000000000000966,7.950000000000003,"In an offline replay, extending the wait from two to four seconds raised the pass count to a hundred and fifty-six."],[8.165000000000006,14.735,"But the number of starting poses with at least one good turn only rose from twenty-one to twenty-four."]],"subs":[[0.38000000000000966,4.337083333333339,"In an offline replay, extending the wait from two to four"],[4.337083333333339,7.950000000000003,"seconds raised the pass count to a hundred and fifty-six."],[8.165000000000006,11.620583333333343,"But the number of starting poses with at least one"],[11.620583333333343,14.735,"good turn only rose from twenty-one to twenty-four."]]},{"start":131.55,"end":148.4,"name":"Braking","lines":[[0.37999999999999545,7.599999999999994,"We asked the robot to crawl twenty-five centimeters. All sixty-four trials reached the target zone."],[7.814999999999998,16.33499999999998,"But no trial met the stopping criteria. The median distance at the end of the first segment was over eighty centimeters."]],"subs":[[0.37999999999999545,4.197291666666672,"We asked the robot to crawl twenty-five centimeters."],[4.197291666666672,7.599999999999994,"All sixty-four trials reached the target zone."],[7.814999999999998,10.609000000000009,"But no trial met the stopping criteria."],[10.609000000000009,16.33499999999998,"The median distance at the end of the first segment was over eighty centimeters."]]},{"start":148.4,"end":170.45,"name":"Learning","lines":[[0.37999999999999545,6.534999999999997,"All three turns reached the target angle. How can the planner tell which one worked best?"],[6.75,14.090000000000003,"Only the forty-five degree left turn passed the support check within two seconds. We can learn from that difference."],[14.305000000000007,21.551500000000004,"We'll freeze the controller and use these outcomes to train the planner. It must make its choice without seeing the outcome first."]],"subs":[[0.37999999999999545,3.2904166666666583,"All three turns reached the target angle."],[3.2904166666666583,6.534999999999997,"How can the planner tell which one worked best?"],[6.75,11.89033333333333,"Only the forty-five degree left turn passed the support check within two seconds."],[11.89033333333333,14.090000000000003,"We can learn from that difference."],[14.305000000000007,18.383416666666676,"We'll freeze the controller and use these outcomes to train the planner."],[18.383416666666676,21.551500000000004,"It must make its choice without seeing the outcome first."]]},{"start":170.45,"end":186.55,"name":"Recovery","lines":[[0.3800000000000239,8.320000000000022,"Before standing, we check clearance and support. This separate test starts in open space beside the table."],[8.535000000000025,15.594999999999999,"In sixteen trials, only one held a stable stance for two seconds. None stayed stable for the final two seconds."]],"subs":[[0.3800000000000239,4.060458333333344,"Before standing, we check clearance and support."],[4.060458333333344,8.320000000000022,"This separate test starts in open space beside the table."],[8.535000000000025,12.724208333333365,"In sixteen trials, only one held a stable stance for two seconds."],[12.724208333333365,15.594999999999999,"None stayed stable for the final two seconds."]]},{"start":186.55,"end":202.2,"name":"Next experiment","lines":[[0.37999999999999545,8.169999999999987,"Next, we'll test a turn, a return to stable support, and a short crawl, all without resetting the robot."],[8.384999999999991,15.155000000000001,"Then we'll add active sensing and planning to test whether the robot can find its own way out and stand up."]],"subs":[[0.37999999999999545,4.13995833333334,"Next, we'll test a turn, a return to stable support,"],[4.13995833333334,8.169999999999987,"and a short crawl, all without resetting the robot."],[8.384999999999991,11.52354166666666,"Then we'll add active sensing and planning to test"],[11.52354166666666,15.155000000000001,"whether the robot can find its own way out and stand up."]]}],"movie":"media/Sense2Rise-Workflow-EN.mp4"}}};
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const pad=n=>String(n).padStart(2,'0');
+function toggle(sel,pick){$$(sel).forEach((b,i)=>{const a=pick(b,i);b.classList.toggle('active',a);b.setAttribute('aria-pressed',String(a))})}
+function events(key,fn){$$('[data-'+key+']').forEach(b=>b.addEventListener('click',()=>fn(b.dataset[key])))}
+$$('[data-asset]').forEach(el=>el.src=D.assets[el.dataset.asset]);
+const scen=[
+['左侧能否通过？','机器人俯卧，右臂可以承重。桌面限制起身，左侧通路尚不明确。','右臂撑地，左臂转动取景',['通道可用，支撑恢复','左侧被桌腿阻挡'],['左转对准出口，再检查爬行空间。','改看右侧，寻找另一条通路。']],
+['仰卧时，能先移开什么？','背部贴地，软垫和书压在胸腹前。先确认哪只手能活动，以及抽走上层物品会不会破坏支撑。','保持仰卧，查看书本与软垫的接触位置',['上层书本可安全移开','载荷和支撑仍不明确'],['先移开上层书本，再检查软垫能否侧推。','保持当前姿态，停止推移并请求协助。']],
+['楼梯上，怎样避免继续下滑？','上身靠在高一级台阶上，双腿伸向下方，行李箱横压在身前。移开箱子会改变身体受力，还可能让箱子沿楼梯滑落。','保持现有支撑，检查台阶边缘和箱体滑动',['支撑稳定，箱体受控','箱体或身体开始下滑'],['复核侧方落点和支撑，评估能否分步卸载。','停止推箱和起身，优先保持支撑并请求协助。']],
+['沿缝向哪一端移动？','身体侧倾卡在沙发靠背与墙之间，翻身空间不足，头端仍有少量余量。','保持侧卧，向头端短移',['前进顺利，支撑稳定','头端受阻，脚端未知'],['保持侧卧，沿缝向头端继续移动。','不强行翻身，先补看脚端。']]
+];
+let which=0;
+function response(i){
+ i=Number(i);toggle('[data-evidence]',(_,j)=>i===j);
+ $('#response').textContent='→ '+scen[which][4][i];$('#response').classList.toggle('stop',(which===1||which===2)&&i===1);
+}
+function variant(v){
+ const k=+v;toggle('[data-var]',(_,j)=>j===k);$('#sceneImg').src=D.assets[['table','blocked_box','blocked_chair'][k]];
+ $('#sceneLabel').textContent=['原桌尺寸 1.6 × 1.2 m，桌底高 0.70 m。','纸箱作为固定障碍，先评估可绕行的空间。','椅子作为固定障碍，检查椅腿间的空间。'][k];
+ $('#sceneQuestion').textContent=['左侧能否通过？','纸箱旁有绕行空间吗？','椅腿挡住了出口吗？'][k];
+ if(k){$('#pose').textContent='身体仍处于俯卧姿态。先从小臂视角检查左侧净空，不能仅凭外观判断障碍物可移动。';$$('[data-evidence]')[1].textContent=k===1?'左侧被纸箱阻挡':'左侧被椅腿阻挡'}else{$('#pose').textContent=scen[0][1];$$('[data-evidence]')[1].textContent=scen[0][3][1]}
+ response(k?1:0)
+}
+function scene(n){
+ which=+n;let d=scen[which];toggle('[data-case]',(_,j)=>j===which);
+ $('#sceneQuestion').textContent=d[0];$('#pose').textContent=d[1];$('#proposal').textContent=d[2];
+ $$('[data-evidence]').forEach((e,i)=>e.textContent=d[3][i]);
+ $('#variants').hidden=which!==0;
+ $('#sceneImg').alt=['桌下俯卧','机器人仰卧在地，软垫和书本压在胸腹前','机器人仰卧在不同高度的台阶上，行李箱横压身体','机器人侧倾卡在沙发和墙之间'][which];
+ if(!which)variant(0);else{
+ $('#sceneImg').src=D.assets[['table','supine','stairs','gap_end'][which]];
+ $('#sceneLabel').textContent=['','B1 · 仰卧受压，评估卸载顺序与手臂活动空间。','B2 · 身体跨越多级台阶，先检查身体和箱体的滑动风险。','C · 身体沿头脚轴侧倾，头脚连线顺着缝隙延伸。'][which];response(1)}
+}
+events('case',scene);events('var',variant);events('evidence',response);scene(0);
+function view(v){
+ let on=+v===1;toggle('[data-view]',(_,i)=>i===+v);$('.perception').classList.toggle('single',!on);
+ $('#pointCloud').src=D.assets[on?'cloud':'torso'];$('#cells').textContent=on?'107':'0';
+ $('#cellNote').textContent=on?'三路融合去重后，能看到部分桌底和桌腿。':'只用躯干视角，地面可见，桌底仍然未知。';
+}
+events('view',view);view(1);
+function bar(lbl,n,top,pct=false){return '<div class="barLine"><label>'+lbl+'</label><span><i style="width:'+(n/top*100)+'%"></i></span><strong>'+n+(pct?' <small>'+ (n/768*100).toFixed(1)+'%</small>':'')+'</strong></div>'}
+function metric(m){$('#mapScale').textContent=+m?'0–100':'0–500';toggle('[data-metric]',e=>+e.dataset.metric===+m);$('#mapBars').innerHTML=['Map · 50 Hz','Repeat','Map · 10 Hz','Shuffled','Zeroed'].map((v,j)=>bar(v,D.conditions[j][+m],+m?100:500,true)).join('')}
+events('metric',metric);metric(1);
+$('#funnel').innerHTML=['Commands','Target angle','No contact in turn','No contact through 2 s','Aligned + supported','Stable final second'].map((s,i)=>bar(s,D.funnel[i],768)).join('');
+function loadVideo(id,key){let v=$(id);v.pause();v.poster=D.video[key][0];v.src=D.video[key][1];v.load()}
+function replay(k){toggle('[data-replay]',e=>k===e.dataset.replay);loadVideo('#turnVid',k);$('#turnCap').textContent=k==='pass'?'样本 32 · 右转 60°　/　策略 550 与 700 均通过，右侧为 700。':'样本 58 · 策略 700　/　左右转 60° 的两条失败轨迹。'}
+events('replay',replay);replay('pass');
+let pick=0;const mat=D.turns.slice().sort((a,b)=>b[1]-a[1]||a[0]-b[0]);let curTime=4;
+const angle=a=>(a>0?'L':'R')+Math.abs(a)+'°';
+let tiles=[];
+mat.forEach(([k,a],i)=>{
+ if(i%64===0){let txt=document.createElement('span');txt.textContent=angle(a);$('#heat').appendChild(txt)}
+ const btn=document.createElement('button');btn.type='button';btn.tabIndex=-1;btn.title='起点 '+pad(k)+' · '+angle(a);
+ btn.addEventListener('click',()=>selectCell(i));btn.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')selectCell(i)});
+ btn.onkeydown=e=>{let d={ArrowLeft:-1,ArrowRight:1,ArrowUp:-64,ArrowDown:64}[e.key];if(d){e.preventDefault();e.stopPropagation();let n=Math.max(0,Math.min(i+d,767));selectCell(n);tiles[n].focus()}}
+ tiles.push(btn);$('#heat').appendChild(btn)
+});
+for(let i=0;i<64;i+=8){let e=document.createElement('small');e.textContent=pad(i)+'–'+pad(i+7);e.style.gridColumn=(i+2)+' / span 8';$('#heat').appendChild(e)}
+function cellResult(row){
+ let [,,status,t]=row;
+ if(status===5)return '原协议通过';
+ if(t>0)return t<=curTime?'延时后通过 · 首次合格 '+t.toFixed(2)+' 秒':'等待不足 · 首次合格需 '+t.toFixed(2)+' 秒';
+ return ['未转到目标角度','首段发生家具接触','复撑期间发生家具接触','末秒朝向或支撑未达标','未持续静稳'][status]
+}
+function selectCell(i){
+ tiles[pick].classList.remove('sel');tiles[pick].tabIndex=-1;pick=i;let b=tiles[i];b.classList.add('sel');b.tabIndex=0;
+ $('#cellInfo').textContent=b.title+'　/　'+cellResult(mat[i])+'　·　原始记录 #'+mat[i][5];
+}
+function updateHeat(){
+ curTime=+$('#limit').value;$('#seconds').textContent=curTime.toFixed(1);
+ let starts=new Set(),n=0;
+ tiles.forEach((el,i)=>{let v=mat[i];let ok=v[3]>0&&v[3]<=curTime;if(ok){starts.add(v[0]);n++}
+ el.className=v[2]===5?'pass':ok?'extra':'';el.setAttribute('aria-label',el.title+' '+cellResult(v))});
+ $('#nPass').textContent=n;$('#nStarts').textContent=starts.size;selectCell(pick)
+}
+pick=mat.findIndex(v=>v[0]===2&&v[1]===15);$('#limit').oninput=updateHeat;updateHeat();
+function crawl(k){
+ k=+k;toggle('[data-crawl]',e=>+e.dataset.crawl===k);
+ let d=D.crawl[k];loadVideo('#crawlVid','c'+k);
+ $('#nReached').textContent=d.near+'/64';$('#nStopped').textContent=d.passed+'/64';$('#travel').textContent=d.med+' cm';
+ $('#crawlExplain').textContent='进入目标区时的速度中位数为 '+d.speed+' cm/s。严格完成要求低于 16 cm/s，还要连续满足位置、航向与支撑条件。';
+ let extent=Math.max(120,Math.ceil(Math.max(...d.samples)/20)*20),x=v=>32+v/extent*476;
+ let plot='<svg viewBox="0 0 540 173" role="img" aria-label="首段结束时64次前爬距离，每个点代表一次试验"><rect x="'+x(k-7.5)+'" y="34" width="'+(x(15)-x(0))+'" height="96" fill="#e5f5f0"/>';
+ for(let j=0;j<=extent;j+=20)plot+='<path d="M'+x(j)+' 34V130" stroke="#dfe6f1"/><text x="'+x(j)+'" y="153" font-size="14" fill="#54697e" text-anchor="middle">'+j+'</text>';
+ const points=[],levels=[];
+ for(let pos of d.samples.slice().sort((a,b)=>a-b)){
+    let j=0;while(levels[j]!=null&&x(pos)-levels[j]<4.8)j++;
+    levels[j]=x(pos);points.push([pos,j])
+ }
+ const dy=Math.min(5.0,84/Math.max(1,levels.length-1)),r=Math.min(2.25,dy*.46);
+ for(let [pos,j] of points)plot+='<circle r="'+r+'" cx="'+x(pos)+'" cy="'+(125-j*dy)+'" fill="#3166cc" opacity=".9"><title>'+pos.toFixed(1)+' cm</title></circle>';
+ for(let [pos,label,c] of [[k,'Target '+k,'#087a67'],[d.med,'Median '+d.med,'#154fb6']])plot+='<path stroke-width="1.7" stroke="'+c+'" stroke-dasharray="5 4" d="M'+x(pos)+' 31V131"/><text text-anchor="middle" font-size="16" x="'+x(pos)+'" y="21" fill="'+c+'">'+label+'</text>';
+ $('#crawlChart').innerHTML=plot+'</svg>'
+}
+events('crawl',crawl);crawl(25);
+
+const film=$('#workflow'),labels={zh:['从受困开始','系统框架','三路建图','主动观察','场景与决策','运动控制','转向与复撑','定距制动','决策训练','独立起身','下一步实验'],en:['Introduction','Architecture','Depth fusion','Active sensing','Decisions','Motor policy','Skill handoff','Braking','Learning','Standing up','Next test']};
+const stamp=s=>pad(Math.floor(s/60))+':'+pad(Math.floor(s%60));
+let current='',trackData=[];
+function chapterIndex(){return Math.max(0,trackData.filter(z=>z.start<=film.currentTime+.02).length-1)}
+function mark(){let n=chapterIndex();$$('#chapters button').forEach((b,i)=>{b.classList.toggle('here',i===n);if(i===n)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')})}
+function switchVoice(lang){
+ if(lang===current)return;
+ const i=chapterIndex(),resume=!film.paused,initial=current==='',en=lang==='en';
+ let part=initial?0:(film.currentTime-trackData[i].start)/(trackData[i].end-trackData[i].start);
+ if(film.ended)part=0;
+ current=lang;trackData=D.editions[lang].chapters;const src=D.editions[lang].movie;
+ const here=trackData[i],target=here.start+Math.max(0,Math.min(.999,part))*(here.end-here.start);
+ film.pause();film.poster=D.poster;film.src=src;film.lang=lang;
+ film.setAttribute('aria-label',en?'Sense2Rise project walkthrough':'Sense2Rise 项目流程讲解');
+ film.onloadedmetadata=()=>{if(target>.01)film.currentTime=target;mark()};
+ film.load();if(resume)film.play().catch(()=>film.focus());
+ $('#saveFilm').href=src;$('#saveFilm').download='Sense2Rise-Workflow-'+lang.toUpperCase()+'.mp4';
+ $('#filmSaveLabel').textContent=en?'Save English video':'保存中文版视频';
+ $('#textLabel').textContent=en?'English transcript':'阅读中文讲解稿';
+ $('#filmNote').textContent=en?'AI narration in English · English subtitles':'中文原声开场 · AI 辅助配音 · 中文字幕';
+ $('.primary small').textContent=stamp(Math.round(trackData[trackData.length-1].end));
+ $('#filmButton').textContent=en?'Play in English':'播放流程讲解';
+ toggle('[data-lang]',b=>b.dataset.lang===lang);
+ $('#chapters').replaceChildren();$('#words').replaceChildren();$('#words').lang=lang;$('#chapters').lang=lang;
+ trackData.forEach(({start,lines},j)=>{
+  const b=document.createElement('button');b.dataset.start=start;b.innerHTML='<time>'+stamp(start)+'</time>'+labels[lang][j];$('#chapters').append(b);
+  const p=document.createElement('p');p.innerHTML='<button data-start="'+start+'">'+stamp(start)+'</button><span>'+lines.map(a=>a[2]).join(en?' ':'')+'</span>';$('#words').append(p)
+ });
+ mark()
+}
+film.addEventListener('timeupdate',mark);events('lang',switchVoice);switchVoice('zh');
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-start]');if(!b)return;
+ if(!b.closest('#chapters')){const target=window.innerHeight<790||window.innerWidth<=820?film:$('#film');target.scrollIntoView({block:target===film?'center':'start'})}
+ film.currentTime=Number(b.dataset.start);film.play().catch(()=>{film.focus()});
+});
+$$('video').forEach(v=>v.onplay=()=>$$('video').forEach(u=>{if(u!==v)u.pause()}));
+events('demo',v=>{scene(v);$('#rua').scrollIntoView()});
+const menu=$('#menu'),nav=$('#nav'),over=$('#viewer'),pan=$('#pan'),pic=$('#enlarged');
+function openNav(on){menu.setAttribute('aria-expanded',String(on));nav.classList.toggle('show',on)}
+menu.onclick=()=>openNav(!nav.classList.contains('show'));
+document.addEventListener('click',e=>{if(!menu.contains(e.target))openNav(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')openNav(false)});
+$('#full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){$('#full').hidden=true}};
+if(!document.fullscreenEnabled)$('#full').hidden=true;
+const sections=$$('main section'),links=$$('nav a');let last=-1;
+function track(){
+ const max=document.documentElement.scrollHeight-innerHeight;
+ $('#read').style.transform='scaleX('+Math.min(1,scrollY/Math.max(1,max))+')';
+ let n=sections.filter(e=>e.getBoundingClientRect().top<Math.min(innerHeight*.28,175)).length-1;
+ if(n!==last){links.forEach((link,i)=>{if(i===n)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current')});last=n}
+}
+window.addEventListener('scroll',track,{passive:true});window.addEventListener('resize',track);window.addEventListener('load',track);track();
+let factor=1,drag=null;
+function zoom(delta=0){
+ let cx=(pan.scrollLeft+pan.clientWidth/2)/Math.max(1,pan.scrollWidth),cy=(pan.scrollTop+pan.clientHeight/2)/Math.max(1,pan.scrollHeight);
+ const w=Math.min(pan.clientWidth-24,(pan.clientHeight-24)*pic.naturalWidth/pic.naturalHeight);
+ factor=delta?Math.max(1,Math.min(8,factor*Math.pow(1.5,delta))):1;
+ pic.style.width=Math.round(factor*w)+'px';pan.classList.toggle('magnified',factor>1);
+ pan.scrollLeft=cx*pan.scrollWidth-pan.clientWidth/2;pan.scrollTop=cy*pan.scrollHeight-pan.clientHeight/2
+}
+events('zoom',async k=>{
+ $('#viewTitle').textContent={fig:'System architecture',sense:'Onboard perception',train:'Training framework'}[k];
+ pic.src=D.assets[k];over.showModal();document.body.classList.add('modal');
+ await pic.decode().catch(()=>{});zoom()
+});
+events('size',v=>zoom(+v));$('#fit').onclick=()=>zoom();$('#close').onclick=()=>over.close();
+over.onclose=()=>document.body.classList.remove('modal');
+over.onclick=e=>{if(e.target===over)over.close()};
+over.onkeydown=e=>{if(['+','=','-','0'].includes(e.key)&&!e.ctrlKey){e.preventDefault();zoom(e.key==='0'?0:e.key==='-'?-1:1)}};
+pic.draggable=false;
+pan.onpointerdown=e=>{if(e.pointerType!=='mouse')return;drag=[e.clientX,e.clientY,pan.scrollLeft,pan.scrollTop];pan.setPointerCapture(e.pointerId)};
+pan.onpointermove=e=>{if(drag){pan.scrollLeft=drag[2]+drag[0]-e.clientX;pan.scrollTop=drag[3]+drag[1]-e.clientY}};
+pan.onpointerup=e=>{if(drag&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])<4)zoom(factor>1?0:2);drag=null};pan.onpointercancel=()=>drag=null;
+window.addEventListener('resize',()=>{if(over.open)zoom()});</script>
+</body></html>
