@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="450" height="1378" viewBox="0 0 450 1378" role="img" aria-labelledby="name about" xml:lang="en">
+<title id="name">Sense2Rise closed-loop recovery</title><desc id="about">S1 fuses onboard views and sends geometric evidence to Qwen-VL and S0. A manager validates skill proposals. One conditional PPO policy controls 29 G1 joints. Replan if trapped. A separate gate authorizes the AMP policy to stand.</desc>
+<g font-family="Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<rect x="0" y="0" width="450" height="1378" rx="12" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<rect x="24" y="6" width="420" height="82" rx="15" fill="#102B4B" stroke="none" stroke-width="1.6"/>
+<text x="234" y="42" font-size="28" fill="#FFFFFF" font-weight="700" text-anchor="middle">Sense2Rise</text>
+<text x="234" y="71" font-size="13.8" fill="#CCDEFF" font-weight="600" text-anchor="middle">Autonomous sensing   ·   Planning   ·   Escape   ·   Standing up</text>
+<path d="M234 88 L234 107" fill="none" stroke="#486480" stroke-width="2" />
+<path d="M234.0 112 l-4.7 -7.755 h9.4Z" fill="#486480" stroke="none" stroke-width="0" />
+<rect x="24" y="113" width="420" height="92" rx="12" fill="#F6F9FD" stroke="#C4D5E6" stroke-width="1.6"/>
+<text x="234" y="143" font-size="17" fill="#102B4B" font-weight="700" text-anchor="middle">Trapped Environment</text>
+<g transform="translate(94.0 161) scale(0.53)">
+<path d="M-19 -8h38v5h-38Z M-15 -3v16 M15 -3v16 M-8 11h16 M-4 7h5" fill="none" stroke="#486480" stroke-width="2.35" />
+</g>
+<text x="94" y="192" font-size="14" fill="#102B4B" font-weight="600" text-anchor="middle">Under a table</text>
+<g transform="translate(234.0 161) scale(0.53)">
+<path d="M-16 12h32v-5h-32Z M-10 4l-4 -13 11 -4 4 13Z M4 -8h11V3H4Z" fill="none" stroke="#486480" stroke-width="2.35" />
+</g>
+<text x="234" y="192" font-size="14" fill="#102B4B" font-weight="600" text-anchor="middle">Pinned by objects</text>
+<path d="M164 155 L164 193" fill="none" stroke="#C4D5E6" stroke-width="1.4" />
+<g transform="translate(374.0 161) scale(0.53)">
+<path d="M-14 -14v28 M14 -14v28 M-7 11l8 -21 6 2 -8 21Z" fill="none" stroke="#486480" stroke-width="2.35" />
+</g>
+<text x="374" y="192" font-size="14" fill="#102B4B" font-weight="600" text-anchor="middle">Wedged sideways</text>
+<path d="M304 155 L304 193" fill="none" stroke="#C4D5E6" stroke-width="1.4" />
+<path d="M234 205 L234 224" fill="none" stroke="#486480" stroke-width="2" />
+<path d="M234.0 229 l-4.7 -7.755 h9.4Z" fill="#486480" stroke="none" stroke-width="0" />
+<rect x="24" y="230" width="420" height="126" rx="12" fill="#FFFFFF" stroke="#C4D5E6" stroke-width="1.6"/>
+<text x="234" y="260" font-size="17" fill="#102B4B" font-weight="700" text-anchor="middle">Onboard Perception</text>
+<rect x="28" y="275" width="132" height="33" rx="7" fill="#F1F5FB" stroke="none" stroke-width="1.6"/>
+<text x="94" y="296.2" font-size="13" fill="#233F5E" font-weight="600" text-anchor="middle">Torso RGB-D</text>
+<rect x="168" y="275" width="132" height="33" rx="7" fill="#F1F5FB" stroke="none" stroke-width="1.6"/>
+<text x="234" y="296.2" font-size="13" fill="#233F5E" font-weight="600" text-anchor="middle">Left forearm RGB-D</text>
+<rect x="308" y="275" width="132" height="33" rx="7" fill="#F1F5FB" stroke="none" stroke-width="1.6"/>
+<text x="374" y="296.2" font-size="13" fill="#233F5E" font-weight="600" text-anchor="middle">Right forearm RGB-D</text>
+<rect x="28" y="314" width="132" height="33" rx="7" fill="#F6F8FB" stroke="none" stroke-width="1.6"/>
+<text x="94" y="335.2" font-size="13" fill="#233F5E" font-weight="600" text-anchor="middle">IMU</text>
+<rect x="168" y="314" width="132" height="33" rx="7" fill="#F6F8FB" stroke="none" stroke-width="1.6"/>
+<text x="234" y="335.2" font-size="13" fill="#233F5E" font-weight="600" text-anchor="middle">Joint encoders</text>
+<rect x="308" y="314" width="132" height="33" rx="7" fill="#F6F8FB" stroke="none" stroke-width="1.6"/>
+<text x="374" y="335.2" font-size="13" fill="#233F5E" font-weight="600" text-anchor="middle">Execution feedback</text>
+<path d="M126 356 L126 383" fill="none" stroke="#007769" stroke-width="2" />
+<path d="M126.0 388 l-4.7 -7.755 h9.4Z" fill="#007769" stroke="none" stroke-width="0" />
+<path d="M342 356 L342 383" fill="none" stroke="#215BC9" stroke-width="2" />
+<path d="M342.0 388 l-4.7 -7.755 h9.4Z" fill="#215BC9" stroke="none" stroke-width="0" />
+<rect x="24" y="389" width="420" height="281" rx="16" fill="#F3F7FE" stroke="#ADC7EF" stroke-width="1.6"/>
+<text x="234" y="421" font-size="18" fill="#102B4B" font-weight="700" text-anchor="middle">S1   ·   Perception and decision-making</text>
+<rect x="34" y="438" width="184" height="214" rx="12" fill="#FFFFFF" stroke="#9CD9CC" stroke-width="1.6"/>
+<text x="126" y="471" font-size="18" fill="#007769" font-weight="700" text-anchor="middle">Geometry</text>
+<path d="M48 486 L204 486" fill="none" stroke="#9CD9CC" stroke-width="1.25" />
+<text x="126" y="512" font-size="14.3" fill="#233F5E" font-weight="500" text-anchor="middle">Back-project depth</text>
+<text x="126" y="541" font-size="14.3" fill="#233F5E" font-weight="500" text-anchor="middle">Fuse camera views</text>
+<text x="126" y="570" font-size="14.3" fill="#233F5E" font-weight="500" text-anchor="middle">Two-layer elevation map</text>
+<text x="126" y="599" font-size="14.3" fill="#233F5E" font-weight="500" text-anchor="middle">Spatial memory</text>
+<text x="126" y="628" font-size="14.3" fill="#233F5E" font-weight="500" text-anchor="middle">Query local geometry</text>
+<rect x="250" y="438" width="184" height="214" rx="12" fill="#FFFFFF" stroke="#ADC7EF" stroke-width="1.6"/>
+<text x="342" y="471" font-size="18" fill="#215BC9" font-weight="700" text-anchor="middle">Qwen-VL / RUA</text>
+<path d="M264 486 L420 486" fill="none" stroke="#ADC7EF" stroke-width="1.25" />
+<text x="342" y="512" font-size="14.3" fill="#233F5E" font-weight="500" text-anchor="middle">Interpret the scene</text>
+<text x="342" y="541" font-size="14.3" fill="#233F5E" font-weight="500" text-anchor="middle">Identify objects</text>
+<text x="342" y="570" font-size="14.3" fill="#233F5E" font-weight="500" text-anchor="middle">Identify constraints</text>
+<text x="342" y="599" font-size="14.3" fill="#233F5E" font-weight="500" text-anchor="middle">Assess action outcomes</text>
+<text x="342" y="628" font-size="14.3" fill="#233F5E" font-weight="500" text-anchor="middle">Select skills and replan</text>
+<path d="M218 550 L244 550" fill="none" stroke="#007769" stroke-width="2.7" />
+<path d="M250.0 550 l-7.755 -4.7 v9.4Z" fill="#007769" stroke="none" stroke-width="0" />
+<path d="M342 652 L342 693" fill="none" stroke="#215BC9" stroke-width="2" />
+<path d="M342.0 698 l-4.7 -7.755 h9.4Z" fill="#215BC9" stroke="none" stroke-width="0" />
+<rect x="250" y="699" width="184" height="95" rx="11" fill="#F6F3FE" stroke="#CDC6ED" stroke-width="1.6"/>
+<text x="342" y="729" font-size="17" fill="#6349AB" font-weight="700" text-anchor="middle">Skill manager</text>
+<text x="342" y="755" font-size="15" fill="#233F5E" font-weight="500" text-anchor="middle">Validate and translate</text>
+<text x="342" y="778" font-size="15" fill="#233F5E" font-weight="500" text-anchor="middle">Monitor and hand off</text>
+<path d="M126 652 L126 818" fill="none" stroke="#007769" stroke-width="2" />
+<path d="M126.0 823 l-4.7 -7.755 h9.4Z" fill="#007769" stroke="none" stroke-width="0" />
+<path d="M342 794 L342 818" fill="none" stroke="#6349AB" stroke-width="2" />
+<path d="M342.0 823 l-4.7 -7.755 h9.4Z" fill="#6349AB" stroke="none" stroke-width="0" />
+<rect x="41.36" y="723" width="169.28" height="41" rx="20" fill="#ECF9F6" stroke="#9CD9CC" stroke-width="1.6"/>
+<text x="126" y="750" font-size="16" fill="#007769" font-weight="650" text-anchor="middle">Local map features</text>
+<rect x="24" y="824" width="420" height="251" rx="16" fill="#EFF5FF" stroke="#ADC7EF" stroke-width="1.6"/>
+<text x="234" y="856" font-size="19" fill="#102B4B" font-weight="700" text-anchor="middle">S0   ·   Whole-body control</text>
+<rect x="35" y="872" width="128" height="35" rx="8" fill="#FFFFFF" stroke="#C4D5E6" stroke-width="1.1"/>
+<text x="99" y="896" font-size="13.3" fill="#007769" font-weight="600" text-anchor="middle">Local geometry</text>
+<path d="M99.0 907V918H234.0" fill="none" stroke="#486480" stroke-width="1.9" />
+<rect x="170" y="872" width="128" height="35" rx="8" fill="#FFFFFF" stroke="#C4D5E6" stroke-width="1.1"/>
+<text x="234" y="896" font-size="13.3" fill="#486480" font-weight="600" text-anchor="middle">State history</text>
+<path d="M234.0 907V918H234.0" fill="none" stroke="#486480" stroke-width="1.9" />
+<rect x="305" y="872" width="128" height="35" rx="8" fill="#FFFFFF" stroke="#C4D5E6" stroke-width="1.1"/>
+<text x="369" y="896" font-size="13.3" fill="#6349AB" font-weight="600" text-anchor="middle">Motion command</text>
+<path d="M369.0 907V918H234.0" fill="none" stroke="#486480" stroke-width="1.9" />
+<path d="M234 918 L234 931" fill="none" stroke="#215BC9" stroke-width="2" />
+<path d="M234.0 936 l-4.7 -7.755 h9.4Z" fill="#215BC9" stroke="none" stroke-width="0" />
+<rect x="122.5" y="937" width="223" height="41" rx="9" fill="#215BC9" stroke="none" stroke-width="1.6"/>
+<text x="234" y="965" font-size="20" fill="#FFFFFF" font-weight="700" text-anchor="middle">Conditional PPO</text>
+<text x="76.5" y="1006" font-size="16.5" fill="#215BC9" font-weight="700" text-anchor="middle">Observe</text>
+<text x="76.5" y="1030" font-size="13.5" fill="#486480" font-weight="500" text-anchor="middle">Scan the scene</text>
+<text x="181.5" y="1006" font-size="16.5" fill="#215BC9" font-weight="700" text-anchor="middle">Turn</text>
+<text x="181.5" y="1030" font-size="13.5" fill="#486480" font-weight="500" text-anchor="middle">Reorient</text>
+<path d="M129 990 L129 1031" fill="none" stroke="#ADC7EF" stroke-width="1.2" />
+<text x="286.5" y="1006" font-size="16.5" fill="#215BC9" font-weight="700" text-anchor="middle">Crawl</text>
+<text x="286.5" y="1030" font-size="13.5" fill="#486480" font-weight="500" text-anchor="middle">Move low</text>
+<path d="M234 990 L234 1031" fill="none" stroke="#ADC7EF" stroke-width="1.2" />
+<text x="391.5" y="1006" font-size="16.5" fill="#215BC9" font-weight="700" text-anchor="middle">Hold</text>
+<text x="391.5" y="1030" font-size="13.5" fill="#486480" font-weight="500" text-anchor="middle">Brace</text>
+<path d="M339 990 L339 1031" fill="none" stroke="#ADC7EF" stroke-width="1.2" />
+<text x="234" y="1062" font-size="16" fill="#102B4B" font-weight="700" text-anchor="middle">29-dimensional joint action</text>
+<path d="M234 1075 L234 1094" fill="none" stroke="#486480" stroke-width="2" />
+<path d="M234.0 1099 l-4.7 -7.755 h9.4Z" fill="#486480" stroke="none" stroke-width="0" />
+<rect x="97" y="1100" width="274" height="48" rx="10" fill="#102B4B" stroke="none" stroke-width="1.6"/>
+<text x="234" y="1132" font-size="16.4" fill="#FFFFFF" font-weight="700" text-anchor="middle">Unitree G1 executes the action</text>
+<path d="M234.0 1148V1167 M126.0 1167H342.0" fill="none" stroke="#486480" stroke-width="2.3" />
+<circle cx="234" cy="1167" r="3.8" fill="#486480"/>
+<path d="M126 1167 L126 1181" fill="none" stroke="#B05225" stroke-width="2" />
+<path d="M126.0 1186 l-4.7 -7.755 h9.4Z" fill="#B05225" stroke="none" stroke-width="0" />
+<rect x="34" y="1187" width="184" height="123" rx="12" fill="#FFF6EE" stroke="#ECC8B4" stroke-width="1.6"/>
+<text x="126" y="1216" font-size="16.8" fill="#B05225" font-weight="700" text-anchor="middle">Still trapped</text>
+<text x="126" y="1248" font-size="14.4" fill="#233F5E" font-weight="500" text-anchor="middle">Update observations</text>
+<path d="M126 1255 L126 1268" fill="none" stroke="#B05225" stroke-width="2" />
+<path d="M126.0 1273 l-4.7 -7.755 h9.4Z" fill="#B05225" stroke="none" stroke-width="0" />
+<text x="126" y="1297" font-size="16.4" fill="#B05225" font-weight="700" text-anchor="middle">S1 replans</text>
+<path d="M342 1167 L342 1181" fill="none" stroke="#007769" stroke-width="2" />
+<path d="M342.0 1186 l-4.7 -7.755 h9.4Z" fill="#007769" stroke="none" stroke-width="0" />
+<rect x="250" y="1187" width="184" height="123" rx="12" fill="#ECF9F6" stroke="#9CD9CC" stroke-width="1.6"/>
+<text x="342" y="1216" font-size="16.8" fill="#007769" font-weight="700" text-anchor="middle">Ready for checks</text>
+<text x="342" y="1248" font-size="14.4" fill="#233F5E" font-weight="500" text-anchor="middle">Independent approval</text>
+<path d="M342 1255 L342 1268" fill="none" stroke="#007769" stroke-width="2" />
+<path d="M342.0 1273 l-4.7 -7.755 h9.4Z" fill="#007769" stroke="none" stroke-width="0" />
+<text x="342" y="1297" font-size="16.4" fill="#007769" font-weight="700" text-anchor="middle">AMP get-up policy</text>
+<path d="M342 1310 L342 1325" fill="none" stroke="#007769" stroke-width="2" />
+<path d="M342.0 1330 l-4.7 -7.755 h9.4Z" fill="#007769" stroke="none" stroke-width="0" />
+<rect x="250" y="1331" width="184" height="41" rx="10" fill="#007769" stroke="none" stroke-width="1.6"/>
+<text x="342" y="1359" font-size="17" fill="#FFFFFF" font-weight="700" text-anchor="middle">Stable stance</text>
+<path d="M34.0 1289H14Q5 1289 5 1280V304Q5 295 14 295H18" fill="none" stroke="#B05225" stroke-width="2" stroke-dasharray="8 6"/>
+<path d="M24 295 l-7.755 -4.7 v9.4Z" fill="#B05225" stroke="none" stroke-width="0" />
+</g></svg>

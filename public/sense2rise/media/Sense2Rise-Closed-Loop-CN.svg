@@ -1,0 +1,188 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="1378" viewBox="0 0 1060 1378" role="img" aria-labelledby="name about" xml:lang="zh-CN">
+<title id="name">Sense2Rise 从受困到站稳的控制闭环</title><desc id="about">机载观测输入 S1。几何模块向 Qwen-VL 和 S0 提供局部空间信息。管理器校验技能，条件 PPO 输出 G1 的 29 维关节动作。仍受困时更新反馈，满足条件并获得独立许可后由 AMP 完成起身。</desc>
+<g font-family="Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<rect x="0" y="0" width="1060" height="1378" rx="12" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<rect x="48" y="6" width="990" height="82" rx="15" fill="#102B4B" stroke="none" stroke-width="1.6"/>
+<text x="543" y="42" font-size="33" fill="#FFFFFF" font-weight="700" text-anchor="middle">Sense2Rise</text>
+<text x="543" y="71" font-size="20" fill="#CCDEFF" font-weight="600" text-anchor="middle">自主感知   ·   自主决策   ·   自主脱困   ·   自主起身</text>
+<path d="M543 88 L543 107" fill="none" stroke="#486480" stroke-width="2.5" />
+<path d="M543.0 112 l-6 -9.899999999999999 h12Z" fill="#486480" stroke="none" stroke-width="0" />
+<rect x="48" y="113" width="990" height="92" rx="12" fill="#F6F9FD" stroke="#C4D5E6" stroke-width="1.6"/>
+<text x="543" y="143" font-size="22" fill="#102B4B" font-weight="700" text-anchor="middle">受困场景   /   Trapped Environment</text>
+<g transform="translate(132.0 175) scale(0.88)">
+<path d="M-19 -8h38v5h-38Z M-15 -3v16 M15 -3v16 M-8 11h16 M-4 7h5" fill="none" stroke="#215BC9" stroke-width="2.35" />
+</g>
+<text x="227" y="182" font-size="19.5" fill="#102B4B" font-weight="600" text-anchor="middle">桌下受困</text>
+<g transform="translate(462.0 175) scale(0.88)">
+<path d="M-16 12h32v-5h-32Z M-10 4l-4 -13 11 -4 4 13Z M4 -8h11V3H4Z" fill="none" stroke="#215BC9" stroke-width="2.35" />
+</g>
+<text x="557" y="182" font-size="19.5" fill="#102B4B" font-weight="600" text-anchor="middle">杂物压身</text>
+<path d="M378 155 L378 193" fill="none" stroke="#C4D5E6" stroke-width="1.4" />
+<g transform="translate(792.0 175) scale(0.88)">
+<path d="M-14 -14v28 M14 -14v28 M-7 11l8 -21 6 2 -8 21Z" fill="none" stroke="#215BC9" stroke-width="2.35" />
+</g>
+<text x="887" y="182" font-size="19.5" fill="#102B4B" font-weight="600" text-anchor="middle">侧倾窄缝受困</text>
+<path d="M708 155 L708 193" fill="none" stroke="#C4D5E6" stroke-width="1.4" />
+<path d="M543 205 L543 224" fill="none" stroke="#486480" stroke-width="2.5" />
+<path d="M543.0 229 l-6 -9.899999999999999 h12Z" fill="#486480" stroke="none" stroke-width="0" />
+<rect x="48" y="230" width="990" height="126" rx="12" fill="#FFFFFF" stroke="#C4D5E6" stroke-width="1.6"/>
+<text x="543" y="260" font-size="22" fill="#102B4B" font-weight="700" text-anchor="middle">机载感知   /   Onboard Perception</text>
+<rect x="61" y="275" width="304" height="33" rx="7" fill="#F1F5FB" stroke="none" stroke-width="1.6"/>
+<g transform="translate(132.0 291) scale(0.64)">
+<path d="M-16 -10h32v20h-32Z M-12 -5h4 M6 -5a5 5 0 1 0 .01 0Z" fill="none" stroke="#486480" stroke-width="2.35" />
+</g>
+<text x="225" y="297.5" font-size="18.5" fill="#233F5E" font-weight="600" text-anchor="middle">躯干 RGB-D</text>
+<rect x="391" y="275" width="304" height="33" rx="7" fill="#F1F5FB" stroke="none" stroke-width="1.6"/>
+<g transform="translate(462.0 291) scale(0.64)">
+<path d="M-16 -10h32v20h-32Z M-12 -5h4 M6 -5a5 5 0 1 0 .01 0Z" fill="none" stroke="#486480" stroke-width="2.35" />
+</g>
+<text x="555" y="297.5" font-size="18.5" fill="#233F5E" font-weight="600" text-anchor="middle">左小臂 RGB-D</text>
+<rect x="721" y="275" width="304" height="33" rx="7" fill="#F1F5FB" stroke="none" stroke-width="1.6"/>
+<g transform="translate(792.0 291) scale(0.64)">
+<path d="M-16 -10h32v20h-32Z M-12 -5h4 M6 -5a5 5 0 1 0 .01 0Z" fill="none" stroke="#486480" stroke-width="2.35" />
+</g>
+<text x="885" y="297.5" font-size="18.5" fill="#233F5E" font-weight="600" text-anchor="middle">右小臂 RGB-D</text>
+<rect x="61" y="314" width="304" height="33" rx="7" fill="#F6F8FB" stroke="none" stroke-width="1.6"/>
+<g transform="translate(132.0 330) scale(0.64)">
+<path d="M-16 0h8l5 -12 6 24 5 -12h8" fill="none" stroke="#486480" stroke-width="2.35" />
+</g>
+<text x="225" y="336.5" font-size="18.5" fill="#233F5E" font-weight="600" text-anchor="middle">IMU</text>
+<rect x="391" y="314" width="304" height="33" rx="7" fill="#F6F8FB" stroke="none" stroke-width="1.6"/>
+<g transform="translate(462.0 330) scale(0.64)">
+<path d="M-10 -10h20v20h-20Z M-4 -4h8v8h-8Z M-6 -15v4 M1 -15v4 M7 -15v4 M-6 11v4 M1 11v4 M7 11v4 M-15 -6h4 M-15 1h4 M-15 7h4 M11 -6h4 M11 1h4 M11 7h4" fill="none" stroke="#486480" stroke-width="2.35" />
+</g>
+<text x="555" y="336.5" font-size="18.5" fill="#233F5E" font-weight="600" text-anchor="middle">关节编码器</text>
+<rect x="721" y="314" width="304" height="33" rx="7" fill="#F6F8FB" stroke="none" stroke-width="1.6"/>
+<g transform="translate(792.0 330) scale(0.64)">
+<path d="M-10 -5A11 11 0 0 1 9 -6L12 -2M12 -10v8H4M10 5A11 11 0 0 1 -9 6L-12 2M-12 10V2h8" fill="none" stroke="#486480" stroke-width="2.35" />
+</g>
+<text x="885" y="336.5" font-size="18.5" fill="#233F5E" font-weight="600" text-anchor="middle">动作执行反馈</text>
+<path d="M287 356 L287 383" fill="none" stroke="#007769" stroke-width="2.5" />
+<path d="M287.0 388 l-6 -9.899999999999999 h12Z" fill="#007769" stroke="none" stroke-width="0" />
+<path d="M799 356 L799 383" fill="none" stroke="#215BC9" stroke-width="2.5" />
+<path d="M799.0 388 l-6 -9.899999999999999 h12Z" fill="#215BC9" stroke="none" stroke-width="0" />
+<rect x="48" y="389" width="990" height="281" rx="16" fill="#F3F7FE" stroke="#ADC7EF" stroke-width="1.6"/>
+<text x="543" y="421" font-size="24" fill="#102B4B" font-weight="700" text-anchor="middle">S1   ·   感知与智能决策</text>
+<rect x="70" y="438" width="434" height="214" rx="12" fill="#FFFFFF" stroke="#9CD9CC" stroke-width="1.6"/>
+<text x="287" y="471" font-size="23" fill="#007769" font-weight="700" text-anchor="middle">几何感知模块</text>
+<path d="M84 486 L490 486" fill="none" stroke="#9CD9CC" stroke-width="1.25" />
+<path d="M104.0 534v61" fill="none" stroke="#9CD9CC" stroke-width="1.5" stroke-dasharray="4 4"/>
+<path d="M147.0 555v61" fill="none" stroke="#9CD9CC" stroke-width="1.5" stroke-dasharray="4 4"/>
+<path d="M190.0 534v61" fill="none" stroke="#9CD9CC" stroke-width="1.5" stroke-dasharray="4 4"/>
+<path d="M104.0 596l43 -21 43 21 -43 21Z" fill="#BAEBE1" stroke="#007769" stroke-width="1.9" />
+<path d="M157.75 580.25l-43 21" fill="none" stroke="#007769" stroke-width="0.9" />
+<path d="M136.25 580.25l43 21" fill="none" stroke="#007769" stroke-width="0.9" />
+<path d="M168.5 585.5l-43 21" fill="none" stroke="#007769" stroke-width="0.9" />
+<path d="M125.5 585.5l43 21" fill="none" stroke="#007769" stroke-width="0.9" />
+<path d="M179.25 590.75l-43 21" fill="none" stroke="#007769" stroke-width="0.9" />
+<path d="M114.75 590.75l43 21" fill="none" stroke="#007769" stroke-width="0.9" />
+<path d="M104.0 535l43 -21 43 21 -43 21Z" fill="#FFE6B7" stroke="#BB7726" stroke-width="1.9" />
+<path d="M157.75 519.25l-43 21" fill="none" stroke="#BB7726" stroke-width="0.9" />
+<path d="M136.25 519.25l43 21" fill="none" stroke="#BB7726" stroke-width="0.9" />
+<path d="M168.5 524.5l-43 21" fill="none" stroke="#BB7726" stroke-width="0.9" />
+<path d="M125.5 524.5l43 21" fill="none" stroke="#BB7726" stroke-width="0.9" />
+<path d="M179.25 529.75l-43 21" fill="none" stroke="#BB7726" stroke-width="0.9" />
+<path d="M114.75 529.75l43 21" fill="none" stroke="#BB7726" stroke-width="0.9" />
+<path d="M134.0 545v54" fill="none" stroke="#B05225" stroke-width="5" />
+<circle cx="216" cy="506" r="3.5" fill="#007769"/>
+<text x="231" y="512" font-size="19.5" fill="#233F5E" font-weight="500" text-anchor="start">深度图反投影</text>
+<circle cx="216" cy="535" r="3.5" fill="#007769"/>
+<text x="231" y="541" font-size="19.5" fill="#233F5E" font-weight="500" text-anchor="start">多相机融合</text>
+<circle cx="216" cy="564" r="3.5" fill="#007769"/>
+<text x="231" y="570" font-size="19.5" fill="#233F5E" font-weight="500" text-anchor="start">双层高度地图</text>
+<circle cx="216" cy="593" r="3.5" fill="#007769"/>
+<text x="231" y="599" font-size="19.5" fill="#233F5E" font-weight="500" text-anchor="start">空间记忆</text>
+<circle cx="216" cy="622" r="3.5" fill="#007769"/>
+<text x="231" y="628" font-size="19.5" fill="#233F5E" font-weight="500" text-anchor="start">局部几何查询</text>
+<rect x="582" y="438" width="434" height="214" rx="12" fill="#FFFFFF" stroke="#ADC7EF" stroke-width="1.6"/>
+<text x="799" y="471" font-size="23" fill="#215BC9" font-weight="700" text-anchor="middle">Qwen-VL / RUA</text>
+<path d="M596 486 L1002 486" fill="none" stroke="#ADC7EF" stroke-width="1.25" />
+<path d="M631.0 567H653.0V530H683.0" fill="none" stroke="#ADC7EF" stroke-width="3" />
+<circle cx="689" cy="530" r="10" fill="#DAE7FC"/>
+<path d="M631.0 567H653.0V567H683.0" fill="none" stroke="#ADC7EF" stroke-width="3" />
+<circle cx="689" cy="567" r="10" fill="#215BC9"/>
+<path d="M684.0 567l4 4 6 -8" fill="none" stroke="#FFFFFF" stroke-width="2" />
+<path d="M631.0 567H653.0V604H683.0" fill="none" stroke="#ADC7EF" stroke-width="3" />
+<circle cx="689" cy="604" r="10" fill="#DAE7FC"/>
+<circle cx="630" cy="567" r="16" fill="#215BC9"/>
+<circle cx="630" cy="567" r="6" fill="#FFFFFF"/>
+<circle cx="728" cy="506" r="3.5" fill="#215BC9"/>
+<text x="743" y="512" font-size="19.5" fill="#233F5E" font-weight="500" text-anchor="start">场景理解</text>
+<circle cx="728" cy="535" r="3.5" fill="#215BC9"/>
+<text x="743" y="541" font-size="19.5" fill="#233F5E" font-weight="500" text-anchor="start">物体识别</text>
+<circle cx="728" cy="564" r="3.5" fill="#215BC9"/>
+<text x="743" y="570" font-size="19.5" fill="#233F5E" font-weight="500" text-anchor="start">受困关系判断</text>
+<circle cx="728" cy="593" r="3.5" fill="#215BC9"/>
+<text x="743" y="599" font-size="19.5" fill="#233F5E" font-weight="500" text-anchor="start">动作后果判断</text>
+<circle cx="728" cy="622" r="3.5" fill="#215BC9"/>
+<text x="743" y="628" font-size="19.5" fill="#233F5E" font-weight="500" text-anchor="start">技能选择与重规划</text>
+<path d="M504 550 L576 550" fill="none" stroke="#007769" stroke-width="2.7" />
+<path d="M582.0 550 l-9.899999999999999 -6 v12Z" fill="#007769" stroke="none" stroke-width="0" />
+<text x="543" y="536" font-size="14" fill="#007769" font-weight="650" text-anchor="middle">几何摘要</text>
+<path d="M799 652 L799 693" fill="none" stroke="#215BC9" stroke-width="2.5" />
+<path d="M799.0 698 l-6 -9.899999999999999 h12Z" fill="#215BC9" stroke="none" stroke-width="0" />
+<rect x="582" y="699" width="434" height="95" rx="11" fill="#F6F3FE" stroke="#CDC6ED" stroke-width="1.6"/>
+<text x="799" y="729" font-size="22" fill="#6349AB" font-weight="700" text-anchor="middle">技能执行管理器</text>
+<text x="799" y="771" font-size="18" fill="#233F5E" font-weight="550" text-anchor="middle">候选核验 · 指令转换 · 状态监测 · 动作交接</text>
+<path d="M287 652 L287 818" fill="none" stroke="#007769" stroke-width="2.5" />
+<path d="M287.0 823 l-6 -9.899999999999999 h12Z" fill="#007769" stroke="none" stroke-width="0" />
+<path d="M799 794 L799 818" fill="none" stroke="#6349AB" stroke-width="2.5" />
+<path d="M799.0 823 l-6 -9.899999999999999 h12Z" fill="#6349AB" stroke="none" stroke-width="0" />
+<rect x="87.36" y="723" width="399.28" height="41" rx="20" fill="#ECF9F6" stroke="#9CD9CC" stroke-width="1.6"/>
+<text x="287" y="750" font-size="19" fill="#007769" font-weight="650" text-anchor="middle">局部地图特征</text>
+<rect x="48" y="824" width="990" height="251" rx="16" fill="#EFF5FF" stroke="#ADC7EF" stroke-width="1.6"/>
+<text x="543" y="856" font-size="24" fill="#102B4B" font-weight="700" text-anchor="middle">S0   ·   全身运动控制</text>
+<rect x="132" y="872" width="258" height="35" rx="8" fill="#FFFFFF" stroke="#C4D5E6" stroke-width="1.1"/>
+<text x="261" y="896" font-size="19" fill="#007769" font-weight="600" text-anchor="middle">局部空间信息</text>
+<path d="M261.0 907V918H543.0" fill="none" stroke="#486480" stroke-width="1.9" />
+<rect x="414" y="872" width="258" height="35" rx="8" fill="#FFFFFF" stroke="#C4D5E6" stroke-width="1.1"/>
+<text x="543" y="896" font-size="19" fill="#486480" font-weight="600" text-anchor="middle">本体感知历史</text>
+<path d="M543.0 907V918H543.0" fill="none" stroke="#486480" stroke-width="1.9" />
+<rect x="696" y="872" width="258" height="35" rx="8" fill="#FFFFFF" stroke="#C4D5E6" stroke-width="1.1"/>
+<text x="825" y="896" font-size="19" fill="#6349AB" font-weight="600" text-anchor="middle">运动指令</text>
+<path d="M825.0 907V918H543.0" fill="none" stroke="#486480" stroke-width="1.9" />
+<path d="M543 918 L543 931" fill="none" stroke="#215BC9" stroke-width="2.5" />
+<path d="M543.0 936 l-6 -9.899999999999999 h12Z" fill="#215BC9" stroke="none" stroke-width="0" />
+<rect x="317" y="937" width="452" height="41" rx="9" fill="#215BC9" stroke="none" stroke-width="1.6"/>
+<text x="543" y="965" font-size="24" fill="#FFFFFF" font-weight="700" text-anchor="middle">Conditional PPO</text>
+<text x="171.75" y="1006" font-size="20" fill="#215BC9" font-weight="700" text-anchor="middle">Observe</text>
+<text x="171.75" y="1030" font-size="17.5" fill="#486480" font-weight="500" text-anchor="middle">观察</text>
+<text x="419.25" y="1006" font-size="20" fill="#215BC9" font-weight="700" text-anchor="middle">Turn</text>
+<text x="419.25" y="1030" font-size="17.5" fill="#486480" font-weight="500" text-anchor="middle">转向</text>
+<path d="M295.5 990 L295.5 1031" fill="none" stroke="#ADC7EF" stroke-width="1.2" />
+<text x="666.75" y="1006" font-size="20" fill="#215BC9" font-weight="700" text-anchor="middle">Crawl</text>
+<text x="666.75" y="1030" font-size="17.5" fill="#486480" font-weight="500" text-anchor="middle">爬行</text>
+<path d="M543 990 L543 1031" fill="none" stroke="#ADC7EF" stroke-width="1.2" />
+<text x="914.25" y="1006" font-size="20" fill="#215BC9" font-weight="700" text-anchor="middle">Hold</text>
+<text x="914.25" y="1030" font-size="17.5" fill="#486480" font-weight="500" text-anchor="middle">支撑</text>
+<path d="M790.5 990 L790.5 1031" fill="none" stroke="#ADC7EF" stroke-width="1.2" />
+<text x="543" y="1062" font-size="20" fill="#102B4B" font-weight="700" text-anchor="middle">29 维关节动作</text>
+<path d="M543 1075 L543 1094" fill="none" stroke="#486480" stroke-width="2.5" />
+<path d="M543.0 1099 l-6 -9.899999999999999 h12Z" fill="#486480" stroke="none" stroke-width="0" />
+<rect x="321" y="1100" width="444" height="48" rx="10" fill="#102B4B" stroke="none" stroke-width="1.6"/>
+<text x="543" y="1132" font-size="22" fill="#FFFFFF" font-weight="700" text-anchor="middle">Unitree G1 执行动作</text>
+<path d="M543.0 1148V1167 M287.0 1167H799.0" fill="none" stroke="#486480" stroke-width="2.3" />
+<circle cx="543" cy="1167" r="3.8" fill="#486480"/>
+<path d="M287 1167 L287 1181" fill="none" stroke="#B05225" stroke-width="2.5" />
+<path d="M287.0 1186 l-6 -9.899999999999999 h12Z" fill="#B05225" stroke="none" stroke-width="0" />
+<rect x="70" y="1187" width="434" height="123" rx="12" fill="#FFF6EE" stroke="#ECC8B4" stroke-width="1.6"/>
+<text x="287" y="1216" font-size="21" fill="#B05225" font-weight="700" text-anchor="middle">仍然受困</text>
+<text x="287" y="1248" font-size="18.7" fill="#233F5E" font-weight="500" text-anchor="middle">更新感知与反馈</text>
+<path d="M287 1255 L287 1268" fill="none" stroke="#B05225" stroke-width="2.5" />
+<path d="M287.0 1273 l-6 -9.899999999999999 h12Z" fill="#B05225" stroke="none" stroke-width="0" />
+<text x="287" y="1297" font-size="20" fill="#B05225" font-weight="700" text-anchor="middle">S1 重新决策</text>
+<path d="M799 1167 L799 1181" fill="none" stroke="#007769" stroke-width="2.5" />
+<path d="M799.0 1186 l-6 -9.899999999999999 h12Z" fill="#007769" stroke="none" stroke-width="0" />
+<rect x="582" y="1187" width="434" height="123" rx="12" fill="#ECF9F6" stroke="#9CD9CC" stroke-width="1.6"/>
+<text x="799" y="1216" font-size="21" fill="#007769" font-weight="700" text-anchor="middle">满足起身条件</text>
+<text x="799" y="1248" font-size="18.7" fill="#233F5E" font-weight="500" text-anchor="middle">独立起身许可</text>
+<path d="M799 1255 L799 1268" fill="none" stroke="#007769" stroke-width="2.5" />
+<path d="M799.0 1273 l-6 -9.899999999999999 h12Z" fill="#007769" stroke="none" stroke-width="0" />
+<text x="799" y="1297" font-size="20" fill="#007769" font-weight="700" text-anchor="middle">AMP 起身策略</text>
+<path d="M799 1310 L799 1325" fill="none" stroke="#007769" stroke-width="2.5" />
+<path d="M799.0 1330 l-6 -9.899999999999999 h12Z" fill="#007769" stroke="none" stroke-width="0" />
+<rect x="582" y="1331" width="434" height="41" rx="10" fill="#007769" stroke="none" stroke-width="1.6"/>
+<text x="799" y="1359" font-size="20" fill="#FFFFFF" font-weight="700" text-anchor="middle">稳定站立</text>
+<path d="M70.0 1289H22Q13 1289 13 1280V304Q13 295 22 295H42" fill="none" stroke="#B05225" stroke-width="2.4" stroke-dasharray="8 6"/>
+<path d="M48 295 l-9.899999999999999 -6 v12Z" fill="#B05225" stroke="none" stroke-width="0" />
+</g></svg>
