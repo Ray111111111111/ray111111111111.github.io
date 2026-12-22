@@ -29,12 +29,13 @@ export function Research({ language }: { language: Language }) {
           <span className="ongoing">{t(SENSE2RISE.status, SENSE2RISE.statusEn)}</span>
         </div>
         <h4>{t("受限空间中的人形机器人自主脱困与起身","Humanoid self-recovery in confined spaces")}</h4>
-        <p>{t("如果桌下的出口被纸箱挡住，机器人该绕行、试推，还是换个角度再看？我正在设计一套训练方案，让 Qwen-VL 根据机载画面、身体姿态和执行反馈选择动作。","When a box blocks the exit, should a robot go around, try a gentle push, or look again? I’m designing a training plan for Qwen-VL to select a skill using onboard views, posture and feedback.")}</p>
+        <p>{t("桌下最近的出口被挡住时，往哪边转才能接着爬？我正在为智元灵犀 X2 设计轻量决策策略，结合头部激光雷达、固定深度相机和身体反馈选路，待全身脱困后再起身。","When the nearest exit under a table is blocked, which turn lets the robot keep crawling? I’m designing a compact policy for AgiBot X2 that uses head-mounted LiDAR, a fixed depth camera and body feedback to select a route before standing up.")}</p>
         <div className="study-actions">
           <a href={projectUrl}>{t("项目主页","Project page")} <ArrowUpRight/></a>
+          <a href={projectUrl + "#system"}>{t("算法框架","Architecture")} <ArrowUpRight/></a>
           <a href={projectUrl + "#film"}><Play/>{t("流程视频","Walkthrough")}</a>
           <a href={projectUrl + "#curriculum"}>{t("高程地图课程","Map curriculum")} <ArrowUpRight/></a>
-          <a href={projectUrl + "#learn"}>{t("Qwen 训练方案","Qwen training plan")} <ArrowUpRight/></a>
+          <a href={projectUrl + "#learn"}>{t("策略训练方案","Policy training")} <ArrowUpRight/></a>
         </div>
       </div>
     </article>

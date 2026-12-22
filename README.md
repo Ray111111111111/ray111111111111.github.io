@@ -33,7 +33,11 @@ ROOF 的定量结果以最终论文评测为准，万圣节 Demo 为团队项目
 
 ## Sense2Rise 项目页
 
-`public/sense2rise/` 随个人站一起发布。该项目处于方案设计阶段，尚未开始正式训练。智元灵犀 X2 场景用于概念展示，运动和相机示例来自 G1 仿真。中英文视频从 01:40 起讲解识物与试推，中文版 02:51 和英文版 02:46 进入高程地图课程学习，随后讲解 Qwen-VL 监督微调。通过 `/sense2rise/#curriculum` 可直接比较同一姿态的 C1 理想地图、C2 遮挡地图与 C3 机载深度重建图。公开内容仅包含成片与展示资源。
+`public/sense2rise/` 随个人站一起发布。智元灵犀 X2 为主要研究平台，图中姿态为设计示意。转向与可见性记录来自 Unitree G1 仿真。项目页展示轻量 S1 决策、共享 S0 控制、独立起身许可和训练计划。框架图可点击放大。
+
+[框架图](https://ray111111111111.github.io/sense2rise/#system) · [地图课程](https://ray111111111111.github.io/sense2rise/#curriculum) · [策略训练](https://ray111111111111.github.io/sense2rise/#learn) · [双语视频](https://ray111111111111.github.io/sense2rise/#film)
+
+示意图基于 [AgibotTech X2](https://github.com/AgibotTech/agibot_x2_urdf) 模型渲染，使用 [FigGenie](https://github.com/Sleepy-Avacado/FigGenie-paper-diagram-skill) 排版。模型、图标和字体许可随附于 [项目页](public/sense2rise/licenses/)。
 
 - `components/research.tsx` 管理主页学术成果和项目入口。
 - `components/illustrations.tsx` 绘制手写字标、纸飞机和歌单插画。
