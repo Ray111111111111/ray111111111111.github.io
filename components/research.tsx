@@ -29,7 +29,7 @@ export function Research({ language }: { language: Language }) {
           <span className="ongoing">{t(SENSE2RISE.status, SENSE2RISE.statusEn)}</span>
         </div>
         <h4>{t("人形机器人桌下自主脱困与起身","Autonomous humanoid recovery beneath tables")}</h4>
-        <p>{t("在单桌、出口封堵、局部限高和连桌通道中，智元灵犀 X2 怎样选出转身后还能接着爬的路线？我正在研究技能交接预测、低髋调姿下的主动双目观察，以及桌腿离开视野后的出口记忆。","How can AgiBot X2 choose a turn that still allows it to crawl? I study skill handoff prediction, active stereo sensing and exit memory under single tables, blocked openings, low drawers and adjoining tables.")}</p>
+        <p>{t("前视双目一次看不全桌下的出口。智元灵犀 X2 如何比较分次看到的路线，转身后继续爬行，受阻时再换路？我在单桌、箱椅封堵和局部限高三种布局中研究技能交接预测、主动调姿观察和多出口记忆。","How can AgiBot X2 compare exits seen at different times, keep crawling after a turn and replan when blocked? I study skill handoffs, active stereo and memory-guided exit selection under a single table, with blocked routes or reduced headroom.")}</p>
         <div className="study-actions">
           <a href={projectUrl}>{t("项目主页","Project page")} <ArrowUpRight/></a>
           <a href={projectUrl + "#system"}>{t("算法框架","Architecture")} <ArrowUpRight/></a>
