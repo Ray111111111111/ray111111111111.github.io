@@ -28,8 +28,8 @@ export function Research({ language }: { language: Language }) {
           <h3><a href={projectUrl}>Sense2Rise</a></h3>
           <span className="ongoing">{t(SENSE2RISE.status, SENSE2RISE.statusEn)}</span>
         </div>
-        <h4>{t("受限空间中的人形机器人自主脱困与起身","Humanoid self-recovery in confined spaces")}</h4>
-        <p>{t("桌下出口被挡住时，往哪边转才能接着爬？我正在为智元灵犀 X2 设计只用前视双目与本体感知的脱困系统。上层比较候选出口和动作交接条件，下层用同一策略学习直爬、原地转向与弧线爬行。","Which turn leaves room for the next crawl? I’m designing a recovery system for AgiBot X2 using only front stereo and proprioception. A planner compares exits and skill handoffs. One whole-body policy is designed to learn straight crawls, pivots and curved crawls.")}</p>
+        <h4>{t("人形机器人桌下自主脱困与起身","Autonomous humanoid recovery beneath tables")}</h4>
+        <p>{t("在单桌、出口封堵、局部限高和连桌通道中，智元灵犀 X2 怎样选出转身后还能接着爬的路线？我正在研究技能交接预测、低髋调姿下的主动双目观察，以及桌腿离开视野后的出口记忆。","How can AgiBot X2 choose a turn that still allows it to crawl? I study skill handoff prediction, active stereo sensing and exit memory under single tables, blocked openings, low drawers and adjoining tables.")}</p>
         <div className="study-actions">
           <a href={projectUrl}>{t("项目主页","Project page")} <ArrowUpRight/></a>
           <a href={projectUrl + "#system"}>{t("算法框架","Architecture")} <ArrowUpRight/></a>

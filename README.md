@@ -33,7 +33,7 @@ ROOF 的定量结果以最终论文评测为准，万圣节 Demo 为团队项目
 
 ## Sense2Rise 项目页
 
-`public/sense2rise/` 随个人站一起发布。智元灵犀 X2 前视双目与本体感知方案包括出口记忆、技能交接预测、共享 S0 控制与独立起身核验。项目页提供三档静态观测对照、交互选路示例、双语框架图与视频。动态能力仍待训练和验证。
+`public/sense2rise/` 随个人站发布。v6.0 聚焦智元灵犀 X2 桌下脱困，用单桌、箱椅封堵、局部限高与连桌通道检验技能交接预测、主动调姿观察和长期出口记忆。页面提供双语图与视频、支撑配对、抬胸对照和边界判断示意。尚无动态策略成绩。
 
 [框架图](https://ray111111111111.github.io/sense2rise/#system) · [地图课程](https://ray111111111111.github.io/sense2rise/#curriculum) · [策略训练](https://ray111111111111.github.io/sense2rise/#learn) · [双语视频](https://ray111111111111.github.io/sense2rise/#film)
 

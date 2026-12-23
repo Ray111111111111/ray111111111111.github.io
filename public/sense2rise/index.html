@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sense2Rise · 智元灵犀 X2 自主脱困与起身</title>
+<title>Sense2Rise · 智元灵犀 X2 桌下自主脱困与起身</title>
 <meta name="description" content="智元灵犀 X2 桌下自主脱困研究。前视双目、受困关系记忆、技能交接预测与共享全身控制。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%23006760'/%3E%3Cpath d='M8 25L18 15 28 25M8 17L18 7 28 17' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
 <style>*{box-sizing:border-box}html{scroll-padding-top:84px;scroll-behavior:smooth}body{--ink:#112f40;--green:#007565;--muted:#476172;--dim:#627a86;--line:#d4e1e4;--paper:#f3f7f7;margin:0;color:var(--ink);font:16px/1.76 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,"Microsoft YaHei",sans-serif}button,a{color:inherit;font:inherit;cursor:pointer}button{border:0;background:none;padding:0}a{text-decoration:none}button:focus-visible,a:focus-visible{outline:3px solid #df9039;outline-offset:5px}header{position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line);background:rgba(255,255,255,.97)}.wrap,nav{width:min(1152px,90%);margin:auto}nav,.flex{display:flex;align-items:center;gap:25px}nav{height:68px;color:var(--muted);font-size:14px;font-weight:570}.brand{margin-right:auto;color:var(--ink);font:700 22px Georgia,serif;display:flex;align-items:center;gap:10px}.brand svg{width:31px}.lang{border:1px solid #aabec4;border-radius:30px;padding:2px 15px;min-width:58px}nav a:hover,footer a:hover,.textlink:hover{color:var(--green);text-decoration:underline;text-underline-offset:5px}
@@ -16,33 +16,35 @@ dialog{border:none;border-radius:10px;width:96vw;max-width:1650px;max-height:96v
 @media(max-width:930px){.hero{padding-top:40px}.hero h1{font-size:70px}.hero h2{font-size:24px}.hero p,.lede{font-size:16px}.hero .btn{padding:9px 15px}.split{gap:32px}.columns,.flow{gap:19px}.camera .stats{margin-top:10px}.stats b{font-size:26px}.gallery img{height:105px}.tabs button{padding:7px 11px}nav{gap:16px}}
 @media(max-width:760px){.wrap,nav{width:91%}nav{gap:13px;height:57px;font-size:13px}.brand{font-size:18px;gap:5px}.brand svg{width:23px}nav .more{display:none}.lang{min-width:44px;padding:1px 7px}.hero,.split,.camera{grid-template-columns:1fr;gap:20px}.hero{padding:40px 0 26px}.hero h1{font-size:clamp(60px,14vw,80px);margin:13px 0}.hero figure{max-width:510px;margin:auto}.hero h2{font-size:24px}.actions{margin-top:22px}.meta,.eyebrow{font-size:11px}.gallery{grid-template-columns:1fr 1fr;row-gap:23px}.gallery figure:nth-child(3){border-left:0}.gallery img{height:95px}.gallery figcaption{font-size:13px}.columns,.flow{grid-template-columns:1fr}.columns{margin-top:23px}.columns>div{padding-top:12px}.flow{gap:30px}.columns b{margin-bottom:5px}section.band{padding:42px 0}.fig{padding:6px;border-radius:7px;margin-top:19px}.links{gap:12px}.split .stack{order:-1}.camera .stats{margin-top:15px}.camera img{max-height:none}.stats b{font-size:29px}.status{display:block;padding:15px}.status p{margin-top:6px}.film .flex{gap:6px}.note{font-size:14px}.mapview>figcaption{gap:10px;font-size:12px}.caption{font-size:13px}.answer{min-height:0}dialog form{padding:8px;gap:4px;font-size:14px}dialog form b{font-size:13px}.tabs button{font-size:13px}.camera figure{min-width:0}}
 @media(max-width:395px){nav a[href="#learn"]{display:none}.actions .btn{font-size:14px;padding:9px 13px}.gallery figure{padding:0 6px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}</style></head><body id="top">
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}.ideas{display:grid;grid-template-columns:1.12fr 1fr 1fr;gap:14px;margin:26px 0}.ideas a{padding:20px 22px;display:flex;flex-direction:column;border:1px solid #c1d9d5;border-radius:10px;background:#fff;transition:transform .2s}.ideas a:hover{transform:translateY(-3px);border-color:#278b80}.ideas b,.ideas em{color:#007363;font:700 12px/1.6 Arial,"Microsoft YaHei",sans-serif;letter-spacing:.06em}.ideas h3{font-size:19px;margin:10px 0 6px}.ideas p{font-size:15px;flex:1}.ideas em{margin-top:16px;font-size:13px;letter-spacing:0}.ideas a:first-child{background:#0a4949;color:#fff;border-color:#0a4949}.ideas a:first-child p{color:#e1f3f0}.ideas a:first-child :is(b,em){color:#9ae2cd}.ideas a:last-child :is(b,em){color:#964800}.gallery img{height:155px}#mem-view img{display:block;width:90%;height:auto;margin:auto}#mem-view svg{margin-top:8px}#mem-marker{transform:translate(258px,99px);transition:transform .45s}#mem-view[data-mode="1"] #mem-marker{transform:translate(480px,103px)}#mem-view[data-mode="1"] #body-dot{fill:#097166}#lost{opacity:0}#mem-view[data-mode="2"] #lost{opacity:1}#mem-view[data-mode="2"] #mem-marker{opacity:0}#memory-tabs button{padding:7px 12px}#learn{background:var(--paper)}#learn .flow li:before{background:var(--paper)}@media(max-width:960px){.ideas{grid-template-columns:1fr}.ideas a{padding:16px}.ideas em{margin-top:6px}.gallery img{height:105px}}@media(max-width:720px){.gallery img{height:auto;aspect-ratio:1.54}.gallery figure{padding:0 2px}.gallery small{font-size:12px}#memory-tabs button{padding:7px 9px}.ideas h3{font-size:18px}}.mapview[data-case="3"] :is(#routeB,#zoneB){opacity:.25}#routes button{padding:7px 10px}#routes{gap:2px}.mapview[data-case="1"] #crate{transform:translateX(130px)}@media(max-width:530px){#routes button{flex:1 0 40%}}@media(max-width:860px){nav a.more{display:none}}.mapview:not([data-case="4"]) #sealed{display:none}.mapview[data-case="4"] :is(#routeA,#arrowA,#routeB,#zoneA,#zoneB,#crate){opacity:0}#routes button{padding-inline:9px}@media(max-width:530px){#routes button{flex:1 0 28%;padding-inline:4px}}@media(prefers-reduced-motion:reduce){#mem-marker{transition:none}}</style></head><body id="top">
 <header><nav><a class="brand" href="#top"><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="0" y="0" width="34" height="34" rx="10" fill="#006f61"/><path d="M8 24L17 15 26 24M8 16L17 7 26 16" fill="none" stroke="white" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Sense2Rise</a>
-<a href="#system"><span data-en="System">框架</span></a><a class="more" href="#exit"><span data-en="Exits">选路</span></a><a class="more" href="#curriculum"><span data-en="Stereo">双目感知</span></a><a href="#learn"><span data-en="Training">训练</span></a><a href="#film"><span data-en="Film">视频</span></a><button class="lang" id="switch" aria-label="Switch language">EN</button></nav></header>
+<a href="#system"><span data-en="System">框架</span></a><a class="more" href="#exit"><span data-en="Exits">选路</span></a><a class="more" href="#curriculum"><span data-en="Stereo">双目感知</span></a><a class="more" href="#memory"><span data-en="Memory">出口记忆</span></a><a href="#learn"><span data-en="Training">训练</span></a><a href="#film"><span data-en="Film">视频</span></a><button class="lang" id="switch" aria-label="Switch language">EN</button></nav></header>
 <main>
 <div class="wrap"><section class="hero">
 <div><div class="meta"><span class="dot"></span> AGIBOT X2　/　<span data-en="ONGOING RESEARCH">研究进行中</span></div>
 <h1>Sense<i>2Rise</i></h1>
 <h2><span data-en="Which way out leaves room to stand?">被困桌下，往哪边爬才能起身？</span></h2>
-<p><span data-en="Sense2Rise explores how AgiBot X2 could find an exit using only front stereo and proprioception. Each turn must leave the robot able to regain support and crawl onward.">我们研究智元灵犀 X2 如何仅凭前视双目和本体感知寻找出口。面对桌腿间的障碍，机器人要判断能否转过去、重新撑稳，再向前爬一步。</span></p>
+<p><span data-en="Using only front stereo and proprioception, can AgiBot X2 choose a better view, remember an exit and select a turn that leaves it ready to crawl?">我们研究智元灵犀 X2 如何只用前视双目和本体感知，在桌下主动调整视角、记住出口，并选择转向后还能继续爬行的路线。</span></p>
 <div class="actions"><a class="btn primary" href="#system"><span data-en="Explore the system">查看算法框架</span> <span aria-hidden="true">↓</span></a><a class="btn" href="#film"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path fill="currentColor" d="M3 1l12 7-12 7z"/></svg><span data-en="Watch the film">观看流程视频</span></a></div></div>
 <figure><img width="1040" height="650" src="media/x2_blocked_box.png" alt="AgiBot X2 under a table with an obstructed exit"><figcaption><span data-en="Primary task · Find a way around a blocked exit">主任务 · 桌下出口受阻，绕开障碍</span></figcaption></figure></section>
-<div class="gallery">
-<figure><img src="media/x2_blocked_chair.png" alt="X2 under a table beside a chair"><figcaption><span data-en="Under a table">桌下受困</span></figcaption><small><span data-en="Primary task">当前研究场景</span></small></figure>
-<figure><img src="media/x2_supine.png" alt="Supine X2 beneath loose objects"><figcaption><span data-en="Pinned on the back">仰卧受压</span></figcaption><small><span data-en="Future study">后续扩展</span></small></figure>
-<figure><img src="media/x2_stairs.png" alt="X2 on stairs with luggage"><figcaption><span data-en="Pinned on stairs">楼梯受压</span></figcaption><small><span data-en="Future study">后续扩展</span></small></figure>
-<figure><img src="media/x2_gap_end.png" alt="X2 tilted sideways in a gap between a sofa and a wall"><figcaption><span data-en="Tilted in a gap">窄缝侧倾</span></figcaption><small><span data-en="Future study">后续扩展</span></small></figure>
+<div class="gallery" id="layouts">
+<figure><img src="media/x2_table.png" alt="AgiBot X2 prone beneath a single table"><figcaption><span data-en="Single table">单桌低位受困</span></figcaption><small><span data-en="Establish support and align">建立支撑，找准方向</span></small></figure>
+<figure><img src="media/x2_blocked_chair.png" alt="X2 beneath a table with one exit blocked by a chair"><figcaption><span data-en="Blocked exit">箱椅封堵出口</span></figcaption><small><span data-en="Turn and keep crawling">比较转向与接爬条件</span></small></figure>
+<figure><img src="media/x2_beam.png" alt="X2 beneath a desk drawer with reduced local headroom"><figcaption><span data-en="Reduced headroom">抽屉与横梁限高</span></figcaption><small><span data-en="Balance sight and clearance">权衡抬胸视野与净空</span></small></figure>
+<figure><img src="media/x2_adjoining.png" alt="X2 traversing two adjoining tables with an internal crossing and outer edge"><figcaption><span data-en="Adjoining tables">连桌连续通道</span></figcaption><small><span data-en="Distinguish the outer edge">辨认中间通道和外缘</span></small></figure>
 </div></div>
-<section id="system" class="band tint"><div class="wrap"><div class="eyebrow">01　/　SYSTEM DESIGN</div>
-<h2><span data-en="From a visible gap to a feasible next step">从看见缺口，到完成下一步</span></h2>
-<p class="lede"><span data-en="Stereo geometry proposes openings. S1 uses body history to estimate which action can lead into the next. After a 3D clearance check, S0 executes one short segment. The system observes again after each action or interruption.">双目几何先提出候选通道。S1 结合身体历史判断一次动作能否接上下一次。管理器用实测三维空间核验后，才让 S0 执行一小段。每次动作结束或受阻，机器人都重新观察和选路。</span></p>
-<button type="button" class="fig" id="show-system" data-fig="paper" aria-haspopup="dialog"><img src="media/x2-v5-paper.svg" alt="X2 front stereo, S1 exit scoring, shared conditional PPO and independent clearance gate"></button>
-<div class="caption"><span><span data-en="Fig. 1　Control hierarchy and training schedule. Click to enlarge or switch figure language.">图 1　X2 分层控制与训练顺序。点击放大或切换图内语言。</span></span><div class="links"><a href="media/x2-v5-paper-zh.pdf" download>中文 PDF ↓</a><a href="media/x2-v5-paper.pdf" download>English PDF ↓</a><a href="media/x2-v5-paper.svg" download>SVG ↓</a><a href="media/x2-v5-overview-zh.pdf" download>中文概览 ↓</a><a href="media/x2-v5-overview.pdf" download>Overview ↓</a></div></div>
-<div class="columns">
-<div><b>01　/　MEMORY</b><h3><span data-en="Remember the exit behind you">记住已经转到身后的出口</span></h3><p><span data-en="A short-lived map stores fresh observations. A separate memory tracks the exit line and its outward normal while localization remains reliable.">短时地图记录刚看到的障碍。独立的出口记忆保存桌腿参考线和向外方向，定位失效时撤销旧证据。</span></p></div>
-<div><b>02　/　HANDOFF</b><h3><span data-en="Predict the next handoff">预测转向后的支撑状态</span></h3><p><span data-en="A CNN encodes the map. A GRU integrates posture and motion feedback. A shared network scores completion, contact, handoff and progress.">CNN 提取地图特征，GRU 融合姿态和执行反馈。共享评分器比较完成、接触、交接和进展四项结果。</span></p></div>
-<div><b>03　/　CLEARANCE</b><h3><span data-en="Verify room to rise">独立检查能否起身</span></h3><p><span data-en="Sufficient outward pelvis travel requests a check. Rising still requires stable support, measured clearance for the whole motion and a valid controller handoff.">骨盆越过出口线足够远，只会触发检查。起身要同时满足稳定支撑、全身扫掠净空和控制器接管条件。</span></p></div>
-</div></div></section>
+<section id="system" class="band tint"><div class="wrap"><div class="eyebrow">RESEARCH FRAMEWORK　/　03 HYPOTHESES</div>
+<h2><span data-en="After turning, can X2 still crawl?">转过去以后，还能不能接着爬？</span></h2>
+<p class="lede"><span data-en="Both openings may be wide enough and both turns may succeed. Yet a slipping arm can leave the robot unable to regain support. We want the choice of exit to account for the next action.">两个出口都够宽，左转和右转也都能完成。但如果一侧手臂刚刚打滑，转完后可能无法重新撑稳。我们希望机器人在选出口时就考虑下一步。</span></p>
+<div class="ideas">
+<a href="#exit"><b>01　/　HANDOFF</b><h3><span data-en="Handoff-aware exit selection">面向技能交接的出口选择</span></h3><p><span data-en="Compare branches from one start to predict which turn permits the next crawl.">同一起点试走不同分支，学习哪次转向后能复撑并继续爬行。</span></p><em><span data-en="Compare routes">比较两条路线</span> ↓</em></a>
+<a href="#curriculum"><b>02　/　ACTIVE STEREO</b><h3><span data-en="Posture-aware active sensing">姿态与视觉感知协同决策</span></h3><p><span data-en="Choose a view by weighing new stereo evidence against the cost of changing posture.">调整低髋下的抬胸角度与视线，比较新获得的信息和调姿代价。</span></p><em><span data-en="Change the view">切换抬胸角度</span> ↓</em></a>
+<a href="#memory"><b>03　/　EXIT MEMORY</b><h3><span data-en="Persistent exit memory">部分可观测下的长期出口记忆</span></h3><p><span data-en="Track a crossing after its posts leave view. A seam between tables can look like an exit.">桌腿离开视野后仍跟踪出口方向，区分连桌内部通道和真正的外缘。</span></p><em><span data-en="Explore crossings">查看越线判断</span> ↓</em></a>
+</div>
+<button type="button" class="fig" id="show-system" data-fig="paper" aria-haspopup="dialog"><img src="media/x2-v6-paper.svg" alt="Active stereo and persistent exit memory guide handoff-aware exit selection. S1 scores proposals and S0 executes one verified motion."></button>
+<div class="caption"><span><span data-en="Fig. 1　Numbers identify research hypotheses. Open to zoom or change figure language.">图 1　编号对应三项研究假设。点击放大或切换图内语言。</span></span><div class="links"><a href="media/x2-v6-paper-zh.pdf" download>中文 PDF ↓</a><a href="media/x2-v6-paper.pdf" download>English PDF ↓</a><a href="media/x2-v6-paper.svg" download>SVG ↓</a><a href="media/x2-v6-overview-zh.pdf" download>中文概览 ↓</a><a href="media/x2-v6-overview.pdf" download>Overview ↓</a></div></div>
+<p class="note"><span data-en="S1 combines a map CNN with recurrent body memory to predict completion, contact, handoff and progress. A manager verifies the measured 3D sweep before S0 executes one segment. All three hypotheses await closed-loop tests.">S1 用 CNN 编码局部图，GRU 融合身体历史，比较首段完成、意外接触、两步交接与路径进展。管理器复核三维实测扫掠，S0 每次只执行一段。三项假设均待闭环验证。</span></p>
+</div></section>
 <section class="band" id="exit"><div class="wrap split">
 <figure class="mapview" data-case="0"><svg role="img" aria-label="Two routes around a box" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 690 410" width="690" height="410">
 <defs>
@@ -62,12 +64,12 @@ dialog{border:none;border-radius:10px;width:96vw;max-width:1650px;max-height:96v
 <path id="arrowA" d="M180 62L193 35 206 62 193 58Z" fill="#32689b"/>
 <text x="136" y="51" fill="#214f78">A</text><text x="538" y="51" fill="#00695e">B</text>
 <g text-anchor="middle"><text x="86" y="179">LEG</text><text x="604" y="179">LEG</text><text x="345" y="382">X2</text></g>
-<g transform="translate(345 312)" stroke="#16394d" stroke-width="2"><rect x="-37" y="-21" width="74" height="42" rx="15" fill="#e9edf1"/><rect x="-20" y="-27" width="40" height="36" rx="15" fill="white"/><rect x="-15" y="-24" width="30" height="11" rx="5" fill="#173648"/><circle r="2.5" cx="-7" cy="-19" fill="#64ebd7" stroke="none"/><circle r="2.5" cx="7" cy="-19" fill="#64ebd7" stroke="none"/><rect x="-48" y="-12" width="17" height="40" rx="8" fill="white"/><rect x="31" y="-12" width="17" height="40" rx="8" fill="white"/></g></g><g id="blind"><rect width="690" height="248" rx="12" fill="#e7eef1" fill-opacity=".78"/><rect width="690" height="248" fill="url(#unknown)"/><text x="345" y="159" font-family="Arial" font-size="48" text-anchor="middle" fill="#354e61" font-weight="bold">?</text></g></svg><figcaption><span><i></i><span data-en="Left A">左侧 A</span></span><span><i></i><span data-en="Right B">右侧 B</span></span><span><i></i><span data-en="Unknown">未知区域</span></span></figcaption></figure>
-<div class="stack"><div class="eyebrow">02　/　EXIT SELECTION</div><h2><span data-en="One table edge, two ways out">同一条桌边，两个出口</span></h2><p><span data-en="A box divides the space between two table legs. Change the evidence to see when to switch paths or stop.">箱子把两条桌腿之间的空间分开。试着改变障碍和支撑条件，看看什么情况下应该换路或停下。</span></p>
-<div class="tabs" id="routes"><button aria-pressed="true"><span data-en="Left slip">左臂打滑</span></button><button aria-pressed="false"><span data-en="Right blocked">右侧封堵</span></button><button aria-pressed="false"><span data-en="Unseen">证据不足</span></button></div>
+<g transform="translate(345 312)" stroke="#16394d" stroke-width="2"><rect x="-37" y="-21" width="74" height="42" rx="15" fill="#e9edf1"/><rect x="-20" y="-27" width="40" height="36" rx="15" fill="white"/><rect x="-15" y="-24" width="30" height="11" rx="5" fill="#173648"/><circle r="2.5" cx="-7" cy="-19" fill="#64ebd7" stroke="none"/><circle r="2.5" cx="7" cy="-19" fill="#64ebd7" stroke="none"/><rect x="-48" y="-12" width="17" height="40" rx="8" fill="white"/><rect x="31" y="-12" width="17" height="40" rx="8" fill="white"/></g></g><g id="sealed"><rect x="103" y="100" width="484" height="72" fill="#c07338" stroke="#884119" stroke-width="2" rx="5"/><path d="M225 100V172M345 100V172M465 100V172" stroke="#f3be92" stroke-width="4"/><rect fill="#fff3de" x="263" y="114" width="165" height="44" rx="5"/><text x="345" y="143" font-family="Arial" font-size="20" text-anchor="middle" fill="#833a17" font-weight="bold">BLOCKED</text></g><g id="blind"><rect width="690" height="248" rx="12" fill="#e7eef1" fill-opacity=".78"/><rect width="690" height="248" fill="url(#unknown)"/><text x="345" y="159" font-family="Arial" font-size="48" text-anchor="middle" fill="#354e61" font-weight="bold">?</text></g></svg><figcaption><span><i></i><span data-en="Left A">左侧 A</span></span><span><i></i><span data-en="Right B">右侧 B</span></span><span><i></i><span data-en="Unknown">未知区域</span></span></figcaption></figure>
+<div class="stack"><div class="eyebrow">01　/　HANDOFF-AWARE SELECTION</div><h2><span data-en="One table edge, two ways out">同一条桌边，两个出口</span></h2><p><span data-en="A box divides the space between two table legs. Change the evidence to see when to switch paths or stop.">箱子把两条桌腿之间的空间分开。试着改变障碍和支撑条件，看看什么情况下应该换路或停下。</span></p>
+<div class="tabs" id="routes"><button aria-pressed="true"><span data-en="Left slip">左臂打滑</span></button><button aria-pressed="false"><span data-en="Right slip">右臂打滑</span></button><button aria-pressed="false"><span data-en="Right blocked">右侧封堵</span></button><button aria-pressed="false"><span data-en="Unseen">证据不足</span></button><button aria-pressed="false"><span data-en="Sealed">全部封堵</span></button></div>
 <div class="answer" aria-live="polite"><strong id="answer"></strong><p id="why"></p></div>
 <div class="note"><span data-en="Illustration with scripted decisions. No trained policy is running.">交互示意。候选结果按场景预设，未运行学习策略。</span></div></div></div></section>
-<div id="geometry"></div><section class="band tint" id="curriculum"><div class="wrap"><div class="eyebrow">03　/　STEREO PERCEPTION</div>
+<div id="geometry"></div><section class="band tint" id="curriculum"><div class="wrap"><div class="eyebrow">02　/　ACTIVE STEREO</div>
 <h2><span data-en="What changes when X2 lifts its chest?">抬胸多一点，双目能多看到什么？</span></h2>
 <p class="lede"><span data-en="With the hips held low and virtual camera settings fixed, switch torso angles to compare side views, the left stereo eye and repeated depth measurements.">在同一组虚拟相机参数下固定低髋，切换三档躯干角度。对比侧视、前视双目左眼画面和箱面重复测准的点数。</span></p>
 <div class="tabs" id="angles"><button aria-pressed="false">0°</button><button aria-pressed="true">8°</button><button aria-pressed="false">14°</button></div>
@@ -76,13 +78,34 @@ dialog{border:none;border-radius:10px;width:96vw;max-width:1650px;max-height:96v
 <div class="stats" aria-live="polite"><div><b><span id="peak" style="font:inherit;color:inherit">51.16</span> <em>cm</em></b><span><span data-en="Static peak height">静态最高点</span></span></div><div><b><span id="hits" style="font:inherit;color:inherit">220</span> <em>/ 357</em></b><span><span data-en="Repeatable samples">重复测准的箱面点</span></span></div></div>
 <div class="bar"><i style="width:61.62%" id="meter"></i></div></div></div>
 <p class="note" id="tradeoff"></p>
-<details><summary><span data-en="How were these points counted?">如何解读这些点数与上方盲区？</span></summary><p><span data-en="The static setup assumes a 6 cm baseline and 120° × 90° rectified field of view. Of 357 target points about 38 cm away, we count those reconstructed within 3 cm in at least 3 of 20 synthetic stereo pairs. None of the three poses saw the sampled underside here. The counts measure visibility of this target only. Dynamic support, calibration and escape remain unverified.">静态几何诊断采用假设的 6 cm 双目基线和 120° × 90° 校正视场。距离约 38 cm 的箱面被划分为 357 个采样点。20 对合成图中至少 3 次三维误差不超过 3 cm 才计入。该位置下三档均未看到桌底采样点。数字只衡量这一目标的可观测性，动态支撑、真实标定和脱困能力仍待验证。</span></p><div class="links"><a href="media/x2-v5-sensing.pdf" download>English PDF ↓</a><a href="media/x2-v5-sensing-zh.pdf" download>中文 PDF ↓</a></div></details>
+<details><summary><span data-en="How were these points counted?">如何解读这些点数与上方盲区？</span></summary><p><span data-en="The static setup assumes a 6 cm baseline and 120° × 90° rectified field of view. Of 357 target points about 38 cm away, we count those reconstructed within 3 cm in at least 3 of 20 synthetic stereo pairs. None of the three poses saw the sampled underside here. The counts measure visibility of this target only. Dynamic support, calibration and escape remain unverified.">静态几何诊断采用假设的 6 cm 双目基线和 120° × 90° 校正视场。距离约 38 cm 的箱面被划分为 357 个采样点。20 对合成图中至少 3 次三维误差不超过 3 cm 才计入。该位置下三档均未看到桌底采样点。数字只衡量这一目标的可观测性，动态支撑、真实标定和脱困能力仍待验证。</span></p><div class="links"><a href="media/x2-v6-sensing.pdf" download>English PDF ↓</a><a href="media/x2-v6-sensing-zh.pdf" download>中文 PDF ↓</a></div></details>
 <h3 id="step" style="margin-top:35px"><span data-en="Elevation map curriculum">高程地图课程学习</span></h3><p><span data-en="Start with complete simulation geometry for reference routes. Introduce occlusion, stereo errors and closed-loop pose drift. Completion can inform ranking, while unseen space remains unknown.">先用完整仿真几何构造参考路线，再逐步加入视锥遮挡、双目深度误差和闭环位姿漂移。补全模型可以提供排序线索，未测空间始终保留为未知。</span></p>
-</div></section><section class="band" id="learn"><div class="wrap">
+</div></section><section class="band" id="memory"><div class="wrap split">
+<div class="stack"><div class="eyebrow">03　/　PERSISTENT EXIT MEMORY</div>
+<h2><span data-en="Is the first crossing an exit?">过了第一排桌腿，就能起身吗？</span></h2>
+<p><span data-en="With two tables side by side, the robot may cross a row of legs and still be under the next surface. A short map records nearby space. Exit memory retains a line and an outward direction.">连桌下面，经过第一条边界后，机器人可能仍在下一张桌板下。短时地图负责眼前的空间，长期记忆保留出口参考线和朝外方向。</span></p>
+<div id="memory-tabs" class="tabs"><button aria-pressed="true"><span data-en="Inner seam">内部通道</span></button><button aria-pressed="false"><span data-en="Outer edge">最终外缘</span></button><button aria-pressed="false"><span data-en="Pose lost">定位失效</span></button></div>
+<div class="answer" aria-live="polite"><strong id="mem-title"></strong><p id="mem-body"></p></div>
+<div class="note"><span data-en="Illustrative path. Remembering a line never renews stale free-space evidence.">示意轨迹，不代表实测运动。记住出口位置不会延长旧观测的有效期。</span></div>
+</div>
+<figure id="mem-view" data-mode="0"><img width="1040" height="676" src="media/x2_adjoining.png" alt="AgiBot X2 and two joined tables">
+<svg viewBox="0 0 570 204" role="img" aria-label="Top view of a remembered inner seam and the true outer edge">
+<defs><pattern id="meridian" width="17" height="17" patternUnits="userSpaceOnUse"><path d="M17 0H0V17" stroke="white" fill="none"/></pattern></defs>
+<rect x="18" y="28" width="212" height="138" fill="#dfeaf4"/><rect x="230" y="28" width="218" height="138" fill="#d9efeb"/><rect x="18" y="28" width="430" height="138" fill="url(#meridian)"/>
+<g fill="#244a64" font-size="16" font-family="Arial,sans-serif" font-weight="700" text-anchor="middle"><text x="115" y="55">TABLE 1</text><text x="342" y="55">TABLE 2</text><text x="229" y="193" fill="#a85116">INNER</text><text x="449" y="193" fill="#006e61">OUTER</text></g>
+<g stroke="#173f5b" stroke-width="12" stroke-linecap="round"><path d="M18 28h2M18 166h2M229 28h2M229 166h2M448 28h2M448 166h2"/></g>
+<path d="M230 30V164" stroke="#bc641b" stroke-width="3" stroke-dasharray="7 5"/>
+<path d="M449 30V164" stroke="#04796c" stroke-width="3" stroke-dasharray="7 5"/>
+<path d="M72 125 Q172 61 236 91 T367 103 H530" stroke="#5a7585" stroke-width="3" stroke-dasharray="6 6" fill="none"/>
+<path d="M519 95l14 8-14 8" fill="none" stroke="#5a7585" stroke-width="3"/>
+<g id="mem-marker"><circle r="21" fill="#bf661f" opacity=".18"/><circle id="body-dot" r="12" fill="#a54f0c" stroke="white" stroke-width="3"/></g>
+<g id="lost"><rect width="554" height="161" x="7" y="15" rx="8" fill="white" opacity=".76"/><text x="282" y="107" font-family="Arial" font-weight="bold" text-anchor="middle" font-size="24" fill="#38566a">POSITION UNKNOWN</text></g></svg>
+</figure></div></section>
+<section class="band" id="learn"><div class="wrap">
 <div class="eyebrow">04　/　POLICY TRAINING</div><h2><span data-en="Learn stable support before choosing exits">先练稳定换撑，再学如何选路</span></h2>
 <p class="lede"><span data-en="One conditional PPO policy learns the motions in stages. S0 receives proprioceptive history and commands. S1 and the independent clearance check use the map.">同一个条件 PPO 策略分阶段学习动作。S0 只接收本体历史和控制指令。地图留给 S1 与独立的空间核验模块。</span></p>
-<button class="fig" data-fig="training" aria-haspopup="dialog"><img src="media/x2-v5-training.svg" alt="X2 demonstration collection, S0 training and freezing, S1 supervision and three trajectory primitives"></button>
-<div class="caption"><span><span data-en="Fig. 2　Proposed training and schematic pelvis paths.">图 2　计划中的训练流程与骨盆路径示意。</span></span><div class="links"><a href="media/x2-v5-training-zh.pdf" download>中文 PDF ↓</a><a href="media/x2-v5-training.pdf" download>English PDF ↓</a></div></div>
+<button class="fig" data-fig="training" aria-haspopup="dialog"><img src="media/x2-v6-training.svg" alt="X2 demonstration collection, S0 training and freezing, S1 supervision and three trajectory primitives"></button>
+<div class="caption"><span><span data-en="Fig. 2　Proposed training and schematic pelvis paths.">图 2　计划中的训练流程与骨盆路径示意。</span></span><div class="links"><a href="media/x2-v6-training-zh.pdf" download>中文 PDF ↓</a><a href="media/x2-v6-training.pdf" download>English PDF ↓</a></div></div>
 <ol class="flow">
 <li><h3><span data-en="Collect X2 references">采集 X2 参考动作</span></h3><p><span data-en="Plan hand and knee contacts. Solve full-body IK and replay with a dynamics tracker. Keep validated demonstrations.">规划手膝换撑和落点，通过全身逆运动学求姿态，再用动力学跟踪器闭环回放。仅保留合格示范。</span></p></li>
 <li><h3><span data-en="Train a shared S0">训练共享 S0</span></h3><p><span data-en="Initialize with behavior cloning. Train support, observation, straight crawls, pivots and arcs with PPO. Mix braking and handoffs.">用行为克隆初始化，再用 PPO 依次练习复撑、观察、直爬、原地转向和弧线爬行。最后混合训练制动与交接。</span></p></li>
@@ -92,18 +115,19 @@ dialog{border:none;border-radius:10px;width:96vw;max-width:1650px;max-height:96v
 <section id="ablation" aria-labelledby="test-title" style="margin-top:44px">
 <div class="eyebrow">PLANNED ABLATIONS</div>
 <h3 id="test-title" style="margin-top:10px"><span data-en="How will we test each component?">怎样验证每个模块的作用？</span></h3>
-<p><span data-en="Compare matched starts, obstacles and time budgets under the same full-body clearance checks. Count refusals and timeouts.">在相同的起点、障碍布局和时间预算下比较以下设置。每组沿用同一套全身净空检查，拒绝和超时也计入统计。</span></p>
-<div class="columns">
-<div><b>A　/　POSTURE</b><h3><span data-en="Posture selection">三档调姿</span></h3><p><span data-en="Compare fixed torso angles of 0°, 8° and 14° with feedback-based changes. Measure newly visible space, failed transitions and collisions.">对比固定 0°、8°、14° 和按反馈调姿。观察新增可见区域、切换失败和碰撞次数。</span></p></div>
-<div><b>B　/　MEMORY</b><h3><span data-en="Exit memory">出口记忆</span></h3><p><span data-en="Compare a single frame, a short map history and a retained exit line. Measure lost headings and premature exit decisions once legs leave view.">对比单帧、短时地图和额外保存出口线三种设置。检查桌腿离开视野后的方向丢失和提前判出。</span></p></div>
-<div><b>C　/　HANDOFF</b><h3><span data-en="Skill handoffs">交接预测</span></h3><p><span data-en="Hold the controller and candidates fixed. Compare geometry, one-step scoring and the four outcomes. Separate turning accuracy, support recovery and crawl initiation.">固定控制策略和候选集合，对比几何选路、单步评分和完整四项评分。分别统计转准、复撑和接爬。</span></p></div>
+<p><span data-en="Four layouts, two controls. Vary support with geometry held fixed, then distinguish blocked routes from missing evidence. Fix S0, the safety checks and time budget. Report correct refusals separately and count timeouts.">四类桌下布局配合两组控制实验。第一组固定几何，只改变支撑历史。第二组区分完全封堵和观测缺失。固定 S0、核验规则和时间预算，正确拒绝单列，超时保留在分母中。</span></p>
+<div class="links" style="margin-top:13px;font-size:14px"><a href="media/x2-v6-scenarios-zh.pdf" download>桌下实验布局 ↓</a><a href="media/x2-v6-scenarios.pdf" download>Study layouts ↓</a></div><div class="columns">
+<div><b>01　/　HANDOFF</b><h3><span data-en="Skill handoffs">交接预测</span></h3><p><span data-en="Hold the controller and candidates fixed. Compare geometry, one-step scoring and the four outcomes. Separate turning accuracy, support recovery and crawl initiation.">固定控制策略和候选集合，对比几何选路、单步评分和完整四项评分。分别统计转准、复撑和接爬。</span></p></div>
+<div><b>02　/　ACTIVE STEREO</b><h3><span data-en="Posture selection">三档调姿</span></h3><p><span data-en="Compare fixed torso angles of 0°, 8° and 14° with feedback-based changes. Measure newly visible space, failed transitions and collisions.">对比固定 0°、8°、14° 和按反馈调姿。观察新增可见区域、切换失败和碰撞次数。</span></p></div>
+<div><b>03　/　EXIT MEMORY</b><h3><span data-en="Exit memory">出口记忆</span></h3><p><span data-en="Compare a single frame, a short map history and a retained exit line. Measure lost headings and premature exit decisions once legs leave view.">对比单帧、短时地图和额外保存出口线三种设置。检查桌腿离开视野后的方向丢失和提前判出。</span></p></div>
+
 </div></section>
 <div id="evaluation"></div><div id="status" class="status"><b><span data-en="Current status">当前进展</span></b><p><span data-en="Static pose and synthetic stereo checks are complete for the candidate X2 configuration. Load-bearing contacts, low-posture control authority and calibration remain open. S0 and S1 training has yet to start. No closed-loop or hardware success rates are available.">已完成候选 X2 构型的静态姿态与合成双目几何检查。末端承重、低姿控制权限和本机标定待确认。S0、S1 尚未正式训练，暂无闭环或实机成功率。</span></p></div>
 </div></section>
 <section class="band film" id="film"><div class="wrap"><div class="eyebrow">05　/　WALKTHROUGH</div><div class="flex"><h2><span data-en="Project walkthrough">项目流程视频</span></h2><div id="voices" class="tabs"><button lang="zh-CN" aria-pressed="true">中文</button><button lang="en" aria-pressed="false">English</button></div></div>
-<video id="video" playsinline controls preload="metadata" src="media/X2-walkthrough-zh.mp4" poster="media/x2-film.png"></video>
-<div class="caption"><span><span data-en="X2 research design · synthetic views and illustrative motion paths">X2 方案与合成画面 · 动作路径为示意</span></span><a id="get-film" href="media/X2-walkthrough-zh.mp4" download><span data-en="Download video">下载视频</span> ↓</a></div></div></section>
-</main><footer class="wrap"><div class="flex"><span>Sense2Rise　/　AgiBot X2　·　v5.0</span><div class="links"><a href="https://github.com/AgibotTech/agibot_x2_urdf/tree/575cc6b988f976c23550e0db85aa1e5475d3652d">X2 URDF ↗</a><a href="licenses/AgiBot-LICENSE.txt"><span data-en="Model license">模型许可</span></a><a href="#top"><span data-en="Back to top">回到顶部</span> ↑</a></div></div></footer>
+<video id="video" playsinline controls preload="metadata" src="media/X2-table-zh.mp4" poster="media/x2-table-film.png"></video>
+<div class="caption"><span><span data-en="X2 research design · synthetic views and illustrative motion paths">X2 方案与合成画面 · 动作路径为示意</span></span><a id="get-film" href="media/X2-table-zh.mp4" download><span data-en="Download video">下载视频</span> ↓</a></div></div></section>
+</main><footer class="wrap"><div class="flex"><span>Sense2Rise　/　AgiBot X2　·　v6.0</span><div class="links"><a href="https://github.com/AgibotTech/agibot_x2_urdf/tree/575cc6b988f976c23550e0db85aa1e5475d3652d">X2 URDF ↗</a><a href="licenses/AgiBot-LICENSE.txt"><span data-en="Model license">模型许可</span></a><a href="#top"><span data-en="Back to top">回到顶部</span> ↑</a></div></div></footer>
 <dialog id="zoom"><form method="dialog"><b>Sense2Rise　/　X2</b><button id="fig-lang" type="button">中文图</button><button id="expand" type="button"><span data-en="Zoom">缩放</span></button><button><span data-en="Close">关闭</span> ×</button></form><div tabindex="0"><img alt="Sense2Rise · AgiBot X2"></div></dialog>
 <script>
 const by=id=>document.getElementById(id),all=s=>Array.from(document.querySelectorAll(s));
@@ -111,14 +135,18 @@ let en=new URLSearchParams(location.search).get('lang')==='en',a=1,r=0;
 const strs=all('[data-en]');strs.forEach(el=>el.dataset.cn=el.textContent);
 function tabs(id,k){all('#'+id+' button').forEach((b,i)=>b.setAttribute('aria-pressed',i===k))}
 function choose(k){
- r=k;tabs('routes',k);document.querySelector('.mapview').dataset.case=k;
+ r=k;tabs('routes',k);document.querySelector('.mapview').dataset.case=[0,3,1,2,4][k];
  const msgs=en?[
  ['Prefer B and verify the turn','Both paths have geometric clearance. In this example, the slip reduces the expected support after turning left. Check the right turn before starting it.'],
+ ['Prefer A under the same geometry','Only the support history has changed. If the right turn now makes the next crawl less likely, verify the left branch first.'],
  ['Recheck A','The box now blocks B. A has enough support in this scenario. Recheck the full sweep and the first crawl before turning left.'],
- ['Hold and seek a verified view','The exit line is uncertain. Keep support, change the view only if that motion is clear, and stop if the missing evidence cannot be obtained.']]:
+ ['Hold and seek a verified view','The exit line is uncertain. Keep support, change the view only if that motion is clear, and stop if the missing evidence cannot be obtained.'],
+ ['Reject both routes','Neither gap can fit the whole body. Exclude the two branches. If no other verified route remains, hold position. A correct refusal is recorded separately from standing.']]:
  [['优先核验右侧 B','两个缺口都能容纳身体。此例中，左臂打滑使左转后的复撑把握下降，因此先核验向右转的空间。'],
+ ['桌子和箱子不动，优先核验 A','此例只改变支撑历史。右臂打滑使右转后的接爬更困难，优先复核左转和复撑。实际偏好须由配对实验验证。'],
  ['重新核验左侧 A','箱子移到右边，挡住了 B。此例中左侧支撑稳定，确认左转时的全身扫掠和起爬空间后，再向左转。'],
- ['保持支撑，尝试补看','出口线暂不可信。只有观察动作本身通过核验时才调整视角。如果仍然缺少证据，就停下。']];
+ ['保持支撑，尝试补看','出口线暂不可信。只有观察动作本身通过核验时才调整视角。如果仍然缺少证据，就停下。'],
+ ['两个缺口都不放行','已观测到两侧都被挡住，排除这两个候选。如果没有其他已核验的路线，就保持支撑。正确拒绝单列，不能计作成功起身。']];
  by('answer').textContent=msgs[k][0];by('why').textContent=msgs[k][1]
 }
 function angle(k){
@@ -127,19 +155,31 @@ function angle(k){
  by('peak').textContent=[44.55,51.16,55.81][k];by('hits').textContent=hits;by('meter').style.width=hits/357*100+'%';
  by('tradeoff').textContent=(en?['The lowest pose needs less overhead space. In this view, the box is harder to reconstruct.','The 8° pose exposes more of the box. Its extra height still requires a clearance check.','The 14° pose captures the most points here. At 55.81 cm it already exceeds a 55 cm clearance, even before motion.']:['0° 档占用的上方空间最小，这组视角能重复测准的箱面点也最少。','8° 档能看到更多箱面。抬胸需要额外空间，仍应核验整个姿态切换过程。','14° 档重复测准的点最多。但最高点已经达到 55.81 cm，静态下也放不进净高 55 cm 的空间。'])[k]
 }
+let m=0;
+function remember(k){
+ m=k;tabs('memory-tabs',k);by('mem-view').dataset.mode=k;
+ const labels=en?[
+ ['Keep crawling under the second table','Crossing the seam only updates route progress. Confirm the next opening and recheck each short motion.'],
+ ['Request a separate clearance check','Only sufficient outward pelvis travel beyond a trusted outer edge triggers a check. Require current 3D evidence for the entire rising motion, stable support and an available controller.'],
+ ['Stop using the remembered line','Slip or lost localization breaks the relationship between the robot and the line. Re-establish position, observe again or hold.']]:
+ [['跨过内边界，仍在桌下','这里记录通道进展。继续跟踪下一组桌腿，重新核验下一段运动，不能把当前边界用作起身依据。'],
+ ['到达外缘，先请求独立检查','只有骨盆沿可信外法向移出足够距离，才触发检查。还要有覆盖起身全过程的实测净空、稳定支撑和有效的接管策略。'],
+ ['撤销受影响的出口记录','发生明显滑移或定位丢失后，旧出口线和当前身体位置失去可靠关联。重新定位、补看，无法核验时保持支撑。']];
+ by('mem-title').textContent=labels[k][0];by('mem-body').textContent=labels[k][1]
+}
 const vid=by('video');
-function setFilm(k){tabs('voices',k);const path='media/X2-walkthrough-'+(k?'en':'zh')+'.mp4';by('get-film').setAttribute('href',path);
+function setFilm(k){tabs('voices',k);const path='media/X2-table-'+(k?'en':'zh')+'.mp4';by('get-film').setAttribute('href',path);
  if(vid.getAttribute('src')!==path){
   const active=!vid.paused,progress=vid.duration?vid.currentTime/vid.duration:0;
   vid.onloadedmetadata=()=>{vid.onloadedmetadata=null;if(progress>0&&progress<1)vid.currentTime=progress*vid.duration;if(active)vid.play().catch(()=>{})};
   vid.setAttribute('src',path);vid.load()
  }}
-function writeLang(){document.documentElement.lang=en?'en':'zh-CN';document.title=en?'Sense2Rise · Stereo recovery on AgiBot X2':'Sense2Rise · 智元灵犀 X2 自主脱困与起身';
- by('switch').textContent=en?'中文':'EN';strs.forEach(el=>el.textContent=el.dataset[en?'en':'cn']);choose(r);angle(a);setFilm(+en)}
+function writeLang(){document.documentElement.lang=en?'en':'zh-CN';document.title=en?'Sense2Rise · Under-table recovery on AgiBot X2':'Sense2Rise · 智元灵犀 X2 自主脱困与起身';
+ by('switch').textContent=en?'中文':'EN';strs.forEach(el=>el.textContent=el.dataset[en?'en':'cn']);choose(r);angle(a);remember(m);setFilm(+en)}
 by('switch').onclick=()=>{en=!en;writeLang();const u=new URL(location.href);if(en)u.searchParams.set('lang','en');else u.searchParams.delete('lang');if(location.protocol!=='file:')history.replaceState(null,'',u)};
-for(const [id,fn] of [['angles',angle],['routes',choose],['voices',setFilm]])all('#'+id+' button').forEach((b,i)=>b.onclick=()=>fn(i));
+for(const [id,fn] of [['memory-tabs',remember],['angles',angle],['routes',choose],['voices',setFilm]])all('#'+id+' button').forEach((b,i)=>b.onclick=()=>fn(i));
 const dialog=by('zoom');let kind='',cn=false;
-function putFig(){dialog.querySelector('img').src='media/x2-v5-'+kind+(cn?'-zh':'')+'.svg';by('fig-lang').textContent=cn?'English':'中文图';dialog.querySelector('div').scrollTo(0,0)}
+function putFig(){dialog.querySelector('img').src='media/x2-v6-'+kind+(cn?'-zh':'')+'.svg';by('fig-lang').textContent=cn?'English':'中文图';dialog.querySelector('div').scrollTo(0,0)}
 all('.fig').forEach(b=>b.onclick=()=>{kind=b.dataset.fig;cn=!en;dialog.classList.remove('zoom');putFig();dialog.showModal()});
 by('fig-lang').onclick=()=>{cn=!cn;putFig()};by('expand').onclick=()=>dialog.classList.toggle('zoom');dialog.onclick=e=>{if(e.target===dialog)dialog.close()};writeLang()
 </script></body></html>
