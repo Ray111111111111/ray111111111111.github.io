@@ -33,7 +33,7 @@ ROOF 的定量结果以最终论文评测为准，万圣节 Demo 为团队项目
 
 ## Sense2Rise 项目页
 
-`public/sense2rise/` 随个人站一起发布。智元灵犀 X2 为主要研究平台，图中姿态为设计示意。转向与可见性记录来自 Unitree G1 仿真。项目页展示轻量 S1 决策、共享 S0 控制、独立起身许可和训练计划。框架图可点击放大。
+`public/sense2rise/` 随个人站一起发布。智元灵犀 X2 前视双目与本体感知方案包括出口记忆、技能交接预测、共享 S0 控制与独立起身核验。项目页提供三档静态观测对照、交互选路示例、双语框架图与视频。动态能力仍待训练和验证。
 
 [框架图](https://ray111111111111.github.io/sense2rise/#system) · [地图课程](https://ray111111111111.github.io/sense2rise/#curriculum) · [策略训练](https://ray111111111111.github.io/sense2rise/#learn) · [双语视频](https://ray111111111111.github.io/sense2rise/#film)
 

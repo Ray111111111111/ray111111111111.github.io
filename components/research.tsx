@@ -29,7 +29,7 @@ export function Research({ language }: { language: Language }) {
           <span className="ongoing">{t(SENSE2RISE.status, SENSE2RISE.statusEn)}</span>
         </div>
         <h4>{t("受限空间中的人形机器人自主脱困与起身","Humanoid self-recovery in confined spaces")}</h4>
-        <p>{t("桌下最近的出口被挡住时，往哪边转才能接着爬？我正在为智元灵犀 X2 设计轻量决策策略，结合头部激光雷达、固定深度相机和身体反馈选路，待全身脱困后再起身。","When the nearest exit under a table is blocked, which turn lets the robot keep crawling? I’m designing a compact policy for AgiBot X2 that uses head-mounted LiDAR, a fixed depth camera and body feedback to select a route before standing up.")}</p>
+        <p>{t("桌下出口被挡住时，往哪边转才能接着爬？我正在为智元灵犀 X2 设计只用前视双目与本体感知的脱困系统。上层比较候选出口和动作交接条件，下层用同一策略学习直爬、原地转向与弧线爬行。","Which turn leaves room for the next crawl? I’m designing a recovery system for AgiBot X2 using only front stereo and proprioception. A planner compares exits and skill handoffs. One whole-body policy is designed to learn straight crawls, pivots and curved crawls.")}</p>
         <div className="study-actions">
           <a href={projectUrl}>{t("项目主页","Project page")} <ArrowUpRight/></a>
           <a href={projectUrl + "#system"}>{t("算法框架","Architecture")} <ArrowUpRight/></a>

@@ -158,13 +158,13 @@ export const projects = [
   {
     "id": "amp",
     "category": "rl",
-    "name": "G1 Recovery",
+    "name": "AMP Recovery",
     "subtitle": "在约束中，重新站起来。",
     "subtitleEn": "Finding a way to stand again.",
     "label": "AMP · 迁移与真机验证",
     "labelEn": "AMP · Simulation to reality",
-    "description": "让 29 自由度 G1 在压板约束下改变支撑、移出覆盖，再恢复站立。",
-    "descriptionEn": "Teaching a 29-DoF G1 to change support, escape overhead constraints, and recover standing.",
+    "description": "让 29 自由度人形机器人在压板约束下改变支撑、移出覆盖，再恢复站立。",
+    "descriptionEn": "Teaching a 29-DoF humanoid to change support, escape overhead constraints, and recover standing.",
     "status": "已完成真机测试",
     "statusEn": "Hardware tested",
     "tags": [
