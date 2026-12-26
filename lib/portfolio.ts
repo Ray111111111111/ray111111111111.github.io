@@ -1,12 +1,11 @@
 export type Language = "zh" | "en";
 export const CONTACT = {
   "email": "ray1sg0d0712@gmail.com",
-  "github": "https://github.com/Ray111111111111",
-  "repository": "https://github.com/Ray111111111111/G1Recovery_AMP"
+  "github": "https://github.com/Ray111111111111"
 };
 export const SENSE2RISE = {
   url: "./sense2rise/",
-  poster: "./sense2rise/media/g1_blocked_box.png",
+  poster: "./sense2rise/media/g1_table.png",
   title: "Sense2Rise",
   status: "进行中",
   statusEn: "In progress",
@@ -21,6 +20,21 @@ export const ROOF_DEMO = {
   "paperUrl": "./paper/roof-paper.pdf"
 };
 export const experiences = [
+  {
+    "id": "agibot",
+    "kind": "internship",
+    "company": "智元机器人 · 深圳灵犀团队",
+    "companyEn": "AGIBOT · Lingxi team, Shenzhen",
+    "title": "运动控制算法实习生",
+    "titleEn": "Motion control algorithms intern",
+    "date": "至今",
+    "dateEn": "Present",
+    "status": "实习中",
+    "statusEn": "Current internship",
+    "text": "目前在深圳的灵犀团队实习，方向是人形机器人运动控制算法。",
+    "textEn": "I’m interning with the Lingxi team in Shenzhen, focusing on motion control for humanoid robots.",
+    "tags": ["Humanoid robotics", "Motion control"]
+  },
   {
     "id": "hku",
     "kind": "research",
@@ -38,25 +52,6 @@ export const experiences = [
       "SMP / AMP",
       "PPO",
       "Sim-to-Real"
-    ]
-  },
-  {
-    "id": "chaowei",
-    "kind": "internship",
-    "company": "超维动力",
-    "companyEn": "超维动力",
-    "title": "强化学习运动控制算法实习",
-    "titleEn": "RL motion-control internship",
-    "date": "原定 2026.11",
-    "dateEn": "Planned for Nov 2026",
-    "status": "计划入职",
-    "statusEn": "Planned",
-    "text": "拟参与人形机器人全身运动控制、强化学习与动作模仿，支持运动数据处理、策略训练及部署测试。",
-    "textEn": "Planned work on humanoid whole-body control, reinforcement learning, motion imitation, motion-data processing, policy training, and deployment tests.",
-    "tags": [
-      "Whole-body control",
-      "Motion imitation",
-      "RL"
     ]
   },
   {
@@ -133,8 +128,8 @@ export const projects = [
     "result": "95 / 150",
     "resultLabel": "七类真实障碍中的恢复成功",
     "resultLabelEn": "Successful recoveries across seven hardware obstacle scenes",
-    "note": "最终论文：导向板 88.5%、随机自由板 98.6%；去几何奖励后导向板降至 18.9%。真机障碍场景 95/150（63.3%），另有平地对照 20/20。成功要求 20 秒内站起并连续保持 3 秒。万圣节 demo 是团队项目展示，定量成绩依据论文独立评测。",
-    "noteEn": "Final paper: 88.5% on guided plates and 98.6% on randomized free plates; removing geometric guidance reduces guided success to 18.9%. Hardware obstacle success is 95/150 (63.3%), plus a separate 20/20 flat-ground control. Success requires standing within 20 seconds and holding for 3 seconds. The Halloween demo presents the team project; quantitative results come from the paper evaluation.",
+    "note": "论文报告的导向板和随机自由板成功率分别为 88.5% 和 98.6%。去掉几何奖励后，导向板成功率降至 18.9%。真机障碍场景 95/150（63.3%），另有平地对照 20/20。成功要求 20 秒内站起并连续保持 3 秒。万圣节 demo 是团队项目展示，定量成绩依据论文独立评测。",
+    "noteEn": "The paper reports 88.5% success on guided plates and 98.6% on randomized free plates. Removing geometric guidance reduces guided success to 18.9%. Hardware obstacle success is 95/150 (63.3%), plus a separate 20/20 flat-ground control. Success requires standing within 20 seconds and holding for 3 seconds. The Halloween demo presents the team project; quantitative results come from the paper evaluation.",
     "paperUrl": "./paper/roof-paper.pdf",
     "detailImage": "./paper/roof-hardware.png",
     "metrics": [
@@ -154,85 +149,5 @@ export const projects = [
         "labelEn": "Seven obstacle scenes · hardware"
       }
     ]
-  },
-  {
-    "id": "amp",
-    "category": "rl",
-    "name": "AMP Recovery",
-    "subtitle": "在约束中，重新站起来。",
-    "subtitleEn": "Finding a way to stand again.",
-    "label": "AMP · 迁移与真机验证",
-    "labelEn": "AMP · Simulation to reality",
-    "description": "让 29 自由度人形机器人在压板约束下改变支撑、移出覆盖，再恢复站立。",
-    "descriptionEn": "Teaching a 29-DoF humanoid to change support, escape overhead constraints, and recover standing.",
-    "status": "已完成真机测试",
-    "statusEn": "Hardware tested",
-    "tags": [
-      "PPO",
-      "AMP",
-      "MuJoCo / MJLab"
-    ],
-    "video": "./media/amp-guided-four-windows.mp4",
-    "poster": "./media/amp-guided-four-windows.jpg",
-    "goal": "直接追求身体高度容易导致顶板与卡滞。目标是在保留运动先验的同时，让策略探索低位调整与有效脱困。",
-    "goalEn": "A pure height objective can produce pushing and jamming. The goal is to retain a motion prior while enabling low-posture adjustments and escape.",
-    "work": [
-      "完成 IsaacLab → MuJoCo / MJLab 迁移，对齐 29 轴观测、动作与执行接口。",
-      "建立八动作恢复基线，接入几何进展反馈，平衡任务与风格奖励。",
-      "通过观测与控制接口对齐、实机反馈调参，完成 Sim-to-Real 与真机测试。"
-    ],
-    "workEn": [
-      "Migrated from IsaacLab to MuJoCo / MJLab and aligned the 29-joint observation, action, and control interfaces.",
-      "Established an eight-motion recovery baseline and integrated geometric progress rewards with task/style balancing.",
-      "Completed sim-to-real transfer and hardware tests through interface alignment and hardware-informed tuning."
-    ],
-    "result": "96.48%",
-    "resultLabel": "2,048 初态仿真站立率",
-    "resultLabelEn": "Standing rate over 2,048 simulated starts",
-    "note": "单个 checkpoint、单次评测：20 秒内进入站姿并保持 3 秒。几何脱困另行统计；该百分比为仿真结果。",
-    "noteEn": "One checkpoint and evaluation run: enter standing within 20 seconds and hold for 3 seconds. Geometric escape is evaluated separately. This percentage is from simulation.",
-    "paperUrl": "",
-    "detailImage": "",
-    "metrics": []
-  },
-  {
-    "id": "host",
-    "category": "rl",
-    "name": "HoST Adaptation",
-    "subtitle": "先改变接触，再恢复自由。",
-    "subtitleEn": "Change contact. Recover freedom.",
-    "label": "HoST · 多目标策略适配",
-    "labelEn": "HoST · Multi-objective adaptation",
-    "description": "从 23 到 29 自由度，复用多 critic 结构，协调板下脱困与离板后的起身。",
-    "descriptionEn": "Adapting 23 to 29 DoF and reusing multiple critics to coordinate escape and subsequent standing.",
-    "status": "阶段性仿真成果",
-    "statusEn": "Simulation results",
-    "tags": [
-      "Multi-critic PPO",
-      "Reward design",
-      "29 DoF"
-    ],
-    "video": "./media/host-recovery.mp4",
-    "poster": "./media/host-cover.jpg",
-    "goal": "让起身目标与脱困目标在同一个策略中协调，减少持续约束下蜷腿、硬顶与停滞。",
-    "goalEn": "Coordinate standing and escape in a single policy, reducing leg folding, pushing, and stalling under persistent constraints.",
-    "work": [
-      "完成 23 → 29 DoF 与 mjlab 适配，处理腰腕执行器约束。",
-      "复用第四个 target critic 承接脱困目标，在分组优势归一化后进行阶段加权。",
-      "结合腿姿、躯干位移与离板门控，分场景评估成功与失败。"
-    ],
-    "workEn": [
-      "Adapted 23 to 29 DoF in mjlab and addressed waist/wrist actuator constraints.",
-      "Reused the fourth target critic for escape and applied stage-dependent weights after per-group advantage normalization.",
-      "Combined leg posture, torso progress, and clearance gates, evaluating outcomes by scenario."
-    ],
-    "result": "87.98% / 98.01%",
-    "resultLabel": "上下板 / 自由板仿真起身率",
-    "resultLabelEn": "Guided-board / free-board simulated standing rate",
-    "note": "为受困适配后的评测；观测与评测协议不同于原 HoST 的直接迁移对照，不与 AMP 百分比直接排名。",
-    "noteEn": "Results after constrained-task adaptation. Observations and evaluation differ from original HoST transfer baselines and AMP; percentages are not a direct ranking.",
-    "paperUrl": "",
-    "detailImage": "",
-    "metrics": []
   }
 ];

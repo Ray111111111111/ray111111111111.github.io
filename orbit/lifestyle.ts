@@ -7,7 +7,7 @@ export const mixtape = [
 ];
 
 export const games = [
-  { id: 730, name: "Counter-Strike 2", zh: "反恐精英 2", short: "CS2", genre: "FPS / TEAMPLAY", number: "2000+", unit: "小时", unitEn: "hours", image: "../orbit/games/730.jpg", color: "#ecad65", description: "竞技、配合与每一回合的判断。CS2 的累计游玩时间已超过 2000 小时。", descriptionEn: "Competition, teamwork, and round-by-round decisions. Over 2,000 hours of personal playtime in CS2." },
+  { id: 730, name: "Counter-Strike 2", zh: "反恐精英 2", short: "CS2", genre: "FPS / TEAMPLAY", number: "2000+", unit: "小时", unitEn: "hours", image: "../orbit/games/730.jpg", color: "#ecad65", description: "以前很爱打 CS2，累计玩了两千多小时。算起来已经很久没开过游戏了。", descriptionEn: "I used to love CS2 and put over 2,000 hours into it. It’s been a long time since I last played." },
   { id: 105600, name: "Terraria", zh: "泰拉瑞亚", short: "TERRARIA", genre: "SANDBOX / ADVENTURE", number: "EXPLORE", unit: "探索与建造", unitEn: "Explore & build", image: "../orbit/games/105600.jpg", color: "#8fca9a", description: "挖掘、探索、建造，也迎接地下与远方的冒险。", descriptionEn: "Digging, exploring, building, and venturing into the unknown." },
   { id: 289070, name: "Civilization VI", zh: "文明 VI", short: "CIV VI", genre: "4X / STRATEGY", number: "ONE MORE", unit: "再来一回合", unitEn: "One more turn", image: "../orbit/games/289070.jpg", color: "#b9a2df", description: "在回合之间做选择，让一个文明慢慢生长。", descriptionEn: "Turn-by-turn decisions, watching a civilization take shape." },
   { id: 413150, name: "Stardew Valley", zh: "星露谷物语", short: "STARDEW", genre: "FARMING / LIFE SIM", number: "SLOW DOWN", unit: "切换生活节奏", unitEn: "A slower rhythm", image: "../orbit/games/413150.jpg", color: "#82c5df", description: "种田、四季与小镇生活，换一种节奏度过游戏时光。", descriptionEn: "Farming, seasons, and small-town life — a different pace of play." },

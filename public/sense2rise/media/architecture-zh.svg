@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="944" viewBox="0 0 1320 944" role="img" aria-labelledby="title desc" lang="zh-CN">
+  <title id="title">Sense2Rise · G1 桌下与夹缝脱困研究架构</title>
+  <desc id="desc">同步感知与本体反馈输入共享 S1。P2 预测仅用于提案与排序。实测证据独立核验候选和执行，S0-Crawl 与 S0-Gap 各自训练，向 S1 返回执行反馈。全身脱离后独立检查起身。</desc>
+  <defs>
+    <style>
+      text{font-family:"Microsoft YaHei","Noto Sans CJK SC","PingFang SC",sans-serif;fill:#152f45}
+      .t{font-size:34px;font-weight:bold}.h{font-size:23px;font-weight:bold}.p{font-size:18px}.s{font-size:16px}
+      .label{font-size:16px;font-weight:bold;letter-spacing:1px}.blue{fill:#1d5bb2}.teal{fill:#006f67}.muted{fill:#455e71}
+      .white{fill:#fff}.gold{fill:#8b500f}.path{fill:none;stroke:#49647b;stroke-width:2.5;stroke-linejoin:round;marker-end:url(#a)}
+      .feedback{fill:none;stroke:#00766e;stroke-width:2.5;stroke-linejoin:round;marker-end:url(#b)}
+    </style>
+    <marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#49647b"/></marker>
+    <marker id="b" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#00766e"/></marker>
+  </defs>
+  <rect width="1320" height="944" fill="#f7fafc"/>
+  <text x="54" y="47" class="label blue">Sense2Rise   /   UNITREE G1   ·   29 DoF</text>
+  <text x="54" y="94" class="t">哪里能通过，哪里能借力？</text>
+  <text x="1266" y="47" text-anchor="end" class="label muted">G1 Crawl + Gap v1    /    2026-12-26</text>
+  <text x="1266" y="89" text-anchor="end" class="p muted">仿真研发方案  ·  两个新运动专家均待训练</text>
+
+  <rect x="94" y="127" width="558" height="110" rx="13" fill="#fff" stroke="#b3c6d6"/>
+  <text x="119" y="162" class="h">01   头部 360° LiDAR + 固定深度</text>
+  <text x="119" y="195" class="p">时间对齐，保留三维几何与观测有效期</text>
+  <text x="119" y="220" class="s muted">分层记录实测命中、已验证自由空间、未知区域</text>
+  <rect x="678" y="127" width="548" height="110" rx="13" fill="#fff" stroke="#b3c6d6"/>
+  <text x="703" y="162" class="h">02   本体历史与执行反馈</text>
+  <text x="703" y="195" class="p">IMU、关节状态、历史动作、接触与滑移估计</text>
+  <text x="703" y="220" class="s muted">仿真真值力、场景编号和未来标签不进入执行输入</text>
+  <path class="path" d="M265 237V284"/>
+  <path class="path" d="M570 237V284"/>
+  <path class="path" d="M955 237V284"/>
+  <rect x="94" y="286" width="342" height="124" rx="13" fill="#eef0fc" stroke="#c6c9e7"/>
+  <text x="119" y="325" class="h">P2   遮挡区补全</text>
+  <text x="119" y="359" class="p">预测几何与不确定性单独保存</text>
+  <text x="119" y="387" class="s muted">仅用于提出候选、排序和拒绝</text>
+  <path class="path" stroke-dasharray="6 4" d="M436 348H491"/>
+  <rect x="494" y="286" width="732" height="124" rx="13" fill="#183650"/>
+  <text x="521" y="325" class="h white">S1   共享决策网络</text>
+  <text x="1199" y="324" text-anchor="end" class="p white">CNN  +  GRU  +  MLP</text>
+  <text x="521" y="359" class="p white">结合受困关系和历史反馈，比较出口、姿态、手臂与候选扶点</text>
+  <text x="521" y="387" class="s white">用同一仿真快照实跑多个分支，学习动作结果和下一步交接成功率</text>
+  <path class="path" d="M860 410V454"/>
+  <path class="path" d="M94 182H54V499H91"/>
+  <text transform="translate(40 395) rotate(-90)" class="s muted">实测三维证据</text>
+  <rect x="94" y="456" width="1132" height="88" rx="12" fill="#fff3dc" stroke="#d4a568"/>
+  <text x="119" y="491" class="h gold">独立安全检查</text>
+  <text x="119" y="520" class="s gold">发令前与执行中</text>
+  <text x="336" y="491" class="p">核验新鲜实测空间、全身扫掠、制动、支撑与预期接触范围</text>
+  <text x="336" y="520" class="p gold">未知、过期或预测均不能放行。风险出现时受控卸载、保持或求助。</text>
+  <path class="path" d="M372 544V589"/>
+  <path class="path" d="M952 544V589"/>
+  <rect x="94" y="591" width="558" height="163" rx="13" fill="#e8f1ff" stroke="#9ebee6"/>
+  <text x="119" y="629" class="h blue">S0-Crawl   桌下双高度爬行</text>
+  <text x="119" y="664" class="p">指令　速度、转向、目标骨盆高度与姿态</text>
+  <text x="119" y="696" class="p">高位屈膝  /  低位前臂支撑  /  过渡与刹停</text>
+  <text x="119" y="730" class="s muted">两档均受限时，定向挪动分支待验证，当前禁用</text>
+  <rect x="678" y="591" width="548" height="163" rx="13" fill="#e4f5f1" stroke="#8cc7bc"/>
+  <text x="703" y="629" class="h teal">S0-Gap   侧卧夹缝脱困</text>
+  <text x="703" y="664" class="p">指令　撤离方向、目标横滚、手侧、扶点与法向</text>
+  <text x="703" y="696" class="p">沿缝挪动  /  伸手试触 → 借力移重 → 转髋移出</text>
+  <text x="703" y="730" class="s muted">上侧手需确认可用，稳定试触后方可逐步加载</text>
+  <path class="feedback" d="M952 775H1271V182H1229"/>
+  <text transform="translate(1297 589) rotate(-90)" class="s teal">两套 S0 的实际执行反馈</text>
+  <path d="M372 754V775H952V754" fill="none" stroke="#49647b" stroke-width="2.5"/>
+  <path class="path" d="M660 775V810"/>
+  <rect x="94" y="812" width="1132" height="69" rx="12" fill="#e7edf2"/>
+  <text x="119" y="855" class="h">独立起身许可</text>
+  <text x="336" y="855" class="p">全身脱离约束  +  交接稳定  +  起身扫掠实测通过　→　平地起身并站稳</text>
+  <text x="660" y="919" text-anchor="middle" class="s muted">两套 S0 各自从头训练，首版只接收本体反馈与动作目标。控制频率 50 Hz，输出 29 维关节动作。</text>
+</svg>

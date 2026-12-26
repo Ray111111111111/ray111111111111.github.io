@@ -155,3 +155,9 @@
   .glass-profile-fallback,.liquid-profile .glass{background:#f8fff0ed}
 }
 @media(prefers-reduced-motion:reduce){.ambient-background>span{animation:none;will-change:auto}}
+
+.orbit-header .orbit-brand{gap:5px;font-size:14px}
+.orbit-research-poster{display:block;background:#fff}
+.orbit-research-poster img{display:block;width:100%;height:clamp(210px,32vw,385px);object-fit:contain}
+.orbit-research-plan.research-content{grid-template-columns:1fr}
+.orbit-research-plan.research-content>div:first-child>p:last-child{max-width:70ch;font-size:14px;line-height:1.85}

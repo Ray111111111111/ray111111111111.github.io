@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="944" viewBox="0 0 1320 944" role="img" aria-labelledby="title desc" lang="en">
+  <title id="title">Sense2Rise · Proposed recovery architecture for the Unitree G1 under tables and in narrow gaps</title>
+  <desc id="desc">A shared S1 network combines synchronized sensing and proprioceptive feedback. P2 predictions only guide candidate selection. An independent monitor checks each action against measured geometry. Two separately trained motion experts, S0-Crawl and S0-Gap, report execution feedback to S1. A final independent check permits standing only after the entire body is clear.</desc>
+  <defs>
+    <style>
+      text{font-family:"Segoe UI",Arial,"Helvetica Neue",sans-serif;fill:#152f45}
+      .t{font-size:32px;font-weight:bold}.h{font-size:22px;font-weight:bold}.p{font-size:18px}.s{font-size:16px}
+      .label{font-size:16px;font-weight:bold;letter-spacing:1px}.blue{fill:#1d5bb2}.teal{fill:#006f67}.muted{fill:#455e71}
+      .white{fill:#fff}.gold{fill:#8b500f}.path{fill:none;stroke:#49647b;stroke-width:2.5;stroke-linejoin:round;marker-end:url(#a)}
+      .feedback{fill:none;stroke:#00766e;stroke-width:2.5;stroke-linejoin:round;marker-end:url(#b)}
+    </style>
+    <marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#49647b"/></marker>
+    <marker id="b" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#00766e"/></marker>
+  </defs>
+  <rect width="1320" height="944" fill="#f7fafc"/>
+  <text x="54" y="47" class="label blue">Sense2Rise   /   UNITREE G1   ·   29 DoF</text>
+  <text x="54" y="94" class="t">Where can G1 pass or find support?</text>
+  <text x="1266" y="47" text-anchor="end" class="label muted">G1 Crawl + Gap v1    /    2026-12-26</text>
+  <text x="1266" y="89" text-anchor="end" class="p muted">Simulation design  ·  Both motion experts await training</text>
+
+  <rect x="94" y="127" width="558" height="110" rx="13" fill="#fff" stroke="#b3c6d6"/>
+  <text x="119" y="162" class="h">01   Head-mounted 360° LiDAR + fixed depth</text>
+  <text x="119" y="195" class="p">Align 3D observations in time and track their age.</text>
+  <text x="119" y="220" class="s muted">Separate measured returns, verified free space and unknown space.</text>
+  <rect x="678" y="127" width="548" height="110" rx="13" fill="#fff" stroke="#b3c6d6"/>
+  <text x="703" y="162" class="h">02   Proprioception and execution feedback</text>
+  <text x="703" y="195" class="p">IMU, joint states, prior actions, contact and slip estimates</text>
+  <text x="703" y="220" class="s muted">Exclude simulator forces, scene IDs and future labels at deployment.</text>
+  <path class="path" d="M265 237V284"/>
+  <path class="path" d="M570 237V284"/>
+  <path class="path" d="M955 237V284"/>
+  <rect x="94" y="286" width="342" height="124" rx="13" fill="#eef0fc" stroke="#c6c9e7"/>
+  <text x="119" y="325" class="h">P2   Map completion</text>
+  <text x="119" y="359" class="p">Isolate predictions and uncertainty</text>
+  <text x="119" y="387" class="s muted">Only propose, rank or reject candidates.</text>
+  <path class="path" stroke-dasharray="6 4" d="M436 348H491"/>
+  <rect x="494" y="286" width="732" height="124" rx="13" fill="#183650"/>
+  <text x="521" y="325" class="h white">S1   Shared decision network</text>
+  <text x="1199" y="324" text-anchor="end" class="p white">CNN  +  GRU  +  MLP</text>
+  <text x="521" y="359" class="p white">Use constraints and feedback to compare exits, poses, arms and handholds.</text>
+  <text x="521" y="387" class="s white">Roll out alternatives from the same state to learn outcomes and handoff success rates.</text>
+  <path class="path" d="M860 410V454"/>
+  <path class="path" d="M94 182H54V499H91"/>
+  <text transform="translate(40 425) rotate(-90)" class="s muted">Measured 3D geometry</text>
+  <rect x="94" y="456" width="1132" height="88" rx="12" fill="#fff3dc" stroke="#d4a568"/>
+  <text x="119" y="491" class="h gold">Independent safety gate</text>
+  <text x="119" y="520" class="s gold">Before and during execution</text>
+  <text x="397" y="491" class="p">Check current measurements, whole-body swept volume, braking, support and contact limits.</text>
+  <text x="397" y="520" class="p gold">Unknown, stale or predicted space cannot authorize motion. Unload, hold or seek help if at risk.</text>
+  <path class="path" d="M372 544V589"/>
+  <path class="path" d="M952 544V589"/>
+  <rect x="94" y="591" width="558" height="163" rx="13" fill="#e8f1ff" stroke="#9ebee6"/>
+  <text x="119" y="629" class="h blue">S0-Crawl   Two crawl heights under a table</text>
+  <text x="119" y="664" class="p">Targets · Speed, turning, pelvis height and posture</text>
+  <text x="119" y="696" class="p">High kneeling crawl  /  Low forearm crawl  /  Switch and brake</text>
+  <text x="119" y="730" class="s muted">If neither fits, directed shifting is disabled pending validation.</text>
+  <rect x="678" y="591" width="548" height="163" rx="13" fill="#e4f5f1" stroke="#8cc7bc"/>
+  <text x="703" y="629" class="h teal">S0-Gap   Side-lying escape from a narrow gap</text>
+  <text x="703" y="664" class="p">Targets · Exit direction, roll, hand, contact point and normal</text>
+  <text x="703" y="696" class="p">Shift along the gap  /  Probe → shift weight → rotate hips out</text>
+  <text x="703" y="730" class="s muted">Verify the upper hand is free. Load gradually after a stable probe.</text>
+  <path class="feedback" d="M952 775H1271V182H1229"/>
+  <text transform="translate(1297 613) rotate(-90)" class="s teal">Execution feedback from both S0 experts</text>
+  <path d="M372 754V775H952V754" fill="none" stroke="#49647b" stroke-width="2.5"/>
+  <path class="path" d="M660 775V810"/>
+  <rect x="94" y="812" width="1132" height="69" rx="12" fill="#e7edf2"/>
+  <text x="119" y="855" class="h">Independent rise check</text>
+  <text x="397" y="855" class="p">Whole body clear  +  stable handoff  +  verified rise path  →  Stand steadily on level ground</text>
+  <text x="660" y="919" text-anchor="middle" class="s muted">Train each S0 expert from scratch. Initial inputs are proprioceptive feedback and motion targets only. Each outputs 29 joint actions at 50 Hz.</text>
+</svg>

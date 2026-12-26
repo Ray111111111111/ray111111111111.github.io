@@ -1,74 +1,60 @@
-import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, FileText, Play, CodeXml } from "lucide-react";
-import { CONTACT, projects, ROOF_DEMO, SENSE2RISE, type Language } from "../lib/portfolio";
+import { useRef, useState } from "react";
+import { ArrowUpRight, FileText, Play } from "lucide-react";
+import { projects, ROOF_DEMO, SENSE2RISE, type Language } from "../lib/portfolio";
 import { ProjectExplorer } from "./project-explorer";
-
-type Project = typeof projects[number];
 
 export function Research({ language }: { language: Language }) {
   const t = (zh: string, en: string) => language === "zh" ? zh : en;
-  const [selected, setSelected] = useState<Project | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
+  const [opened, setOpened] = useState(false);
   const projectUrl = SENSE2RISE.url + (language === "en" ? "?lang=en" : "");
-
-  useEffect(() => {
-    if (selected) {
-      if (!dialog.current?.open) dialog.current?.showModal();
-      dialog.current?.scrollTo(0, 0);
-    } else dialog.current?.close();
-  }, [selected]);
-
+  const roof = projects.find(p => p.id === "roof")!;
+  const showDetails = () => {
+    setOpened(true);
+    dialog.current?.showModal();
+    dialog.current?.scrollTo(0, 0);
+  };
   return <>
     <article className="study" id="sense2rise">
       <a className="preview concept" href={projectUrl} aria-label={t("打开 Sense2Rise 项目页","Open Sense2Rise")}>
-        <img src={SENSE2RISE.poster} alt={t("宇树 G1 桌下受困示意，出口被纸箱挡住","Unitree G1 with a box blocking the table exit")} />
+        <img src={SENSE2RISE.poster} width="1088" height="633" alt={t("G1 在桌下以前臂支撑身体","A G1 bracing on its forearms beneath a table")} />
       </a>
       <div>
         <div className="study-line">
           <h3><a href={projectUrl}>Sense2Rise</a></h3>
-          <span className="ongoing">{t(SENSE2RISE.status, SENSE2RISE.statusEn)}</span>
+          <span className="ongoing">{t("进行中", "In progress")}</span>
         </div>
-        <h4>{t("受限空间中的人形机器人自主脱困与起身","Humanoid self-recovery in confined spaces")}</h4>
-        <p>{t("受困后，宇树 G1 该往哪边移动，才能留出起身空间？我在仿真中结合头部 360° 激光雷达、固定深度相机与本体反馈比较出口，研究机器人转向后能否继续爬行，以及何时可以起身。","Where should a trapped Unitree G1 move to make room to stand? I use simulated 360° LiDAR, fixed depth and proprioception to compare exits, check whether a turn leaves the robot ready to crawl, and decide when it can rise.")}</p>
+        <h4>{t("桌下与夹缝中的人形机器人自主脱困","Humanoid recovery under tables and in narrow gaps")}</h4>
+        <p>{t("桌下需要选择爬行高度，夹缝里则要判断能否沿缝退出，或借助支撑转髋脱身。我正在设计一个共享决策策略，利用局部三维观测和上一步的执行反馈，调度两套独立的运动策略。","Under a table, a robot needs to choose how low to crawl. In a gap, it may need to slide out or brace and turn its hips. I’m designing a shared policy that uses partial 3D observations and motion feedback to select between two specialist controllers.")}</p>
         <div className="study-actions">
           <a href={projectUrl}>{t("项目主页","Project page")} <ArrowUpRight/></a>
           <a href={projectUrl + "#system"}>{t("算法框架","Architecture")} <ArrowUpRight/></a>
-          <a href={projectUrl + "#film"}><Play/>{t("流程视频","Walkthrough")}</a>
-          <a href={projectUrl + "#curriculum"}>{t("高程地图课程","Map curriculum")} <ArrowUpRight/></a>
-          <a href={projectUrl + "#learn"}>{t("策略训练方案","Policy training")} <ArrowUpRight/></a>
+          <a href={projectUrl + "#learn"}>{t("训练计划","Training plan")} <ArrowUpRight/></a>
         </div>
       </div>
     </article>
-
-    {projects.map(p => {
-      const roof = p.id === "roof";
-      const watch = roof ? t("真机演示", "Hardware demo") : t("仿真回放", "Simulation");
-      return <article className="study" id={roof ? "roof-demo" : p.id} key={p.id}>
-        <button className="preview" onClick={() => setSelected(p)} aria-label={p.name + " " + watch}>
-          <img src={p.poster} alt="" loading="lazy"/>
-          <span><Play size={16} fill="currentColor"/></span>
-        </button>
-        <div>
-          <div className="study-line">
-            <h3><button onClick={() => setSelected(p)}>{p.name}</button></h3>
-            <span>{roof ? t("IEEE RA-L 在投", "Submitted to IEEE RA-L") : t(p.status, p.statusEn)}</span>
-          </div>
-          <h4>{roof ? ROOF_DEMO.paperTitle : t(p.label, p.labelEn)}</h4>
-          <p>{roof ? t("让人形机器人仅凭本体感知，在头顶受限时调整支撑、移出障碍，再恢复站立。团队在七类真实障碍中完成了 150 次测试，其中 95 次成功。","Using proprioception alone to adjust support, move clear of overhead obstacles and stand up. Our team recorded 95 successful recoveries in 150 hardware trials across seven obstacle settings.") : t(p.description, p.descriptionEn)}</p>
-          <div className="study-actions">
-            {roof && <>
-              <a href={ROOF_DEMO.paperUrl} target="_blank" rel="noreferrer"><FileText/>{t("论文","Paper")} PDF</a>
-              <a href={ROOF_DEMO.projectUrl} target="_blank" rel="noreferrer">{t("项目主页","Project page")} <ArrowUpRight/></a>
-            </>}
-            {p.id === "amp" && <a href={CONTACT.repository} target="_blank" rel="noreferrer"><CodeXml/>{t("源代码","Code")}</a>}
-            <button onClick={() => setSelected(p)}><Play/>{watch}{t("与详情", " & details")}</button>
-          </div>
+    <article className="study" id="roof-demo">
+      <button className="preview" onClick={showDetails} aria-label={t("打开 ROOF 真机演示","Open ROOF hardware demo")}>
+        <img src={roof.poster} width="1280" height="720" alt=""/>
+        <span><Play size={15} fill="currentColor"/></span>
+      </button>
+      <div>
+        <div className="study-line">
+          <h3><button onClick={showDetails}>ROOF</button></h3>
+          <span>{t("IEEE RA-L 在投", "Submitted to IEEE RA-L")}</span>
         </div>
-      </article>;
-    })}
-    <dialog ref={dialog} className="project-dialog" aria-labelledby="project-dialog-title"
-      onClose={() => setSelected(null)} onClick={e => { if (e.target === e.currentTarget) setSelected(null); }}>
-      {selected && <ProjectExplorer project={selected} language={language} onProjectChange={setSelected} onClose={() => setSelected(null)}/>}
+        <h4>{ROOF_DEMO.paperTitle}</h4>
+        <p>{t("让人形机器人仅凭本体感知调整支撑，移出头顶障碍后再站起。团队在七类真实障碍中进行了 150 次测试，其中 95 次成功。","Using proprioception alone, a humanoid adjusts its support and moves clear of overhead obstacles before standing. Our team recorded 95 successful recoveries in 150 hardware trials across seven obstacle settings.")}</p>
+        <div className="study-actions">
+          <a href={ROOF_DEMO.paperUrl} target="_blank" rel="noreferrer"><FileText/>{t("论文 PDF","Paper PDF")}</a>
+          <a href={ROOF_DEMO.projectUrl} target="_blank" rel="noreferrer">{t("项目主页","Project page")} <ArrowUpRight/></a>
+          <button onClick={showDetails}><Play/>{t("真机演示与详情","Hardware demo & details")}</button>
+        </div>
+      </div>
+    </article>
+    <dialog ref={dialog} className="project-dialog" aria-label="ROOF"
+      onClose={() => setOpened(false)} onClick={e => { if (e.target === e.currentTarget) dialog.current?.close(); }}>
+      {opened && <ProjectExplorer project={roof} language={language} onClose={() => dialog.current?.close()}/>}
     </dialog>
   </>;
 }

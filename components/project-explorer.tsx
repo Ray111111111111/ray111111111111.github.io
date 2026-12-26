@@ -1,21 +1,19 @@
 import { useRef, useState, type KeyboardEvent } from "react";
-import { ArrowUpRight, ChevronLeft, ChevronRight, ExternalLink, FileCode2, GitFork as Github, X } from "lucide-react";
-import { CONTACT, projects, ROOF_DEMO, type Language } from "../lib/portfolio";
+import { ArrowUpRight, FileCode2, X } from "lucide-react";
+import { projects, ROOF_DEMO, type Language } from "../lib/portfolio";
 
 type Project = typeof projects[number];
 const tabs = ["overview", "method", "evaluation"] as const;
 type Tab = typeof tabs[number];
 
-export function ProjectExplorer({ project, language, onProjectChange, onClose }: {
+export function ProjectExplorer({ project, language, onClose }: {
   project: Project;
   language: Language;
-  onProjectChange: (project: Project) => void;
   onClose: () => void;
 }) {
   const [tab, setTab] = useState<Tab>("overview");
   const tabButtons = useRef<Array<HTMLButtonElement | null>>([]);
   const t = (zh: string, en: string) => language === "zh" ? zh : en;
-  const index = projects.findIndex(item => item.id === project.id);
 
   function onTabKeyDown(event: KeyboardEvent<HTMLButtonElement>, current: number) {
     const next = event.key === "ArrowRight" ? (current + 1) % tabs.length
@@ -29,15 +27,10 @@ export function ProjectExplorer({ project, language, onProjectChange, onClose }:
 
   return <div className="project-dialog-inner">
     <div className="project-explorer-toolbar">
-      <div className="project-pagination">
-        <button className="icon-button" onClick={() => onProjectChange(projects[(index + projects.length - 1) % projects.length])} aria-label={t("上一个项目", "Previous project")}><ChevronLeft size={18}/></button>
-        <span aria-live="polite">0{index + 1}<i>/</i>0{projects.length}</span>
-        <button className="icon-button" onClick={() => onProjectChange(projects[(index + 1) % projects.length])} aria-label={t("下一个项目", "Next project")}><ChevronRight size={18}/></button>
-      </div>
-      <span className="explorer-caption">{t("项目探索", "PROJECT EXPLORER")}</span>
+      <span className="explorer-caption">{t("ROOF · 真机演示", "ROOF · HARDWARE DEMO")}</span>
       <button className="icon-button explorer-close" onClick={onClose} aria-label={t("关闭项目详情", "Close project")} autoFocus><X size={21}/></button>
     </div>
-    <div className="detail-media"><video key={project.id} src={project.video} poster={project.poster} controls playsInline preload="metadata" aria-label={project.id === "roof" ? t("ROOF 万圣节真机 Demo", "ROOF Halloween hardware demo") : t(`${project.name} 仿真回放`, `${project.name} simulation rollout`)}/></div>
+    <div className="detail-media"><video key={project.id} src={project.video} poster={project.poster} controls playsInline preload="metadata" aria-label={t("ROOF 万圣节真机演示","ROOF Halloween hardware demo")}/></div>
     <div className="detail-copy">
       <p className="eyebrow">{t(project.label, project.labelEn)}</p>
       <h2 id="project-dialog-title" aria-live="polite">{project.name}</h2>
@@ -63,7 +56,6 @@ export function ProjectExplorer({ project, language, onProjectChange, onClose }:
       <div className="detail-actions">
         {project.id === "roof" && <a className="button button-dark" href={ROOF_DEMO.projectUrl} target="_blank" rel="noreferrer">{t("ROOF 项目主页", "ROOF project website")}<ArrowUpRight size={16}/></a>}
         {project.paperUrl && <a className="text-link" href={project.paperUrl} target="_blank" rel="noreferrer"><FileCode2 size={17}/>{t("阅读最终论文", "Read the final manuscript")}<ArrowUpRight size={14}/></a>}
-        {project.id === "amp" && <a className="text-link" href={CONTACT.repository} target="_blank" rel="noreferrer"><Github size={17}/>GitHub<ExternalLink size={14}/></a>}
       </div>
     </div>
   </div>;
