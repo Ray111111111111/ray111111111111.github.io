@@ -21,15 +21,15 @@ export function Research({ language }: { language: Language }) {
   return <>
     <article className="study" id="sense2rise">
       <a className="preview concept" href={projectUrl} aria-label={t("打开 Sense2Rise 项目页","Open Sense2Rise")}>
-        <img src={SENSE2RISE.poster} alt={t("灵犀 X2 桌下受困示意，出口被纸箱挡住","AgiBot X2 concept with a box blocking the way out")} />
+        <img src={SENSE2RISE.poster} alt={t("宇树 G1 桌下受困示意，出口被纸箱挡住","Unitree G1 with a box blocking the table exit")} />
       </a>
       <div>
         <div className="study-line">
           <h3><a href={projectUrl}>Sense2Rise</a></h3>
           <span className="ongoing">{t(SENSE2RISE.status, SENSE2RISE.statusEn)}</span>
         </div>
-        <h4>{t("人形机器人桌下自主脱困与起身","Autonomous humanoid recovery beneath tables")}</h4>
-        <p>{t("前视双目一次看不全桌下的出口。智元灵犀 X2 如何比较分次看到的路线，转身后继续爬行，受阻时再换路？我在单桌、箱椅封堵和局部限高三种布局中研究技能交接预测、主动调姿观察和多出口记忆。","How can AgiBot X2 compare exits seen at different times, keep crawling after a turn and replan when blocked? I study skill handoffs, active stereo and memory-guided exit selection under a single table, with blocked routes or reduced headroom.")}</p>
+        <h4>{t("受限空间中的人形机器人自主脱困与起身","Humanoid self-recovery in confined spaces")}</h4>
+        <p>{t("受困后，宇树 G1 该往哪边移动，才能留出起身空间？我在仿真中结合头部 360° 激光雷达、固定深度相机与本体反馈比较出口，研究机器人转向后能否继续爬行，以及何时可以起身。","Where should a trapped Unitree G1 move to make room to stand? I use simulated 360° LiDAR, fixed depth and proprioception to compare exits, check whether a turn leaves the robot ready to crawl, and decide when it can rise.")}</p>
         <div className="study-actions">
           <a href={projectUrl}>{t("项目主页","Project page")} <ArrowUpRight/></a>
           <a href={projectUrl + "#system"}>{t("算法框架","Architecture")} <ArrowUpRight/></a>

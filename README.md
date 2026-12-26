@@ -33,11 +33,11 @@ ROOF 的定量结果以最终论文评测为准，万圣节 Demo 为团队项目
 
 ## Sense2Rise 项目页
 
-`public/sense2rise/` 随个人站发布。v6.1 聚焦智元灵犀 X2 桌下脱困。单桌、箱椅封堵和局部限高三组布局用于检验技能交接预测、主动双目观察和记忆引导的多出口推理与重规划。双语图、视频和交互均为研究示意，尚无动态策略成绩。
+`public/sense2rise/` 随个人站发布。v4.0 以宇树 G1 为平台，使用头部 360° 雷达、固定深度与本体反馈。中英文主图及视频说明地图课程、受困关系记忆、技能交接和独立起身许可。所有开发记录均为仿真或合成实验。
 
 [框架图](https://ray111111111111.github.io/sense2rise/#system) · [地图课程](https://ray111111111111.github.io/sense2rise/#curriculum) · [策略训练](https://ray111111111111.github.io/sense2rise/#learn) · [双语视频](https://ray111111111111.github.io/sense2rise/#film)
 
-示意图基于 [AgibotTech X2](https://github.com/AgibotTech/agibot_x2_urdf) 模型渲染，使用 [FigGenie](https://github.com/Sleepy-Avacado/FigGenie-paper-diagram-skill) 排版。模型、图标和字体许可随附于 [项目页](public/sense2rise/licenses/)。
+示意图采用项目已有的 Unitree G1 仿真模型，使用 [FigGenie](https://github.com/Sleepy-Avacado/FigGenie-paper-diagram-skill) 排版。模型、图标和字体许可随附于 [项目页](public/sense2rise/licenses/)。
 
 - `components/research.tsx` 管理主页学术成果和项目入口。
 - `components/illustrations.tsx` 绘制手写字标、纸飞机和歌单插画。
