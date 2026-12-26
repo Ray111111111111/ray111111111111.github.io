@@ -1,40 +1,9 @@
 /* Dark theme and author sidebar adapted for React from Academic Pages.
    https://github.com/academicpages/academicpages.github.io — see licenses/AcademicPages-MIT.txt */
-@font-face {
-  font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;
-  src:url("/fonts/inter-latin.woff2") format("woff2");
-}
-@font-face {
-  font-family:"Newsreader";font-style:normal;font-weight:200 800;font-display:swap;
-  src:url("/fonts/newsreader-latin.woff2") format("woff2");
-}
-:root {
-  color-scheme:dark; --global-bg-color:#060d15; --global-text-color:#f6f7f6;
-  --global-link-color:#a9d7f2; --line:#d1ecff35; --muted:#a9bace; --body:#cedae7; --panel:#131d2a;
-  --display:"Newsreader",Georgia,"Times New Roman","Noto Serif SC","Songti SC",serif;
-  background:var(--global-bg-color);color:var(--global-text-color);scroll-behavior:smooth;scroll-padding-top:30px;
-  font:16px/1.78 "Inter","Segoe UI","PingFang SC","Microsoft YaHei UI","Microsoft YaHei",Arial,sans-serif;
-  -webkit-font-smoothing:antialiased;
-}
-*{box-sizing:border-box}
-body::before{
-  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
-  background:
-    linear-gradient(90deg,rgba(3,8,16,.06) 0%,rgba(3,8,16,.46) 40%,rgba(4,10,17,.49) 76%,rgba(2,7,15,.12) 100%),
-    url("/media/night-sky.jpg") center bottom/cover no-repeat;
-}
-
-body,h1,h2,h3,h4,p,figure{margin:0}
-img,video,svg{display:block;max-width:100%}svg{flex:none;stroke-width:1.75}
-a,button,summary{color:inherit;text-decoration:none;cursor:pointer;transition:color .2s ease}
-button{padding:0;background:none;border:0;font:inherit;text-align:inherit}
-a:hover,button:hover,summary:hover{color:var(--global-link-color)}
-:focus-visible{outline:2px solid var(--global-link-color);outline-offset:5px}
-::selection{background:#225966;color:white}
 .wrap{width:min(1120px,89%);margin:auto}
 .skip-link{position:fixed;top:-100px;background:var(--panel);padding:8px;z-index:100}.skip-link:focus{top:12px;left:16px}
 .social a,.bio-links span,.social span,.study-actions,.study-actions>*,
-.study-line,.notes h3,.music h3,.music a,footer a,footer .wrap,.detail-actions,.detail-actions>*,.detail-inline-action{
+.study-line,.notes h3,.music h3,.music .more,footer a,footer .wrap,.detail-actions,.detail-actions>*,.detail-inline-action{
   display:flex;align-items:center;gap:9px
 }
 main{display:grid;grid-template-columns:250px minmax(0,1fr);gap:clamp(55px,6.5vw,96px);padding:clamp(68px,10vh,124px) 0 76px}
@@ -86,10 +55,12 @@ details{border-bottom:1px solid var(--line)}summary{list-style:none;display:grid
 summary::-webkit-details-marker{display:none}summary strong{font-size:15px;font-weight:550}summary span{font-size:14px;color:var(--body)}summary small{font-size:12px;color:var(--muted);text-align:end}
 details[open] summary svg{transform:rotate(180deg)}details p{padding:0 10% 18px 0}
 .personal{display:grid;grid-template-columns:1.23fr 1fr;gap:44px;padding-top:23px}.notes p{margin:4px 0 17px}
-.music h3{margin-bottom:7px}.music a{border-bottom:1px solid var(--line);padding:11px 0;gap:13px}
-.music svg:first-child{border-radius:5px}.music a span{font-size:14px;line-height:1.5;font-weight:500}.music small{display:block;font-size:12px;color:var(--muted);font-weight:400}
-.music a svg:last-child{margin-left:auto;color:var(--muted)}
-.music .more{font-size:13px;color:var(--global-link-color);border:none}
+.music figure{margin:10px 0 15px}
+.music img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:50% 56%;border-radius:8px;box-shadow:0 0 0 1px #cce8fc30}
+.music figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:3px 10px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin-top:5px}
+.music p a,.music .more{font-weight:500;color:var(--global-link-color)}
+.music p a:hover{text-decoration:underline;text-underline-offset:3px}
+.music .more{font-size:13px;gap:6px;margin-top:14px;width:fit-content}
 footer{border-top:1px solid var(--line)}footer .wrap{padding:24px 0 38px;font-size:13px;gap:24px;color:var(--muted)}footer a:first-of-type{margin-left:auto}
 body:has(dialog[open]){overflow:hidden}
 .project-dialog{width:min(760px,94vw);max-height:90dvh;background:var(--panel);color:var(--global-text-color);padding:0;border:1px solid #3b4957;border-radius:14px;overscroll-behavior:contain}
@@ -114,7 +85,6 @@ body:has(dialog[open]){overflow:hidden}
 }
 @media(max-width:620px){
   main{padding:34px 0 48px}
-  body::before{background-position:50% 50%,55% bottom}
   .sidebar{display:grid;grid-template-columns:34% 1fr;gap:5%;align-items:center}.identity h1,html:lang(en) .identity h1{font-size:clamp(23px,6.5vw,29px);margin:0}.alias{font-size:15px}.portrait{width:100%;aspect-ratio:3/4}
   .bio-links{font-size:12px;border:none;padding-bottom:0}.social{gap:0;font-size:12px;grid-column:1/-1;display:flex;justify-content:space-between}.identity{display:contents}.sidebar{row-gap:5px;grid-template-rows:auto auto auto auto}.sidebar .social{margin-top:12px}.sidebar .portrait{grid-row:1/4}.bio-links{margin:0}.alias,.bio-links,.identity h1{grid-column:2}
   main{gap:32px}#home p{font-size:15px}#home .hello{font-size:16px}.hello span{font-size:clamp(38px,9vw,45px);margin-bottom:11px}
@@ -129,4 +99,3 @@ body:has(dialog[open]){overflow:hidden}
   summary small{grid-column:2;grid-row:1}summary svg{grid-column:3;grid-row:1/3}summary strong{font-size:14px}
   footer .wrap{gap:10px;flex-wrap:wrap;font-size:12px}footer a{gap:5px}.detail-copy{padding:16px}.detail-tabs{gap:12px}
 }
-@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}

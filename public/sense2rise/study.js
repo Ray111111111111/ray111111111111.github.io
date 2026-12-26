@@ -1,29 +1,30 @@
 const one = id => document.getElementById(id);
-const url = new URL(location.href);
-const english = url.searchParams.get("lang") === "en";
-if (english) {
-  document.documentElement.lang = "en";
-  document.title = "Sense2Rise · Humanoid recovery under tables and in narrow gaps";
-  document.querySelectorAll("[data-en]").forEach(el => el.textContent = el.dataset.en);
-  document.querySelectorAll("[data-alt]").forEach(el => el.alt = el.dataset.alt);
-  document.querySelectorAll(".chart").forEach(x => x.src = "media/architecture-en.svg");
-  document.querySelectorAll(".vector").forEach(x => x.href = "media/architecture-en.svg");
-  one("home").href = "../?lang=en#projects";
-  one("author").href = "../?lang=en";
-  one("lang").textContent = "中文";
-  one("lang").setAttribute("aria-label","切换成中文");
+const chinese = new URLSearchParams(location.search).get("lang") === "zh";
+if (chinese) {
+  document.documentElement.lang = "zh-CN";
+  document.title = "Sense2Rise · 人形机器人桌下与夹缝脱困";
+  document.querySelector('meta[name="description"]').content = "蔡宗睿的 Sense2Rise 研究项目。用共享 S1 和独立的 S0-Crawl、S0-Gap 研究 G1 如何从桌下爬出，或从沙发与墙之间脱身。";
+  document.querySelectorAll("[data-zh]").forEach(el => el.textContent = el.dataset.zh);
+  document.querySelectorAll("[data-alt-zh]").forEach(el => el.alt = el.dataset.altZh);
+  document.querySelectorAll(".chart").forEach(x => x.src = "media/architecture-zh.svg");
+  document.querySelectorAll(".vector").forEach(x => x.href = "media/architecture-zh.svg");
+  one("home").href = "../?lang=zh#projects";
+  one("author").href = "../?lang=zh";
+  one("lang").textContent = "English";
+  one("lang").lang = "en";
+  one("lang").setAttribute("aria-label","Switch to English");
 }
 one("lang").onclick = () => {
   const dest = new URL(location.href);
-  if (english) dest.searchParams.delete("lang");
-  else dest.searchParams.set("lang","en");
+  if (chinese) dest.searchParams.delete("lang");
+  else dest.searchParams.set("lang","zh");
   location.href = dest.href;
 };
 const viewer = one("viewer"), scrollArea = one("scroll");
 one("zoom").onclick = () => {
   viewer.showModal();
   scrollArea.classList.remove("expanded");
-  scrollArea.scrollTo({top:0,left:(scrollArea.scrollWidth-scrollArea.clientWidth)/2});
+  scrollArea.scrollTo({top:0,left:0});
 };
 one("close").onclick = () => viewer.close();
 viewer.onclick = e => { if(e.target === viewer) viewer.close(); };

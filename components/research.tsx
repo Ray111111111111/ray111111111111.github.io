@@ -7,7 +7,7 @@ export function Research({ language }: { language: Language }) {
   const t = (zh: string, en: string) => language === "zh" ? zh : en;
   const dialog = useRef<HTMLDialogElement>(null);
   const [opened, setOpened] = useState(false);
-  const projectUrl = SENSE2RISE.url + (language === "en" ? "?lang=en" : "");
+  const projectUrl = SENSE2RISE.url + (language === "zh" ? "?lang=zh" : "");
   const roof = projects.find(p => p.id === "roof")!;
   const showDetails = () => {
     setOpened(true);

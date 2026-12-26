@@ -1,11 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowUp, ArrowUpRight, Check, ChevronDown, Copy, Headphones, Mail, MapPin, GraduationCap, Gamepad2 } from "lucide-react";
+import { ArrowUp, ArrowUpRight, Check, ChevronDown, Copy, MicVocal, Mail, MapPin, GraduationCap, Gamepad2 } from "lucide-react";
 import { CONTACT, experiences, type Language } from "@/lib/portfolio";
 import { mixtape } from "../orbit/lifestyle";
 import { Research } from "@/components/research";
-import { Cover } from "@/components/illustrations";
 
 const schools = [
   { id: "hku", name: "香港大学", en: "The University of Hong Kong", course: "机械工程硕士在读", courseEn: "Master’s in Mechanical Engineering", dates: "2026.08 — 2027.08" },
@@ -35,6 +34,12 @@ export default function Home() {
     } catch {
       window.location.href = "mailto:" + CONTACT.email;
     }
+  }
+
+  function artist(id: typeof mixtape[number]["id"]) {
+    const item = mixtape.find(track => track.id === id)!;
+    const query = new URLSearchParams({ lang, artist: id });
+    return <a href={"./orbit/?" + query + "#mixtape"}>{t(item.artist, item.artistEn)}</a>;
   }
 
   function heading(zh: string, en: string) {
@@ -109,22 +114,30 @@ export default function Home() {
         <div className="personal">
           <div className="notes">
             <h3>{t("在学吉他，也在学钢琴","Guitar and piano")}</h3>
-            <p>{t("听惯了周杰伦的《晴天》和孙燕姿的《遇见》，现在也想试着自己弹。吉他和钢琴都还在学，我很好奇，同一段旋律换一种乐器，会听出什么不同。","I’ve listened to Jay Chou’s 晴天 and Stefanie Sun’s 遇见 so often that I’d love to play them myself. I’m learning guitar and piano, curious about how the same melody changes between them.")}</p>
+            <p>{t("吉他和钢琴都在学。同一段旋律，我已经能弹出两种不同的感觉了。偶尔是故意的。","I’m learning guitar and piano. I can already make the same melody sound completely different each time I play it. Sometimes that’s even intentional.")}</p>
             <h3>{t("我的长期主义", "Thinking long term")}</h3>
             <p>{t("我喜欢健身，也关注价值投资。认真做完今天的每一组动作，耐心读懂一家公司的生意，这两件事都让我学着把眼光放远一点。","I enjoy working out and studying value investing. Getting through today’s sets and taking the time to understand a business both teach me patience.")}</p>
             <h3><Gamepad2 size={18}/> {t("CS2", "A former CS2 regular")}</h3>
             <p>{t("以前很爱打 CS2，断断续续玩了两千多个小时。现在已经很久没打了。", "I used to love CS2 and clocked up over 2,000 hours. It’s been a long time since my last match.")}</p>
             <h3>{t("想去环游世界","A trip around the world")}</h3>
-            <p>{t("我性格随和，喜欢听别人聊自己热爱的事。我的梦想是环游世界，去不同的城市走走，也听听当地人爱听的歌。","I’m easygoing and like hearing people talk about what they love. I dream of travelling around the world, wandering through new cities and hearing the songs people love there.")}</p>
+            <p>{t("我性格随和，到了陌生的城市，随便走走也能很开心。至于开头那句话，我改主意了。希望 AI 早点把我替了，这样我就有时间环游世界了。工资还打我卡上就行。","I’m pretty easygoing. Give me a new city to wander around and I’m happy. Remember what I said about AI taking my job? On second thought, I hope AI replaces me soon so I have time to travel the world. Just don’t tell payroll.")}</p>
           </div>
           <div className="music">
-            <h3><Headphones size={19}/>{t("我喜欢的歌","Songs I love")}</h3>
-            {mixtape.map(track =>
-              <a key={track.id} href={track.listen} target="_blank" rel="noreferrer" title={track.listen.includes("spotify") ? "Spotify" : "Apple Music"}>
-                <Cover track={track}/><span>{track.song}<small>{track.artist}</small></span><ArrowUpRight size={16}/>
-              </a>
-            )}
-            <a className="more" href={lang === "en" ? "./orbit/?lang=en#mixtape" : "./orbit/#mixtape"}>{t("看看我的音乐和游戏","More music and games")}<ArrowUpRight size={15}/></a>
+            <h3><MicVocal size={18}/>{t("喜欢的歌手","My favorite artists")}</h3>
+            <figure>
+              <img loading="lazy" src="./media/coldplay-amsterdam.jpg" width="1080" height="810"
+                alt={t("Coldplay 阿姆斯特丹演唱会，蓝色灯光点亮了整座体育场","Blue lights across the crowd at a Coldplay concert in Amsterdam")}/>
+              <figcaption>
+                <span>{t("Coldplay · 阿姆斯特丹", "Coldplay in Amsterdam")}</span>
+                <a href="https://unsplash.com/photos/concert-lights-illuminate-the-packed-stadium-crowd-sxE-aCP1DjQ" target="_blank" rel="noreferrer">© Thomas Lamars</a>
+              </figcaption>
+            </figure>
+            <p>{lang === "zh" ? <>
+              想静一静就听 {artist("trent")}，想把客厅变成演唱会就放 {artist("coldplay")}。至于{artist("sun")}、{artist("jay")}和{artist("landy")}，前奏一响，我就开始找遥控器当麦克风了。
+            </> : <>
+              For a quiet evening, it’s {artist("trent")}. For a stadium concert in my living room, {artist("coldplay")}. If you hear me singing off-key, I’m probably trying to keep up with {artist("sun")}, {artist("jay")} or {artist("landy")}.
+            </>}</p>
+            <a className="more" href={lang === "en" ? "./orbit/?lang=en#mixtape" : "./orbit/#mixtape"}>{t("听听他们的歌，也看看我玩过的游戏","Explore the artists and games")}<ArrowUpRight size={15}/></a>
           </div>
         </div>
       </section>

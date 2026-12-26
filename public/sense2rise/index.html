@@ -1,85 +1,89 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101820">
-<title>Sense2Rise · 人形机器人桌下与夹缝脱困</title>
-<meta name="description" content="蔡宗睿的 Sense2Rise 研究项目。用共享 S1 和独立的 S0-Crawl、S0-Gap 研究 G1 如何从桌下爬出，或从沙发与墙之间脱身。">
+<meta name="theme-color" content="#070e18">
+<title>Sense2Rise · Humanoid recovery under tables and in narrow gaps</title>
+<meta name="description" content="How can a fallen humanoid escape from under a table or between a sofa and a wall? Sense2Rise explores how to choose a route, a posture and a place to brace.">
 <meta property="og:title" content="Sense2Rise · Humanoid recovery under tables and in narrow gaps">
-<meta property="og:description" content="Exploring how a shared policy can select paths and hand supports for a fallen Unitree G1.">
+<meta property="og:description" content="How can a fallen humanoid escape from under a table or between a sofa and a wall? Sense2Rise explores how to choose a route, a posture and a place to brace.">
+<meta property="og:type" content="website">
+<link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../night.css">
 <link rel="icon" href="../favicon.svg">
-<link rel="stylesheet" href="./study.css">
-<script src="./study.js" defer></script>
+<link rel="stylesheet" href="./study.css?v=night">
+<script src="./study.js?v=night" defer></script>
 </head>
 <body id="top">
 <header><nav class="wrap">
-  <a class="back" id="home" aria-label="Zongrui Cai" href="../?lang=zh#projects"><span aria-hidden="true">←</span> Zongrui Cai</a>
-  <div><a href="#system" data-en="Architecture">算法框架</a><a href="#learn" data-en="Training">训练计划</a><a href="#progress" data-en="Progress">进展</a></div>
-  <button id="lang" aria-label="Switch to English">EN</button>
+  <a class="back" id="home" aria-label="Zongrui Cai" href="../#projects"><span aria-hidden="true">←</span> Zongrui Cai</a>
+  <div><a href="#system" data-zh="算法框架">Architecture</a><a href="#learn" data-zh="训练计划">Training</a><a href="#progress" data-zh="进展">Progress</a></div>
+  <button id="lang" aria-label="切换到中文" lang="zh-CN">中文</button>
 </nav></header>
 <main class="wrap">
   <section class="hero">
-    <div class="meta"><span class="live" data-en="In progress">研究中</span> <span>Unitree G1</span> <span>Crawl + Gap v1</span></div>
+    <div class="meta"><span class="live" data-zh="研究中">In progress</span> <span>Unitree G1</span> <span>Crawl + Gap v1</span></div>
     <h1>Sense<span>2</span>Rise</h1>
-    <h2 data-en="How can a fallen humanoid get out when it can only see part of the way?">视野受限时，倒地的人形机器人怎样脱困？</h2>
-    <p class="lead" data-en="A table limits how high the robot can move. In a gap, it may need to find a surface it can lean on. We study how one decision policy can choose a motion that also leaves the robot ready for the next step.">桌板限制了身体能抬多高，狭窄的缝隙则可能让机器人找不到借力点。我们研究如何让同一个决策策略选择脱困动作，同时为下一步留出空间和支撑。</p>
+    <h2 data-zh="视野受限时，倒地的人形机器人怎样脱困？">How can a fallen humanoid find a way out with only a partial view?</h2>
+    <p class="lead" data-zh="桌板限制了身体能抬多高，狭窄的缝隙则可能让机器人找不到借力点。我们研究如何让同一个决策策略选择脱困动作，同时为下一步留出空间和支撑。">Under a table, the robot has to decide how low to crawl. Wedged between a sofa and a wall, it may need a place to brace. Can one policy choose a move that leaves the robot room and support for the next one?</p>
     <div class="scenes">
       <article id="table">
-        <figure><img src="media/g1_table.png" width="1088" height="633" alt="G1 在桌下以前臂支撑身体" data-alt="A prone G1 resting on its forearms beneath a table"></figure>
-        <div><small>S0-CRAWL</small><h3 data-en="Under a table">桌下俯卧</h3>
-        <p data-en="Can the robot crawl on bent knees, or must it lower onto its forearms? A route must also leave room to turn, change support and stop.">能屈膝高位爬行，还是要降到前臂支撑？选出口时，还要为转向、换撑和刹停留出空间。</p></div>
+        <figure><img src="media/g1_table.png" width="1088" height="633" alt="A prone G1 resting on its forearms beneath a table" data-alt-zh="G1 在桌下以前臂支撑身体"></figure>
+        <div><small>S0-Crawl</small><h3 data-zh="桌下俯卧">Under a table</h3>
+        <p data-zh="能屈膝高位爬行，还是要降到前臂支撑？选出口时，还要为转向、换撑和刹停留出空间。">Can the robot crawl on bent knees, or must it lower onto its forearms? A route must also leave room to turn, change support and stop.</p></div>
       </article>
       <article id="gap">
-        <figure><img src="media/g1_gap_end.png" alt="G1 侧卧在沙发和墙之间的窄缝中" data-alt="A G1 lying on its side in a narrow gap between a sofa and a wall"></figure>
-        <div><small>S0-GAP</small><h3 data-en="Between a sofa and a wall">夹缝侧卧</h3>
-        <p data-en="Can it slide out head first or feet first? If neither end works, it can look for a reachable support, test it lightly and shift weight before turning its hips.">能沿头端或脚端挪出去吗？若两端受限，再寻找手臂能触及的扶点，先试触，确认能承重后再移重、转髋。</p></div>
+        <figure><img src="media/g1_gap_end.png" width="1380" height="1131" alt="A G1 lying on its side in a narrow gap between a sofa and a wall" data-alt-zh="G1 侧卧在沙发和墙之间的窄缝中"></figure>
+        <div><small>S0-Gap</small><h3 data-zh="夹缝侧卧">Between a sofa and a wall</h3>
+        <p data-zh="能沿头端或脚端挪出去吗？若两端受限，再寻找手臂能触及的扶点，先试触，确认能承重后再移重、转髋。">Can it slide out headfirst or feet first? If both ends are blocked, it needs to find a surface to brace against, test it and shift its weight before turning its hips.</p></div>
       </article>
     </div>
-    <p class="note" data-en="Illustrations of the two starting poses. Both new motion policies are still at the design stage.">图示为两种受困初姿。两套新运动策略均尚未开始训练。</p>
+    <p class="note" data-zh="图示为两种受困初姿。两套新运动策略均尚未开始训练。">Illustrations of the two starting poses. Training has yet to begin for either motion policy.</p>
   </section>
   <section id="system">
-    <div class="label">01　/　ARCHITECTURE</div>
-    <h2 data-en="One decision policy, two motion specialists">共享一套决策，分别学习两种脱困动作</h2>
-    <p class="lead" data-en="S1 receives no scene ID. It uses observed geometry, body state and recent outcomes to rank candidate exits, postures and hand supports. A separate monitor checks a candidate before handing it to a motion policy.">上层 S1 不接收场景编号。它结合局部三维观测、身体受限状态和上次动作的反馈，为出口、姿态与扶点等候选方案排序。独立监控模块核验后，才由对应的 S0 运动策略执行。</p>
+    <div class="label">01　/　<span data-zh="算法框架">Architecture</span></div>
+    <h2 data-zh="共享一套决策，分别学习两种脱困动作">One decision policy, two motion specialists</h2>
+    <p class="lead" data-zh="上层 S1 不接收场景编号。它结合局部三维观测、身体受限状态和上次动作的反馈，为出口、姿态与扶点等候选方案排序。独立监控模块核验后，才由对应的 S0 运动策略执行。">S1 receives no scene ID. It uses observed geometry, body state and recent outcomes to rank candidate exits, postures and hand supports. A separate monitor checks a candidate before handing it to a motion policy.</p>
     <figure class="diagram">
-      <button id="zoom" aria-haspopup="dialog"><img class="chart" width="1320" height="944" alt="从多传感器感知、共享 S1、独立核验到双 S0 和起身许可的闭环架构" data-alt="Sensor fusion, shared S1 scoring, safety checks, two S0 policies, feedback and permission to stand" src="media/architecture-zh.svg">
-      <span data-en="Enlarge ↗">放大查看 ↗</span></button>
-      <figcaption><span data-en="System design · G1 Crawl + Gap v1">系统设计 · G1 Crawl + Gap v1</span><a class="vector" href="media/architecture-zh.svg" target="_blank" rel="noopener" data-en="Open vector figure ↗">查看矢量原图 ↗</a></figcaption>
+      <button id="zoom" aria-haspopup="dialog"><img class="chart" width="1320" height="944" alt="Sensor fusion, shared S1 scoring, safety checks, two S0 policies, feedback and permission to stand" data-alt-zh="从多传感器感知、共享 S1、独立核验到双 S0 和起身许可的闭环架构" src="media/architecture-en.svg">
+      <span data-zh="放大查看 ↗">Enlarge ↗</span></button>
+      <figcaption><span data-zh="系统设计 · G1 Crawl + Gap v1">System design · G1 Crawl + Gap v1</span><a class="vector" href="media/architecture-en.svg" target="_blank" rel="noopener" data-zh="查看矢量原图 ↗">Open vector figure ↗</a></figcaption>
     </figure>
     <div class="flow">
-      <article id="curriculum"><span>P2</span><div><h3 data-en="Keep observations separate from predictions">分开记录实测空间与预测空间</h3>
-        <p data-en="Align head-mounted 360° LiDAR, fixed depth, IMU and joint histories over time. Separate observed surfaces, free space verified by rays and unknown regions. The under-table map captures clearance. The gap retains 3D wall and edge geometry. Predictions carry uncertainty and can only inform proposals and ranking.">按时间对齐头部 360° 激光雷达、固定深度相机、IMU 与关节历史。地图区分实测表面、射线验证的自由空间和未知区域。桌下关注沿途净空，夹缝保留侧壁、端部与扶面的三维几何。遮挡区预测带有不确定性，只用于提出和排序候选。</p></div></article>
-      <article><span>S1</span><div><h3 data-en="Predict whether the next motion will still work">连下一步能否执行也一起判断</h3>
-        <p data-en="A CNN encodes space. A GRU retains recent constraints and execution feedback. An MLP scores each candidate, including whether a turn allows crawling to resume or a hand contact can support a weight shift.">CNN 编码空间，GRU 记住身体在哪一侧受限以及动作执行后的变化，MLP 逐个评价候选。转向以后能否接着爬，伸手以后能否稳定移重，都会影响选择。</p></div></article>
-      <article><span>S0</span><div><h3 data-en="Learn crawling and gap recovery separately">两套策略分别控制全身</h3>
-        <p data-en="S0-Crawl receives speed, heading, posture and target pelvis height. S0-Gap receives a direction, roll target, hand and support geometry. Each uses proprioceptive history and contact estimates, without a full map, to produce 29 joint commands at 50 Hz.">S0-Crawl 接收速度、方向、姿态和目标骨盆高度。S0-Gap 接收撤离方向、横滚目标、手侧与扶点几何。两者都读取本体历史和接触估计，首版不输入整张地图，计划以 50 Hz 输出 29 维关节动作。</p></div></article>
+      <article id="curriculum"><span>P2</span><div><h3 data-zh="分开记录实测空间与预测空间">Keep observations separate from predictions</h3>
+        <p data-zh="按时间对齐头部 360° 激光雷达、固定深度相机、IMU 与关节历史。地图区分实测表面、射线验证的自由空间和未知区域。桌下关注沿途净空，夹缝保留侧壁、端部与扶面的三维几何。遮挡区预测带有不确定性，只用于提出和排序候选。">Synchronize the head-mounted 360° LiDAR and fixed depth camera with IMU readings and joint histories. Separate observed surfaces, free space verified by rays and unknown regions. The under-table map captures clearance. The gap retains 3D wall and edge geometry. Predictions carry uncertainty and can only inform proposals and ranking.</p></div></article>
+      <article><span>S1</span><div><h3 data-zh="连下一步能否执行也一起判断">Predict whether the next motion will still work</h3>
+        <p data-zh="CNN 编码空间，GRU 记住身体在哪一侧受限以及动作执行后的变化，MLP 逐个评价候选。转向以后能否接着爬，伸手以后能否稳定移重，都会影响选择。">A CNN encodes space. A GRU retains recent constraints and execution feedback. An MLP scores each candidate, including whether a turn allows crawling to resume or a hand contact can support a weight shift.</p></div></article>
+      <article><span>S0</span><div><h3 data-zh="两套策略分别控制全身">Learn crawling and gap recovery separately</h3>
+        <p data-zh="S0-Crawl 接收速度、方向、姿态和目标骨盆高度。S0-Gap 接收撤离方向、横滚目标、手侧与扶点几何。两者都读取本体历史和接触估计，首版不输入整张地图，计划以 50 Hz 输出 29 维关节动作。">S0-Crawl receives speed, heading, posture and target pelvis height. S0-Gap receives the escape direction, target roll angle, choice of hand and support geometry. Both are designed to use proprioceptive history and contact estimates to issue 29 joint commands at 50 Hz. Neither receives the full map.</p></div></article>
     </div>
-    <aside><h3 data-en="Reaching a surface, loading it and standing up require separate checks">够得着、撑得住、能起身，分别核验</h3>
-    <p data-en="The monitor checks fresh measurements, the space swept by the whole body, stopping distance and support. Slipping or sinking calls for controlled unloading. Standing requires the entire body to be clear, a stable handoff and measured room for the rise motion.">发令前和运动中都要检查实测信息是否仍有效、全身运动所需的空间、制动距离和支撑状态。扶面发生滑移或下陷时，先受控卸载。只有全身解除约束、交接稳定且实测空间容得下起身动作，才允许进入起身阶段。</p></aside>
+    <aside><h3 data-zh="够得着、撑得住、能起身，分别核验">Reaching a surface, loading it and standing up require separate checks</h3>
+    <p data-zh="发令前和运动中都要检查实测信息是否仍有效、全身运动所需的空间、制动距离和支撑状态。扶面发生滑移或下陷时，先受控卸载。只有全身解除约束、交接稳定且实测空间容得下起身动作，才允许进入起身阶段。">The monitor checks fresh measurements, the space swept by the whole body, stopping distance and support. Slipping or sinking calls for controlled unloading. Standing requires the entire body to be clear, a stable handoff and measured room for the rise motion.</p></aside>
   </section>
   <section id="learn">
-    <div class="label">02　/　TRAINING PLAN</div>
-    <h2 data-en="Train the motions first, then learn when to use them">先练动作，再学何时调用</h2>
-    <p class="lead" data-en="The two S0 policies start from independent weights and use separate references, rewards and optimizers. Once each passes its tests, freeze it and use its actual outcomes to train S1.">两套 S0 从头独立训练，各自使用动作参考、奖励和优化器。分别验收、冻结后，再用实际执行结果训练共享 S1。</p>
+    <div class="label">02　/　<span data-zh="训练计划">Training plan</span></div>
+    <h2 data-zh="先练动作，再学何时调用">Train the motions first, then learn when to use them</h2>
+    <p class="lead" data-zh="两套 S0 从头独立训练，各自使用动作参考、奖励和优化器。分别验收、冻结后，再用实际执行结果训练共享 S1。">The two S0 policies start from independent weights and use separate references, rewards and optimizers. Once each passes its tests, freeze it and use its actual outcomes to train S1.</p>
     <ol class="plan">
-      <li><b>P0</b><div><h3 data-en="Prepare poses and references">准备受困初姿与动作参考</h3><p data-en="Split pose families and layouts before augmentation. Check joint limits, swept volumes, sliding and stopping on the G1. Keep simulator-only labels out of policy inputs.">先按姿态族和布局划分数据，再做镜像和扰动。按 G1 关节限制生成参考动作，检查碰撞、滑移和可停性。仿真真值只用于训练监督与评测，部署策略看不到这些标签。</p></div></li>
-      <li><b>P1a</b><div><h3 data-en="Train S0-Crawl with PPO">用 PPO 训练 S0-Crawl</h3><p data-en="Practice maintaining each of the two heights and alternating supports. Add speed changes, turns, braking and transitions. Measure the maximum body envelope throughout each motion.">先练两种高度的保持和异步换撑，再练变速、转向、刹停与双向高度过渡。记录整个动作中各身体部位经过的范围，据此估计通行所需净空。</p></div></li>
-      <li><b>P1b</b><div><h3 data-en="Train S0-Gap with PPO">用 PPO 训练 S0-Gap</h3><p data-en="Start with side lying and short slides. Progress to reaching, probing and unloading on rigid supports. Release the base to test weight transfer and hip extraction, then vary friction, compliance and arm constraints.">从侧卧稳定和短距离挪动开始，在刚性平台上练定点伸手、轻触和撤回。释放基座后验证移重与转髋脱身，再改变摩擦、软硬程度和手臂受限状态。</p></div></li>
-      <li><b>P2–3</b><div><h3 data-en="Compare branches from the same starting state">从同一起点比较动作后果</h3><p data-en="Calibrate perception for each layout. Replay eligible candidates from identical snapshots with the trained controllers frozen. Score a handoff only after actually attempting the next move. Untried branches stay unlabeled.">分别校准两类环境的感知预测。冻结合格的运动策略，从同一快照出发尝试不同候选，实际执行下一步后才标注交接是否成功。未尝试的分支不填标签。</p></div></li>
-      <li><b>P4–5</b><div><h3 data-en="Evaluate the full sequence">从初始受困到站稳，连续评测</h3><p data-en="Run without resetting between skills. Count failures, timeouts and refusals from the original start states. Compare sensors, memory, completion and support selection, and evaluate correct refusal separately on infeasible cases.">技能之间不重置身体，从初始受困状态统计全程表现，保留超时、拒绝和交接失败。对照不同传感器、补全、记忆和选点方式。对无解场景单独统计正确拒绝率。</p></div></li>
+      <li><b>P0</b><div><h3 data-zh="准备受困初姿与动作参考">Prepare poses and references</h3><p data-zh="先按姿态族和布局划分数据，再做镜像和扰动。按 G1 关节限制生成参考动作，检查碰撞、滑移和可停性。仿真真值只用于训练监督与评测，部署策略看不到这些标签。">Split pose families and layouts before augmentation. Check joint limits, swept volumes, sliding and stopping on the G1. Keep simulator-only labels out of policy inputs.</p></div></li>
+      <li><b>P1a</b><div><h3 data-zh="用 PPO 训练 S0-Crawl">Train S0-Crawl with PPO</h3><p data-zh="先练两种高度的保持和异步换撑，再练变速、转向、刹停与双向高度过渡。记录整个动作中各身体部位经过的范围，据此估计通行所需净空。">Practice maintaining each of the two heights and alternating supports. Add speed changes, turns, braking and transitions. Measure the maximum body envelope throughout each motion.</p></div></li>
+      <li><b>P1b</b><div><h3 data-zh="用 PPO 训练 S0-Gap">Train S0-Gap with PPO</h3><p data-zh="从侧卧稳定和短距离挪动开始，在刚性平台上练定点伸手、轻触和撤回。释放基座后验证移重与转髋脱身，再改变摩擦、软硬程度和手臂受限状态。">Start with side lying and short slides. Progress to reaching, probing and unloading on rigid supports. Release the base to test weight transfer and hip extraction, then vary friction, compliance and arm constraints.</p></div></li>
+      <li><b>P2–3</b><div><h3 data-zh="从同一起点比较动作后果">Compare branches from the same starting state</h3><p data-zh="分别校准两类环境的感知预测。冻结合格的运动策略，从同一快照出发尝试不同候选，实际执行下一步后才标注交接是否成功。未尝试的分支不填标签。">Calibrate perception for each layout. Replay eligible candidates from identical snapshots with the trained controllers frozen. Score a handoff only after actually attempting the next move. Untried branches stay unlabeled.</p></div></li>
+      <li><b>P4–5</b><div><h3 data-zh="从初始受困到站稳，连续评测">Evaluate the full sequence</h3><p data-zh="技能之间不重置身体，从初始受困状态统计全程表现，保留超时、拒绝和交接失败。对照不同传感器、补全、记忆和选点方式。对无解场景单独统计正确拒绝率。">Run without resetting between skills. Count failures, timeouts and refusals from the original start states. Compare sensors, memory, completion and support selection, and evaluate correct refusal separately on infeasible cases.</p></div></li>
     </ol>
   </section>
   <section id="progress">
-    <div class="label">03　/　RESEARCH STATUS</div>
-    <h2 data-en="What has been checked so far?">目前验证到了哪一步？</h2>
+    <div class="label">03　/　<span data-zh="研究进展">Research status</span></div>
+    <h2 data-zh="目前验证到了哪一步？">What has been checked so far?</h2>
     <div class="status">
-      <div><h3 data-en="Completed checks">已完成的检查</h3><p data-en="Two static support poses have been checked. Seven of nine gap layouts produced candidate hand supports. Reaching was checked only up to pre-contact with the body fixed.">已检查两档静态支撑姿势。9 个夹缝诊断案例中，7 个生成了候选扶点。伸手检查只做到固定身体条件下接近目标，还没有验证动态承重。</p></div>
-      <div><h3 data-en="Next tests">下一步验证</h3><p data-en="Both new S0 policies await training. Next come free-base reaching, controlled unloading and measurable pelvis displacement. Sensor calibration, end-to-end recovery and hardware trials remain open.">两套新 S0 尚未开训。接下来先验证基座自由时的伸手、受控卸载和骨盆实际位移。传感器实机标定、连续脱困起身与真机评测仍待开展。</p></div>
+      <div><h3 data-zh="已完成的检查">Completed checks</h3><p data-zh="已检查两档静态支撑姿势。9 个夹缝诊断案例中，7 个生成了候选扶点。伸手检查只做到固定身体条件下接近目标，还没有验证动态承重。">Two static support poses have been checked. Seven of nine gap layouts produced candidate hand supports. The reaching tests stopped just before contact, with the body fixed. Dynamic load bearing remains untested.</p></div>
+      <div><h3 data-zh="下一步验证">Next tests</h3><p data-zh="两套新 S0 尚未开训。接下来先验证基座自由时的伸手、受控卸载和骨盆实际位移。传感器实机标定、连续脱困起身与真机评测仍待开展。">Both new S0 policies await training. Next come free-base reaching, controlled unloading and measurable pelvis displacement. Sensor calibration, end-to-end recovery and hardware trials remain open.</p></div>
     </div>
   </section>
 </main>
-<footer><div class="wrap"><a id="author" href="../?lang=zh">Zongrui Cai</a><span>Sense2Rise　/　G1</span><a href="#top" data-en="Back to top ↑">回到顶部 ↑</a></div></footer>
-<dialog id="viewer" aria-label="Sense2Rise"><div class="tools"><a class="vector" href="media/architecture-zh.svg" target="_blank" rel="noopener" data-en="Open SVG ↗">打开 SVG ↗</a><button id="scale" data-en="Zoom">缩放</button><button id="close" data-en="Close ×">关闭 ×</button></div>
-<div id="scroll"><img class="chart" src="media/architecture-zh.svg" alt="Sense2Rise"></div></dialog>
+<footer><div class="wrap"><a id="author" href="../">Zongrui Cai</a><span>Sense2Rise　/　G1</span><a href="#top" data-zh="回到顶部 ↑">Back to top ↑</a></div></footer>
+<dialog id="viewer" aria-label="Sense2Rise"><div class="tools"><a class="vector" href="media/architecture-en.svg" target="_blank" rel="noopener" data-zh="打开 SVG ↗">Open SVG ↗</a><button id="scale" data-zh="缩放">Zoom</button><button id="close" data-zh="关闭 ×">Close ×</button></div>
+<div id="scroll"><img class="chart" src="media/architecture-en.svg" alt="Sense2Rise"></div></dialog>
 </body></html>
