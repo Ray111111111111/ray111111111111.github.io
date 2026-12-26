@@ -59,8 +59,8 @@ export const experiences = [
     "kind": "internship",
     "company": "小米移动软件有限公司",
     "companyEn": "Xiaomi",
-    "title": "后端开发实习",
-    "titleEn": "Backend engineering intern",
+    "title": "软件工程师",
+    "titleEn": "Software Engineer",
     "date": "2025.04 — 2025.08",
     "dateEn": "Apr — Aug 2025",
     "status": "软件工程",
@@ -71,25 +71,6 @@ export const experiences = [
       "Python",
       "AUTOSAR / ARXML",
       "Virtual ECU"
-    ]
-  },
-  {
-    "id": "dahua",
-    "kind": "internship",
-    "company": "浙江大华股份有限公司",
-    "companyEn": "Dahua Technology",
-    "title": "结构工程师实习",
-    "titleEn": "Mechanical engineering intern",
-    "date": "2025.02 — 2025.04",
-    "dateEn": "Feb — Apr 2025",
-    "status": "机械工程",
-    "statusEn": "Mechanical engineering",
-    "text": "使用 Creo 完成 100+ 个连接器与结构零部件建模及工程图整理，开展尺寸链、公差与 5 类关键尺寸参数校核。",
-    "textEn": "Created Creo models and drawings for 100+ connectors and structural parts, and checked dimensional chains, tolerances, and five categories of critical dimensions.",
-    "tags": [
-      "Creo",
-      "CAD",
-      "Tolerance analysis"
     ]
   }
 ];

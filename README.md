@@ -2,7 +2,13 @@
 
 [个人主页](https://ray111111111111.github.io/) · [Sense2Rise](https://ray111111111111.github.io/sense2rise/) · [音乐与游戏](https://ray111111111111.github.io/orbit/#mixtape)
 
-个人站用 React、TypeScript 和 Vite 构建，首页与生活页均预渲染为静态 HTML。支持中英文和移动端。深色主页的作者侧栏、导航与主题变量参考 [Academic Pages](https://github.com/academicpages/academicpages.github.io)，按本项目的 React 结构重新实现。[MIT 许可](licenses/AcademicPages-MIT.txt) 随仓库保留。
+个人站用 React、TypeScript 和 Vite 构建，首页与生活页均预渲染为静态 HTML。主页默认英文，页脚可以切换至[中文](https://ray111111111111.github.io/?lang=zh)。支持移动端。深色主页的作者侧栏、导航与主题变量参考 [Academic Pages](https://github.com/academicpages/academicpages.github.io)，按本项目的 React 结构重新实现。[MIT 许可](licenses/AcademicPages-MIT.txt) 随仓库保留。
+
+## 字体与背景
+
+首页背景采用 Matt Drenth 的[星空与树林剪影](https://unsplash.com/photos/the-night-sky-with-stars-and-trees-silhouetted-against-a-dark-blue-sky-bBSaP-u_BHo)，按 [Unsplash License](https://unsplash.com/license) 使用。
+
+英文标题采用 [Newsreader](https://github.com/productiontype/Newsreader)，正文采用 [Inter](https://github.com/rsms/inter)。两套可变字体的 Latin WOFF2 文件由 Fontsource 提供。授权文件随字体保存在 [public/fonts](public/fonts/)。
 
 ## 研究
 

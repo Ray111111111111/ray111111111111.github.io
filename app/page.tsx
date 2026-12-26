@@ -1,69 +1,31 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowUp, ArrowUpRight, Check, ChevronDown, Copy, Headphones, Languages, Mail, MapPin, GraduationCap, Gamepad2, Menu, X } from "lucide-react";
+import { ArrowUp, ArrowUpRight, Check, ChevronDown, Copy, Headphones, Mail, MapPin, GraduationCap, Gamepad2 } from "lucide-react";
 import { CONTACT, experiences, type Language } from "@/lib/portfolio";
 import { mixtape } from "../orbit/lifestyle";
 import { Research } from "@/components/research";
 import { Cover } from "@/components/illustrations";
 
-const links = [
-  ["home", "关于我", "About"],
-  ["projects", "学术成果", "Research"],
-  ["experience", "教育与经历", "Experience"],
-  ["life", "生活", "Life"],
-];
 const schools = [
   { id: "hku", name: "香港大学", en: "The University of Hong Kong", course: "机械工程硕士在读", courseEn: "Master’s in Mechanical Engineering", dates: "2026.08 — 2027.08" },
   { id: "zju", name: "浙江大学", en: "Zhejiang University", course: "车辆工程 · 工学学士", courseEn: "BEng in Vehicle Engineering", dates: "2022.07 — 2026.06" },
 ];
 
 export default function Home() {
-  const [lang, setLang] = useState<Language>("zh");
-  const [menu, setMenu] = useState(false);
-  const [active, setActive] = useState("home");
+  const [lang, setLang] = useState<Language>("en");
   const [filter, setFilter] = useState("all");
   const [copied, setCopied] = useState(false);
   const t = (zh: string, en: string) => lang === "zh" ? zh : en;
 
   useEffect(() => {
+    if (new URLSearchParams(location.search).get("lang") === "zh") setLang("zh");
+  }, []);
+
+  useEffect(() => {
     document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
-    document.title = lang === "zh" ? "蔡宗睿 Zongrui Cai · 具身智能" : "Zongrui Cai · Embodied AI";
+    document.title = lang === "zh" ? "蔡宗睿 · 个人主页" : "Zongrui Cai";
   }, [lang]);
-
-  useEffect(() => {
-    const sections = links.map(([id]) => document.getElementById(id)!);
-    function update() {
-      const last = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 3;
-      const visible = sections.filter(section => section.getBoundingClientRect().top <= 145);
-      setActive(last ? "life" : visible.at(-1)?.id || "home");
-    }
-    const escape = (event: KeyboardEvent) => { if (event.key === "Escape") setMenu(false); };
-    window.addEventListener("keydown", escape);
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    update();
-    return () => {
-      window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
-      window.removeEventListener("keydown", escape);
-    };
-  }, []);
-
-  useEffect(() => {
-    const q = new URLSearchParams(window.location.search);
-    if (q.get("lang") === "en") setLang("en");
-  }, []);
-
-  function toggleLanguage() {
-    const to = lang === "zh" ? "en" : "zh";
-    const url = new URL(location.href);
-    if (to === "en") url.searchParams.set("lang", "en");
-    else url.searchParams.delete("lang");
-    history.replaceState(null, "", url);
-    setLang(to);
-    setMenu(false);
-  }
 
   async function copyEmail() {
     try {
@@ -76,23 +38,12 @@ export default function Home() {
   }
 
   function heading(zh: string, en: string) {
-    return <h2 className="section-title">{t(zh, en)}<em>{t(en, zh)}</em></h2>;
+    return <h2 className="section-title">{t(zh, en)}</h2>;
   }
 
   return <>
     <a className="skip-link" href="#main">{t("跳到正文", "Skip to content")}</a>
-    <header>
-      <div className="wrap topbar">
-        <nav id="nav" className={menu ? "open" : ""} aria-label={t("主导航","Main navigation")}>
-          {links.map(([id, zh, en]) =>
-            <a key={id} href={"#" + id} aria-current={active === id ? "location" : undefined} onClick={() => setMenu(false)}>{t(zh, en)}</a>
-          )}
-        </nav>
-        <button className="language" onClick={toggleLanguage} aria-label={t("Switch to English", "切换成中文")}><Languages size={16}/>{t("EN","中文")}</button>
-        <button className="menu" aria-label={t("切换导航", "Toggle navigation")} aria-expanded={menu} aria-controls="nav" onClick={() => setMenu(!menu)}>{menu ? <X/> : <Menu/>}</button>
-      </div>
-    </header>
-    <main className="wrap" id="main" onClick={() => setMenu(false)}>
+    <main className="wrap" id="main">
       <aside className="sidebar" aria-label={t("个人资料","Profile")}>
         <img className="portrait" src="./media/zongrui-cai.jpg" width="960" height="1440" alt={t("在浙江大学校门前的毕业照","At the gates of Zhejiang University on graduation day")} fetchPriority="high"/>
         <div className="identity">
@@ -113,10 +64,12 @@ export default function Home() {
       </aside>
       <div className="content">
       <section id="home">
-        <div className="eyeline"><i/>{t("具身智能","Embodied AI")} <span>/</span> {t("人形机器人","Humanoid robotics")}</div>
-        <h2>{t("研究人形机器人如何脱困与起身", "How humanoids get free and stand up")}</h2>
-        <p>{t("你好，我是宗睿。我在香港大学攻读机械工程硕士，在 HKU ArcLab 研究人形机器人的运动控制。本科就读于浙江大学车辆工程专业。","Hi, I’m Zongrui. I’m a master’s student in Mechanical Engineering at the University of Hong Kong. I study humanoid motion control at HKU ArcLab, after a degree in Vehicle Engineering at Zhejiang University.")}</p>
-        <p>{t("我目前在", "I’m currently a motion control algorithms intern with ")}<strong>{t("智元机器人深圳灵犀团队", "AGIBOT’s Lingxi team in Shenzhen")}</strong>{t("实习，方向是运动控制算法。我关心的是，机器人倒在家具之间、视线被挡住时，怎样判断哪里能通过、哪里能借力？", ". My research asks how a fallen robot with a limited view can find a path between pieces of furniture or a place to brace itself.")}</p>
+        <p className="hello">
+          <span>{t("你好，我是宗睿。", "Hi, I’m Zongrui.")}</span>
+          {t("希望你看到这个网站的时候，我还没被 AI 取代。仔细想想，我每天忙着教它走路，对自己的职业安全可能不太有利。", "I hope AI hasn’t replaced me by the time you read this. Teaching it to walk might have been a risky career move.")}
+        </p>
+        <p>{t("我在香港大学读机械工程硕士，目前在", "I’m a master’s student in mechanical engineering at the University of Hong Kong and a motion control intern with ")}<strong>{t("智元机器人深圳灵犀团队", "AGIBOT’s Lingxi team in Shenzhen")}</strong>{t("做运动控制算法实习。平时喜欢健身，也在学吉他和钢琴。", ". Outside the lab, I lift weights and try to find time for both guitar and piano.")}</p>
+        <p>{t("我想长期做具身智能，用强化学习把机器人的感知和运动控制连起来。一起把 AI 带进物理世界，让它帮人们把日子过得轻松一点吧。", "I’m building a career in embodied AI, using reinforcement learning to connect what robots sense with how they move. Let’s bring AI into the physical world and make everyday life a little easier.")}</p>
       </section>
 
       <section id="projects">
@@ -125,7 +78,7 @@ export default function Home() {
       </section>
 
       <section id="experience">
-        {heading("教育与经历", "Experience")}
+        {heading("教育与经历", "Education & experience")}
         <div id="education">{schools.map(s => <article key={s.id}>
           <img loading="lazy" width="53" height="56" src={"./education/" + s.id + ".png"} alt=""/>
           <div>
@@ -180,7 +133,8 @@ export default function Home() {
     <footer id="contact">
       <div className="wrap"><span>© 2026 {t("蔡宗睿", "Zongrui Cai")}</span>
         <a href={"mailto:" + CONTACT.email}>{t("给我写信", "Email me")}<Mail size={15}/></a>
-        <a href="#home">{t("回到顶部","Back to top")}<ArrowUp size={15}/></a>
+        <a className="language" href={lang === "en" ? "?lang=zh" : "./"} hrefLang={t("en","zh-CN")}>{t("English","中文")}</a>
+        <a href="#main">{t("回到顶部","Back to top")}<ArrowUp size={15}/></a>
       </div>
     </footer>
   </>;
