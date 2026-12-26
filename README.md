@@ -31,6 +31,7 @@ npm run preview
 推送 main 后，GitHub Actions 从 .github/workflows/pages.yml 构建并部署 dist-pages/。
 
 - app/page.tsx 与 app/globals.css 维护主页布局和双语文案。
+- components/life-media.tsx 负责《遇见》演奏视频与 CS2 截图预览。素材在 public/media/life/ 下，视频仅在点击后加载，游戏截图按 16∶9 展示。
 - lib/portfolio.ts 维护联系方式、工作经历与 ROOF 资料。
 - components/research.tsx 与 components/project-explorer.tsx 负责学术成果列表和详情弹窗。
 - public/sense2rise/ 是独立双语研究页。中英文架构图位于 media/architecture-zh.svg 与 media/architecture-en.svg。默认展示英文正文及英文框架图，使用 [?lang=zh](https://ray111111111111.github.io/sense2rise/?lang=zh) 打开中文版本。语言切换保留章节位置。
