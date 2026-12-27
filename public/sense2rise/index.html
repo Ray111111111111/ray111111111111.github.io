@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#faf9f6">
+<meta name="theme-color" content="#f8faff">
 <title>Sense2Rise · Humanoid recovery in confined spaces</title>
 <meta name="description" content="Learning which move leaves a humanoid room for the next one. Sense2Rise studies how to crawl out from under a table or stand with support behind a sofa.">
 <meta property="og:title" content="Sense2Rise · Humanoid recovery in confined spaces">
@@ -11,14 +11,16 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://ray111111111111.github.io/sense2rise/media/table-pose.png">
 <link rel="icon" href="../favicon.svg">
-<link rel="preload" as="font" type="font/woff2" href="../fonts/newsreader-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="../fonts/inter-latin.woff2" crossorigin>
-<link rel="stylesheet" href="./study.css?v=explore1">
-<script src="./study.js?v=explore1" defer></script>
-<script src="./explore.js?v=explore1" defer></script>
+<link rel="stylesheet" href="./study.css?v=vertical1">
+<script src="./study.js?v=vertical1" defer></script>
+<script src="./explore.js?v=vertical1" defer></script>
 </head>
 <body id="top">
 <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="inlet" viewBox="0 0 24 24"><path d="M15 4h5v16h-5M3 12h12m-5-5 5 5-5 5"/></symbol>
+ <symbol id="compute" viewBox="0 0 24 24"><path d="M5 5h14v14H5ZM9 9h6v6H9Zm0-7v3m6-3v3m7 4h-3m3 6h-3M9 19v3m6-3v3M2 9h3m-3 6h3"/></symbol>
+ <symbol id="outlet" viewBox="0 0 24 24"><path d="M9 4H4v16h5m-1-8h13m-5-5 5 5-5 5"/></symbol>
  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
 </svg>
 <header>
@@ -36,46 +38,49 @@
 <main>
 <section id="system" class="wrap">
  <div class="mast">
-   <h1>Sense<span>2</span>Rise</h1>
-   <div class="subtitle">
-     <h2 data-zh="受限空间中的人形机器人起身">Humanoid recovery in confined spaces</h2>
-     <p data-zh="第一步怎么选，才能为下一步留出空间或支撑？">Which first move leaves room or support for the next one?</p>
-   </div>
-   <a class="stage" href="#progress"><span data-zh="仿真研究中">Simulation study</span><small>Unitree G1</small></a>
- </div>
- <div class="atlas" id="recovery-flow">
-   <div class="scene-switch">
+   <div class="intro">
+     <a class="stage" href="#progress"><span data-zh="仿真研究中">Simulation study</span><small>Unitree G1</small></a>
+     <h1>Sense<span>2</span>Rise</h1>
+     <p class="subtitle" data-zh="受限空间中的人形机器人脱困与起身">Humanoid recovery in confined spaces</p>
      <div class="segmented" role="group" aria-label="Trapped pose" data-aria-zh="受困姿态">
        <button data-scene="table" aria-pressed="true"><svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M2 6h20v3H2zM4 9v10M20 9v10M8 9v6M16 9v6"/></svg><span data-zh="桌下俯卧">Under a table</span></button>
        <button data-scene="gap" aria-pressed="false"><svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M21 3v18M12 16V7a2 2 0 0 0-4 0v5H3v6h9v-2M4 18v2m7-2v2M15 12h3"/></svg><span data-zh="夹缝侧卧">Behind a sofa</span></button>
      </div>
-     <p class="usage"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 3 16 8-7 2-3 7Z"/></svg><span data-zh="悬停查看详情，点击固定，再点取消">Hover to explore. Click to pin or release.</span></p>
+   </div>
+   <button class="preview" id="scene-replay" aria-haspopup="dialog">
+     <span class="scene-art" aria-hidden="true"></span>
+     <span class="preview-time"><i></i><span data-zh="仿真回放">Replay</span><b id="clip-length">00:38</b></span>
+   </button>
+ </div>
+ <div class="atlas" id="recovery-flow">
+   <div class="scene-switch">
+     <h2 id="scene-question"></h2>
+     <p class="usage"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 3 16 8-7 2-3 7Z"/></svg><span data-zh="悬停查看详情，点击固定">Hover to inspect · Click to pin</span></p>
+     <p class="tap" data-zh="点选步骤查看详情">Tap a step for details</p>
    </div>
    <div class="explorer">
      <div class="workbench">
-       <div class="question"><span data-zh="拟议脱困闭环">Proposed recovery loop</span><strong id="scene-question"></strong></div>
        <div class="flow-canvas" id="flow-canvas" role="group" aria-label="Recovery steps" data-aria-zh="脱困步骤">
          <svg class="wires" aria-hidden="true" focusable="false"></svg>
          <span class="wire-label observe" data-zh="动作反馈">Feedback</span>
-         <span class="wire-label direct" data-zh="实测证据">Measurements</span>
+         <span class="wire-label direct" data-zh="实测几何">Sensor data</span>
        </div>
-       <div class="tip-row">
-         <span class="tap" data-zh="点选任一模块，查看输入、处理与输出">Tap a step to see its inputs, processing and outputs.</span>
-         <span class="desktop-tip" data-zh="沿箭头阅读，蓝线将实测信息直接送入核验模块。">Blue connects measured evidence directly to the checks.</span>
-       </div>
+       <p class="loop-note"><svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M20 10a8 8 0 0 0-14-4L3 9m0-6v6h6M4 14a8 8 0 0 0 14 4l3-3m0 6v-6h-6"/></svg><span data-zh="第 2 步的实测几何直接送入第 4 步核验。第 5 步执行后回到第 1 步，重新感知。">Step 4 checks measurements directly from step 2. After each motion in step 5, the robot returns to step 1 to sense again.</span></p>
      </div>
-     <aside class="inspector" id="inspector" aria-label="Selected step" data-aria-zh="所选模块详情">
+     <aside class="inspector detail-pane" id="inspector" aria-label="Selected step" data-aria-zh="所选模块详情">
        <div class="inspector-top">
-         <span id="step-no"></span>
+         <span id="step-no" class="counter"></span>
+         <span class="ticks" aria-hidden="true"></span>
          <button class="pin" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3l8 8-2 2-2-1-4 4-1 4-8-8 4-1 4-4-1-2zM8 16l-6 6"/></svg><span data-zh="固定">Pin</span></button>
        </div>
        <div aria-live="polite" aria-atomic="true">
+         <div class="diagram-mark" id="step-mark" aria-hidden="true"></div>
          <h3 id="node-title"></h3>
          <div id="node-state" class="state"></div>
          <dl id="node-detail" class="fields">
-           <div><dt data-zh="输入">Input</dt><dd data-field="input"></dd></div>
-           <div><dt data-zh="处理方式">Processing</dt><dd data-field="process"></dd></div>
-           <div><dt data-zh="输出">Output</dt><dd data-field="output"></dd></div>
+           <div><dt><svg class="i" aria-hidden="true"><use href="#inlet"/></svg><span data-zh="输入">Input</span></dt><dd data-field="input"></dd></div>
+           <div><dt><svg class="i" aria-hidden="true"><use href="#compute"/></svg><span data-zh="处理方式">Processing</span></dt><dd data-field="process"></dd></div>
+           <div><dt><svg class="i" aria-hidden="true"><use href="#outlet"/></svg><span data-zh="输出">Output</span></dt><dd data-field="output"></dd></div>
          </dl>
        </div>
        <div class="stepper">
@@ -89,7 +94,7 @@
  <div class="summary">
    <div><h3><span class="dot"></span><span data-zh="已完成 · 分项仿真">Tested in simulation</span></h3>
      <p data-zh="桌下已验证两次连续选动作。另用预设动作序列复验了离桌站起和背朝沙发换撑站起。">The table selector made two decisions in succession. G1 also completed two preset sequences, crawling clear of a table and rising with support behind a sofa.</p></div>
-   <div><h3><span class="dot open-dot"></span><span data-zh="未完成 · 自主闭环">Still open</span></h3>
+   <div><h3><span class="dot open-dot"></span><span data-zh="待验证 · 自主闭环">Proposed closed loop</span></h3>
      <p data-zh="还需验证同一套 S1 能否跨场景自主决策、独立判断何时允许起身，并在 G1 真机上完成全程。">A shared selector across both tasks, independent permission to stand, and full recovery on a physical G1 still need validation.</p></div>
  </div>
 </section>
@@ -151,7 +156,7 @@
 <section id="network" class="section wrap">
  <div class="section-title">
    <div><span class="kicker" data-zh="02　网络结构">02　NETWORKS</span><h2 data-zh="拆开看每一层">Inside the networks</h2></div>
-   <p data-zh="三组网络分别做过实验。切换网络，再将鼠标移到某一层，就能看到数据如何变换，以及这一层为什么需要这些输入。">These are three separate experiments. Pick a network and explore a layer to see what it receives, how it transforms the data and what it passes on.</p>
+   <p data-zh="三组网络分别做过实验。选择一个网络，沿着数据流向查看每层的输入、变换与输出。">Explore three separate experiments. Follow each network from its first input to the prediction or joint commands it produces.</p>
  </div>
  <div class="net-nav">
    <div class="modes" role="group" aria-label="Neural modules" data-aria-zh="网络选择">
@@ -163,15 +168,26 @@
  </div>
  <div class="model-explorer">
    <div id="layers" role="group" aria-label="Network layers" data-aria-zh="网络层"></div>
-   <div class="layer-detail" aria-live="polite" aria-atomic="true">
-     <div class="layer-heading"><h3 id="layer-title"></h3>
+   <div id="layer-panel" class="layer-detail detail-pane">
+     <div class="inspector-top">
+       <span id="layer-no" class="counter"></span>
+       <span class="ticks" aria-hidden="true"></span>
        <button class="pin" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3l8 8-2 2-2-1-4 4-1 4-8-8 4-1 4-4-1-2zM8 16l-6 6"/></svg><span data-zh="固定">Pin</span></button>
      </div>
+     <div aria-live="polite" aria-atomic="true">
+     <div class="diagram-mark" id="layer-mark" aria-hidden="true"></div>
+     <h3 id="layer-title"></h3>
+     <div id="layer-shape"></div>
      <dl id="layer-fields" class="fields">
-       <div><dt data-zh="输入">Input</dt><dd data-field="input"></dd></div>
-       <div><dt data-zh="处理方式">Processing</dt><dd data-field="process"></dd></div>
-       <div><dt data-zh="输出">Output</dt><dd data-field="output"></dd></div>
+       <div><dt><svg class="i" aria-hidden="true"><use href="#inlet"/></svg><span data-zh="输入">Input</span></dt><dd data-field="input"></dd></div>
+       <div><dt><svg class="i" aria-hidden="true"><use href="#compute"/></svg><span data-zh="处理方式">Processing</span></dt><dd data-field="process"></dd></div>
+       <div><dt><svg class="i" aria-hidden="true"><use href="#outlet"/></svg><span data-zh="输出">Output</span></dt><dd data-field="output"></dd></div>
      </dl>
+     </div>
+     <div class="stepper">
+       <button data-layer-change="-1"><svg class="i" aria-hidden="true"><use href="#arrow"/></svg><span data-zh="上一层">Previous layer</span></button>
+       <button data-layer-change="1"><span data-zh="下一层">Next layer</span><svg class="i" aria-hidden="true"><use href="#arrow"/></svg></button>
+     </div>
    </div>
  </div>
  <p id="model-summary"></p>

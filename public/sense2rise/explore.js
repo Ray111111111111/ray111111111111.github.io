@@ -221,6 +221,12 @@ const modelDetails = {
 
 // All diagram labels are native HTML. Only the small symbols and wires use vector strokes.
 const symbols = {
+  frames:'<path d="M12 27 32 37 52 27M12 20 32 30 52 20"/><path d="M12 13 32 3 52 13 32 23Z" fill="var(--pale)"/><path d="m22 8 20 10m0-10L22 18" class="hot"/>',
+  encoders:'<g opacity=".6"><path d="m15 7 17 6-17 7 17 7-17 6m0-26 17 20 17-19-17 5 17 20m-34 0 17-20m0 14 17 6"/></g><g fill="var(--pale)"><circle cx="15" cy="7" r="3"/><circle cx="15" cy="20" r="3"/><circle cx="15" cy="33" r="3"/><circle cx="32" cy="13" r="3" class="accent"/><circle cx="32" cy="27" r="3" class="accent"/><circle cx="49" cy="8" r="3"/><circle cx="49" cy="33" r="3"/></g>',
+  memory:'<path d="M8 26h48m-4-4 4 4-4 4M40 18v-7Q40 5 34 5H21q-6 0-6 6v6m-4-4 4 4 4-4"/><rect x="19" y="17" width="24" height="17" rx="5" fill="var(--pale)"/><path d="M26 23v5m5-6v7m5-6v5" class="hot"/>',
+  pick:'<path d="M9 7h9l13 13-13 13H9M31 20h12"/><circle cx="10" cy="7" r="3" fill="var(--pale)"/><circle cx="10" cy="33" r="3" fill="var(--pale)"/><circle cx="48" cy="20" r="10" fill="var(--pale)"/><path class="hot" d="m43 20 4 4 6-8"/>',
+  adjust:'<path d="M7 20H57" stroke-dasharray="2 4"/><path class="hot" d="M7 21Q18 0 29 21T57 20" stroke-dasharray="3 4"/><path d="M7 21C19 0 23 1 32 20S43 40 57 19" stroke-width="2.6"/>',
+  balance:'<path d="M12 9h40M12 20h40M12 31h40"/><g fill="var(--pale)"><circle cx="25" cy="9" r="4"/><circle cx="40" cy="20" r="4" class="accent"/><circle cx="19" cy="31" r="4"/></g>',
   sense:'<circle cx="32" cy="20" r="17" fill="var(--pale)"/><circle cx="32" cy="20" r="10" stroke-dasharray="2 3"/><path d="M32 20 47 4M15 20H9m46 0h-6M32 3V1m0 36v2"/><circle cx="32" cy="20" r="3" fill="currentColor"/><circle cx="20" cy="8" r="2.6" class="accent"/><circle cx="48" cy="25" r="2.4" class="accent"/>',
   room:'<path fill="var(--pale)" d="m6 27 17-9 35 4-16 11Z"/><path d="M7 27V11l16-8 34 4v15M7 11l34 4 16-8M41 15v18M23 3v15" stroke-dasharray="1 3.5" stroke-width="2.8"/><path class="hot" d="M24 28q1-10 10-15m-6 0h6l-1 6"/>',
   surface:'<path d="M6 18v14l37 4 15-11V11" stroke-dasharray="1 3" stroke-width="2.5"/><path d="M6 18 21 7l37 4-15 11Z" fill="var(--pale)"/><path d="m22 12 24 3m-28 1 24 3" stroke-dasharray="1 6" stroke-width="2.5"/><circle cx="31" cy="13.4" r="3" class="accent"/><path d="M31 1v7" class="hot"/>',
@@ -240,7 +246,7 @@ const chart = one("flow-canvas"), wires = chart.querySelector(".wires");
 const mainPin = one("inspector").querySelector(".pin");
 const layerPin = one("network").querySelector(".pin");
 const two = n => String(n).padStart(2,"0");
-const compact = matchMedia("(max-width:650px)");
+const compact = matchMedia("(max-width:740px)");
 let scene = choice("scene",Object.keys(flowData),"table");
 let model = choice("model",Object.keys(modelDetails),"rank");
 function fillFields(root, record) {
@@ -261,14 +267,46 @@ function keepLink() {
   // Selection is shareable without creating a browser history entry for every hover.
   const url = new URL(location.href);
   for (const [key,value,initial] of [["scene",scene,"table"],["step",workflow.current+1,3],["model",model,"rank"],["layer",stack.current+1,1]]) {
-    if(value===initial) url.searchParams.delete(key);
+    if(compact.matches && (key==="step" || key==="layer")){
+      const group=key==="step"?workflow:stack;
+      if(group.open) url.searchParams.set(key,value);
+      else url.searchParams.delete(key);
+    } else if(value===initial) url.searchParams.delete(key);
     else url.searchParams.set(key,value);
   }
   try { if(url.href!==location.href)history.replaceState(null,"",url); } catch {} // file URLs can restrict History.
 }
 const detailsPanel = one("inspector");
+// The detail panel follows the selected row on narrow screens. On a wider
+// screen, it keeps a stable reading position while the pointer moves.
 function makeExplorer(host,pin,detailBox,n,initial,render) {
-  const group = {current:initial, locked:false, buttons:[]};
+  const home=detailBox.parentElement;
+  const ticks=detailBox.querySelector(".ticks");
+  ticks.innerHTML="<i></i>".repeat(n);
+  const group = {current:initial, locked:false, buttons:[], open:true};
+  function position() {
+    const b=group.buttons[group.current];
+    if(compact.matches) {
+      if(b.nextElementSibling!==detailBox) b.after(detailBox);
+    } else if(detailBox.parentElement!==home) home.append(detailBox);
+    detailBox.hidden=compact.matches && !group.open;
+    for(const el of group.buttons){
+      if(compact.matches) el.setAttribute("aria-expanded", String(el===b && group.open));
+      else el.removeAttribute("aria-expanded");
+    }
+  }
+  compact.addEventListener("change",()=>{
+    group.open=true;
+    group.show(group.current,false);
+  });
+  group.reveal=()=>{
+    if(!compact.matches)return;
+    const b=group.buttons[group.current], r=b.getBoundingClientRect();
+    const top=document.querySelector("header").offsetHeight+12;
+    if(r.top<top || (!detailBox.hidden && detailBox.getBoundingClientRect().bottom>innerHeight-10)){
+      window.scrollBy({top:r.top-top,behavior:"instant"});
+    }
+  };
   for(let i=0;i<n;i++){
     const b=document.createElement("button");
     b.type="button";
@@ -278,16 +316,17 @@ function makeExplorer(host,pin,detailBox,n,initial,render) {
     group.buttons.push(b);
     host.append(b);
     b.addEventListener("pointerenter",e=>{
-      if(e.pointerType!=="touch" && !group.locked && group.current!==i) group.show(i);
+      if(!compact.matches && e.pointerType!=="touch" && !group.locked && group.current!==i) group.show(i);
     });
     b.addEventListener("focus",()=>{
-      if(b.matches(":focus-visible") && !group.locked && group.current!==i) group.show(i);
+      if(!compact.matches && b.matches(":focus-visible") && !group.locked && group.current!==i) group.show(i);
     });
     b.addEventListener("click",()=>{
-      group.show(i,!(group.locked && group.current===i));
-      if(compact.matches && detailBox.getBoundingClientRect().bottom>innerHeight-8){
-        detailBox.scrollIntoView({block:"nearest"});
-      }
+      if(compact.matches){
+        const expand=!(group.open && group.current===i);
+        group.show(i,false,expand);
+        group.reveal();
+      }else group.show(i,!(group.locked && group.current===i));
     });
     b.addEventListener("keydown",e=>{
       if(!["ArrowRight","ArrowDown","ArrowLeft","ArrowUp","Home","End"].includes(e.key))return;
@@ -295,35 +334,46 @@ function makeExplorer(host,pin,detailBox,n,initial,render) {
       const k=e.key==="Home"?0:e.key==="End"?n-1:(i+(["ArrowRight","ArrowDown"].includes(e.key)?1:n-1))%n;
       group.show(k);
       group.buttons[k].focus();
+      group.reveal();
     });
   }
-  group.show=(i,locked=group.locked)=>{
+  group.show=(i,locked=group.locked,open=true)=>{
     group.current=(i+n)%n;
     group.locked=locked;
+    group.open=open;
     for(const [idx,b] of group.buttons.entries()){
       const on=idx===group.current;
       b.classList.toggle("active",on);
       b.classList.toggle("locked",on && locked);
       b.setAttribute("aria-pressed",String(on && locked));
       if(on)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current");
+      ticks.children[idx].classList.toggle("filled",idx<=group.current);
     }
     updatePin(pin,locked);
+    position();
     render(group.current);
   };
   pin.onclick=()=>group.show(group.current,!group.locked);
   return group;
 }
+const stepsForScene = () => ["sense",scene==="gap"?"surface":"room","rank",scene==="gap"?"probe":"gate","control","rise"];
+const layerIcons = {
+  rank:["frames","encoders","memory","rank","pick"],
+  shared:["frames","encoders","pick","adjust","control"],
+  gap:["frames","balance","encoders","adjust","control"]
+};
 function renderStep(i) {
   const item=flowData[scene][i];
   one("step-no").textContent=t("Step ","步骤 ")+two(i+1)+" / 06";
   one("node-title").textContent=item.title;
   one("node-state").textContent=item.state;
   one("node-state").dataset.level=item.level;
+  one("step-mark").innerHTML=icon(stepsForScene()[i]);
   fillFields(one("node-detail"),item);
   wires.querySelectorAll("path[data-route]").forEach(path=>{
     const active=path.dataset.route.split("-").includes(String(i));
     path.classList.toggle("lit",active);
-    const mode=path.dataset.kind || "normal";
+    const mode=path.dataset.kind;
     path.setAttribute("marker-end","url(#tip-"+(active && mode==="normal" ? "active" : mode)+")");
   });
   detailsPanel.querySelector('[data-change="1"] span').textContent=i===5?t("Restart","回到开头"):t("Next","下一步");
@@ -331,24 +381,36 @@ function renderStep(i) {
 }
 function renderLayer(i){
   const item=modelDetails[model].steps[i];
-  one("layer-title").textContent=two(i+1)+"   "+item.title;
+  one("layer-no").textContent=t("Layer ","层级 ")+two(i+1)+" / 05";
+  one("layer-title").textContent=item.title;
+  one("layer-shape").textContent=item.metric;
+  one("layer-mark").innerHTML=icon(layerIcons[model][i]);
   fillFields(one("layer-fields"),item);
   keepLink();
 }
 const workflow=makeExplorer(chart,mainPin,detailsPanel,6,getIndex("step",6,2),renderStep);
-const stack=makeExplorer(one("layers"),layerPin,one("layer-fields"),5,getIndex("layer",5,0),renderLayer);
+const stack=makeExplorer(one("layers"),layerPin,one("layer-panel"),5,getIndex("layer",5,0),renderLayer);
+function entry(i,key,title,note){
+  return '<span class="module-no">'+two(i+1)+'</span>'+icon(key)+'<strong>'+title+'</strong><small>'+note+'</small><svg class="i chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>';
+}
 function setScene(next) {
   scene=next;
   chart.dataset.scene=scene;
   const gap=scene==="gap";
   pressed(all(".segmented button"),"scene",scene);
-  one("scene-question").textContent=gap?t("Where can the upper hand take weight?","上侧手臂撑在哪里，才能把重心转到脚上？"):t("Which turn leaves room to crawl out?","朝哪边转，才能给下一步爬行留出空间？");
-  const icons=["sense",gap?"surface":"room","rank",gap?"probe":"gate","control","rise"];
+  const replay=one("scene-replay");
+  replay.dataset.cover=scene;
+  replay.querySelector(".scene-art").style.backgroundImage='url("'+one(scene).querySelector("img").src+'")';
+  one("clip-length").textContent=gap?"00:18":"00:38";
+  replay.onclick=()=>one(scene).querySelector(".replay").click();
+  replay.setAttribute("aria-label",t("Play simulation · ","播放仿真回放 · ")+one(scene+"-title").textContent);
+  one("scene-question").textContent=gap?t("Where can the robot brace its hand?","手撑在哪里，才能把重心移到脚上？"):t("Which turn leaves room to crawl out?","往哪边转，才有空间爬出去？");
+  const icons=stepsForScene();
   workflow.buttons.forEach((b,i)=>{
     const s=flowData[scene][i];
-    b.innerHTML='<span class="module-no">'+two(i+1)+'</span>'+icon(icons[i])+'<strong>'+s.title+'</strong><small>'+s.short+'</small>';
+    b.innerHTML=entry(i,icons[i],s.title,s.short);
   });
-  workflow.show(workflow.current);
+  workflow.show(workflow.current,workflow.locked,!compact.matches || query.has("step"));
   connect();
 }
 function setModel(next,idx=0) {
@@ -359,48 +421,35 @@ function setModel(next,idx=0) {
   one("model-summary").textContent=info.summary;
   stack.buttons.forEach((b,i)=>{
     const item=info.steps[i];
-    b.innerHTML='<span class="module-no">'+two(i+1)+'</span><strong>'+item.title+'</strong><small>'+item.metric+'</small>';
+    b.innerHTML=entry(i,layerIcons[model][i],item.title,item.metric);
   });
-  stack.show(idx,false);
+  stack.show(idx,false,!compact.matches || query.has("layer"));
 }
-// Connector endpoints follow the actual HTML layout, including font reflow and mobile turns.
+// Routing is based on the actual button bounds. The short arrows occupy the
+// central gap, and the two independent paths have dedicated outside lanes.
 function connect() {
   const box=chart.getBoundingClientRect();
-  if(!box.width)return;
+  if(!box.width || compact.matches)return;
   const nodes=workflow.buttons.map(b=>{
     const r=b.getBoundingClientRect();
     return {x:r.x-box.x+r.width/2,y:r.y-box.y+r.height/2,l:r.left-box.x,r:r.right-box.x,t:r.top-box.y,b:r.bottom-box.y};
   });
-  const defs=Object.entries({normal:"#7f9397",active:"#006e67",measure:"#426ba2",return:"#38867e"})
-    .map(([k,color])=>'<marker id="tip-'+k+'" markerWidth="8" markerHeight="8" refX="7.4" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path fill="'+color+'" d="M0 0 8 4 0 8 2 4Z"/></marker>').join("");
+  const defs=Object.entries({normal:"#97a9c3",active:"#315ae7",measure:"#436cea",return:"#21887e"})
+    .map(([k,color])=>'<marker id="tip-'+k+'" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" stroke="'+color+'" d="M3 1 7 4.5 3 8"/></marker>').join("");
   let content="<defs>"+defs+"</defs>";
   function line(i,j,d,kind="normal"){
     content+='<path data-route="'+i+'-'+j+'" data-kind="'+kind+'" d="'+d+'"></path>';
   }
   for(let i=0;i<5;i++){
     const a=nodes[i], b=nodes[i+1];
-    if(Math.abs(a.x-b.x)<3)line(i,i+1,"M"+a.x+" "+(a.b+1)+"V"+(b.t-2));
-    else if(b.x>a.x)line(i,i+1,"M"+(a.r+1)+" "+a.y+"H"+(b.l-2));
-    else line(i,i+1,"M"+(a.l-1)+" "+a.y+"H"+(b.r+2));
+    line(i,i+1,"M"+a.x+" "+(a.b+1)+"V"+(b.t-3));
   }
   const [sense,geo,,gate,skill]=nodes;
-  function tag(which,x,y){
-    const el=chart.querySelector(which);
-    el.style.left=x+"px";el.style.top=y+"px";
-  }
-  if(!compact.matches){
-    const mid=(sense.b+skill.t)/2;
-    const m=geo.x+15, r=skill.x-15, checkX=gate.x-33;
-    line(1,3,"M"+m+" "+geo.b+"V"+(mid-7)+"q0 7 7 7H"+(checkX-7)+"q7 0 7 7V"+(gate.t-2),"measure");
-    line(4,0,"M"+r+" "+skill.t+"V"+(mid+7)+"q0 -7 -7 -7H"+(sense.x+7)+"q-7 0 -7 -7V"+(sense.b+2),"return");
-    tag(".direct",(m+checkX)/2,mid);
-    tag(".observe",(r+sense.x)/2,mid);
-  } else {
-    line(4,0,"M"+skill.l+" "+skill.y+"H4V"+sense.y+"H"+(sense.l-2),"return");
-    const gy=(geo.b+gate.t)/2;
-    line(1,3,"M"+(geo.x-27)+" "+geo.b+"V"+gy+"H"+gate.x+"V"+(gate.t-2),"measure");
-    tag(".direct",(geo.x+gate.x-27)/2,gy);
-  }
+  const left=10, right=box.width-10;
+  line(4,0,"M"+(skill.l-1)+" "+skill.y+"H"+(left+10)+"q-10 0 -10 -10V"+(sense.y+10)+"q0 -10 10 -10H"+(sense.l-4),"return");
+  line(1,3,"M"+(geo.r+1)+" "+geo.y+"H"+(right-10)+"q10 0 10 10V"+(gate.y-10)+"q0 10 -10 10H"+(gate.r+4),"measure");
+  chart.querySelector(".direct").style.top=(geo.y+gate.y)/2+"px";
+  chart.querySelector(".observe").style.top=(sense.y+skill.y)/2+"px";
   wires.setAttribute("viewBox","0 0 "+box.width+" "+box.height);
   wires.innerHTML=content;
   renderStep(workflow.current);
@@ -408,7 +457,12 @@ function connect() {
 all(".segmented button").forEach(b=>{
   b.onclick=()=>setScene(b.dataset.scene);
 });
-all("[data-change]").forEach(b=>b.onclick=()=>workflow.show(workflow.current+Number(b.dataset.change)));
+for(const [key,group] of [["change",workflow],["layer-change",stack]]){
+  all("[data-"+key+"]").forEach(b=>b.onclick=()=>{
+    group.show(group.current+Number(b.getAttribute("data-"+key)));
+    group.reveal();
+  });
+}
 all("[data-model]").forEach(b=>b.onclick=()=>setModel(b.dataset.model));
 document.addEventListener("keydown",e=>{
   if(e.key!=="Escape" || player.open)return;
@@ -419,5 +473,4 @@ setScene(scene);
 new ResizeObserver(connect).observe(chart);
 compact.addEventListener("change",connect);
 document.fonts.ready.then(connect);
-
 })();
