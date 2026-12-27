@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { ArrowUp, ArrowUpRight, Check, ChevronDown, Copy, MicVocal, Mail, MapPin, GraduationCap } from "lucide-react";
 import { CONTACT, experiences, type Language } from "@/lib/portfolio";
 import { mixtape } from "../orbit/lifestyle";
+import { Guestbook } from "@/components/guestbook";
 import { LifeMedia } from "@/components/life-media";
 import { Research } from "@/components/research";
 
@@ -114,33 +115,36 @@ export default function Home() {
         {heading("生活", "Beyond research")}
         <div className="personal">
           <LifeMedia language={lang}/>
-          <div className="music">
-            <h3><MicVocal size={18}/>{t("喜欢的歌手","My favorite artists")}</h3>
-            <figure>
-              <img loading="lazy" src="./media/coldplay-amsterdam.jpg" width="1080" height="810"
-                alt={t("Coldplay 阿姆斯特丹演唱会，蓝色灯光点亮了整座体育场","Blue lights across the crowd at a Coldplay concert in Amsterdam")}/>
-              <figcaption>
-                <span>{t("Coldplay · 阿姆斯特丹", "Coldplay in Amsterdam")}</span>
-                <a href="https://unsplash.com/photos/concert-lights-illuminate-the-packed-stadium-crowd-sxE-aCP1DjQ" target="_blank" rel="noreferrer">© Thomas Lamars</a>
-              </figcaption>
-            </figure>
-            <p>{lang === "zh" ? <>
-              想静一静就听 {artist("trent")}，想把客厅变成演唱会就放 {artist("coldplay")}。至于{artist("sun")}、{artist("jay")}和{artist("landy")}，前奏一响，我就开始找遥控器当麦克风了。
-            </> : <>
-              For a quiet evening, it’s {artist("trent")}. For a stadium concert in my living room, {artist("coldplay")}. If you hear me singing off-key, I’m probably trying to keep up with {artist("sun")}, {artist("jay")} or {artist("landy")}.
-            </>}</p>
-            <a className="more" href={lang === "en" ? "./orbit/?lang=en#mixtape" : "./orbit/#mixtape"}>{t("听听他们的歌，也看看我玩过的游戏","Explore the artists and games")}<ArrowUpRight size={15}/></a>
+          <div className="off-hours">
+            <div className="music">
+              <h3><MicVocal size={18}/>{t("喜欢的歌手","My favorite artists")}</h3>
+              <figure>
+                <img loading="lazy" src="./media/coldplay-amsterdam.jpg" width="1080" height="810"
+                  alt={t("Coldplay 阿姆斯特丹演唱会，蓝色灯光点亮了整座体育场","Blue lights across the crowd at a Coldplay concert in Amsterdam")}/>
+                <figcaption>
+                  <span>{t("Coldplay · 阿姆斯特丹", "Coldplay in Amsterdam")}</span>
+                  <a href="https://unsplash.com/photos/concert-lights-illuminate-the-packed-stadium-crowd-sxE-aCP1DjQ" target="_blank" rel="noreferrer">© Thomas Lamars</a>
+                </figcaption>
+              </figure>
+              <p>{lang === "zh" ? <>
+                想静一静就听 {artist("trent")}，想把客厅变成演唱会就放 {artist("coldplay")}。至于{artist("sun")}、{artist("jay")}和{artist("landy")}，前奏一响，我就开始找遥控器当麦克风了。
+              </> : <>
+                For a quiet evening, it’s {artist("trent")}. For a stadium concert in my living room, {artist("coldplay")}. If you hear me singing off-key, I’m probably trying to keep up with {artist("sun")}, {artist("jay")} or {artist("landy")}.
+              </>}</p>
+              <a className="more" href={lang === "en" ? "./orbit/?lang=en#mixtape" : "./orbit/#mixtape"}>{t("听听他们的歌，也看看我玩过的游戏","Explore the artists and games")}<ArrowUpRight size={15}/></a>
+            </div>
+            <div className="notes">
+              <h3>{t("健身和价值投资", "Compound interest and leg day")}</h3>
+              <p>{t("健身和价值投资都教我耐心。今天练完就照镜子，和买完股票就盯着股价看，多少都有点为难复利了。","Lifting weights and studying value investing have taught me patience. Checking the mirror after one set is a lot like checking a stock five minutes after buying it.")}</p>
+            </div>
           </div>
-          <div className="notes">
-            <h3>{t("我的长期主义", "Thinking long term")}</h3>
-            <p>{t("我喜欢健身，也关注价值投资。认真做完今天的每一组动作，耐心读懂一家公司的生意，这两件事都让我学着把眼光放远一点。","I enjoy working out and studying value investing. Getting through today’s sets and taking the time to understand a business both teach me patience.")}</p>
-          </div>
-          <div className="notes">
+          <div className="notes trip">
             <h3>{t("想去环游世界","A trip around the world")}</h3>
             <p>{t("我性格随和，到了陌生的城市，随便走走也能很开心。至于开头那句话，我改主意了。希望 AI 早点把我替了，这样我就有时间环游世界了。工资还打我卡上就行。","I’m pretty easygoing. Give me a new city to wander around and I’m happy. Remember what I said about AI taking my job? On second thought, I hope AI replaces me soon so I have time to travel the world. Just don’t tell payroll.")}</p>
           </div>
         </div>
       </section>
+      <Guestbook language={lang}/>
       </div>
     </main>
     <footer id="contact">

@@ -31,7 +31,8 @@ npm run preview
 推送 main 后，GitHub Actions 从 .github/workflows/pages.yml 构建并部署 dist-pages/。
 
 - app/page.tsx 与 app/globals.css 维护主页布局和双语文案。
-- components/life-media.tsx 负责《遇见》演奏视频与 CS2 截图预览。素材在 public/media/life/ 下，视频仅在点击后加载，游戏截图按 16∶9 展示。
+- components/life-media.tsx 负责《遇见》演奏视频、[CS2 相册](https://ray111111111111.github.io/#cs2)的游戏截图、上海 Major 照片和香港 BLAST 视频。素材在 public/media/life/ 下，视频仅在点击后加载，游戏截图按 16∶9 展示。
+- [留言板](https://ray111111111111.github.io/#guestbook) 由 components/guestbook.tsx 和对应样式维护。页面按需读取[专用 GitHub 留言串](https://github.com/Ray111111111111/ray111111111111.github.io/issues/1)最近四条公开评论，访客可直接去 GitHub 留言，或先写草稿，复制后在 GitHub 粘贴并确认发布。前端无需访问令牌，草稿只保留在当前页面。
 - lib/portfolio.ts 维护联系方式、工作经历与 ROOF 资料。
 - components/research.tsx 与 components/project-explorer.tsx 负责学术成果列表和详情弹窗。
 - public/sense2rise/ 是独立双语研究页。中英文架构图位于 media/architecture-zh.svg 与 media/architecture-en.svg。默认展示英文正文及英文框架图，使用 [?lang=zh](https://ray111111111111.github.io/sense2rise/?lang=zh) 打开中文版本。语言切换保留章节位置。

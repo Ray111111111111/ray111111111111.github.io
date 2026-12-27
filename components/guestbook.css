@@ -1,0 +1,50 @@
+.book-intro{display:grid;grid-template-columns:108px 1fr;align-items:start;gap:24px;margin:25px 0 28px}
+.book-bot{display:grid;justify-items:center;gap:7px;color:var(--global-link-color);font-size:12px;border-radius:14px}
+.book-bot>svg{width:96px;overflow:visible}
+.book-bot span,.book-actions,.book-actions a,.book-heading,.book-heading a,.book-note a{display:flex;align-items:center;gap:6px}
+.bot-arm,.bot-head,.bot-eyes,.bot-star{transform-box:fill-box;transform-origin:center}
+.bot-arm{transform-origin:10% 93%}
+.bot-head,.bot-star{transition:transform .3s ease}
+.book-bot:is(:hover,:focus-visible) .bot-head{transform:translateY(-2px) rotate(-7deg)}
+.book-bot:is(:hover,:focus-visible) .bot-star{transform:rotate(60deg) scale(1.32)}
+.book-bot:is(:hover,:focus-visible) .bot-arm{animation:wave-bot .6s ease-in-out 2}
+.book-bot:active .bot-head{transform:translateY(3px) rotate(5deg)}
+.bot-eyes{animation:blink-bot 5.5s ease-in-out infinite}
+@keyframes blink-bot{0%,47%,51%,100%{transform:scaleY(1)}49%{transform:scaleY(.06)}}
+@keyframes wave-bot{0%,100%{transform:rotate(0deg)}45%{transform:rotate(-24deg)}75%{transform:rotate(12deg)}}
+.book-copy{min-width:0}
+.book-copy p{margin:0;color:#edf4f9;font-size:15.5px;line-height:1.65;text-wrap:pretty;animation:book-fade .23s ease}
+@keyframes book-fade{from{opacity:.55;transform:translateY(2px)}}
+.book-copy textarea{display:block;width:100%;margin:13px 0 12px;padding:13px 15px;min-height:82px;resize:vertical;background:#0e1926c9;border:1px solid #d1ecff40;border-radius:8px;color:var(--global-text-color);font:inherit;font-size:14.5px;line-height:1.65}
+.book-copy textarea:focus{outline:1px solid var(--global-link-color);outline-offset:0}
+.book-copy textarea::placeholder{color:var(--muted)}
+.book-actions{flex-wrap:wrap;gap:9px 16px}
+.book-actions small,.book-status,.book-note time{font-weight:400;font-size:12px;line-height:1.6;color:var(--muted)}
+.book-actions a{font-weight:600;font-size:13px;padding:7px 13px;border-radius:6px;background:#aed8f3;color:#0b2337}
+.book-actions a:hover{background:#ccedff}
+.book-heading{gap:9px}
+.book-heading h3{font-size:15px;font-weight:550}
+.book-heading button{padding:6px;color:var(--muted)}
+.book-heading button:hover{color:white}
+.book-heading button:disabled{opacity:.55;cursor:wait}
+.book-heading a{margin-left:auto;font-size:13px;color:var(--global-link-color)}
+.book-feed{padding-top:17px;border-top:1px solid var(--line)}
+.book-status:not(:empty){margin:7px 0 0;font-size:14px}
+.book-note{margin-top:13px;border-left:2px solid #9ac2de66;padding:0 16px;font-size:14px}
+.book-note a{width:fit-content;max-width:100%;gap:12px;flex-wrap:wrap;overflow-wrap:anywhere}
+.book-note strong{color:var(--global-link-color);font-weight:550}
+.book-note p{margin-top:2px;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--body);line-height:1.65}
+@media(max-width:700px){
+  .book-intro{grid-template-columns:77px 1fr;gap:15px 14px;margin:21px 0 24px;align-items:center}
+  .book-bot{font-size:11px;gap:2px}
+  .book-bot>svg{width:68px}
+  .book-bot span{gap:3px;white-space:nowrap}
+  .book-copy{display:contents}
+  .book-copy p{font-size:14.5px}
+  .book-copy textarea,.book-actions{grid-column:1/-1;margin:0}
+  .book-copy textarea{font-size:16px}
+  .book-actions{align-items:start;flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){
+  #guestbook *{transition:none;animation:none}
+}
