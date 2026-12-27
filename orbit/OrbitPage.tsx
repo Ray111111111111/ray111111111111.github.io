@@ -126,21 +126,21 @@ export default function OrbitPage() {
           <div className="research-panel" role="tabpanel" id="orbit-project-panel" aria-labelledby={`orbit-tab-${studies[projectIndex].id}`}>
             {projectIndex===0 ? <>
               <a className="orbit-research-poster" href={studyUrl}>
-                <img src={media(SENSE2RISE.poster)} alt={t("宇树 G1 在桌下受困的场景示意","Illustration of Unitree G1 trapped beneath a table")} loading="lazy"/>
+                <img src={media(SENSE2RISE.poster)} alt={t("仿真中的宇树 G1 在桌下前臂支撑","Simulated Unitree G1 braced under a table")} loading="lazy"/>
               </a>
               <div className="research-content orbit-research-plan">
                 <div>
                   <p className="orbit-eyebrow">{t(SENSE2RISE.status,SENSE2RISE.statusEn)} · UNITREE G1</p>
                   <h3>{t("Sense2Rise · 桌下与夹缝脱困","Sense2Rise · Recovery under tables and in narrow gaps")}</h3>
                   <p>{t(
-                    "在这套设计中，两个场景共用 S1 决策网络。它结合头部雷达、深度图和身体反馈，比较出口与候选扶点。两套运动策略将分别训练，S0-Crawl 学习高低两种爬行姿态和切换，S0-Gap 学习沿缝挪动、伸手试触和借力转髋。机器人需要分别确认支撑能否承重、周围是否有空间起身。",
-                    "The proposed design uses a shared S1 network to compare exits and possible handholds using LiDAR, depth and body feedback. Two motion policies will train separately. S0-Crawl switches between two crawling heights. S0-Gap covers shuffling, probing a surface and turning the hips with support. Load bearing and room to stand require separate checks."
+                    "桌下比较四个动作能否给下一步留出空间，夹缝里比较靠背扶点能否帮助换撑。这两组仿真分别研究动作选择与全身控制，起身前仍需独立核验。",
+                    "Which turn leaves room to crawl? Where can a hand take weight on the sofa back? Two simulation studies explore motion selection and whole-body control. Standing needs an independent check."
                   )}</p>
                 </div>
                 <div className="research-links">
                   <a className="orbit-button" href={studyUrl}>{t("项目主页","Project page")}<ArrowUpRight size={16}/></a>
                   <a className="orbit-text-link" href={studyUrl+"#system"}>{t("算法框架","Architecture")}<ArrowUpRight size={14}/></a>
-                  <a className="orbit-text-link" href={studyUrl+"#learn"}>{t("训练方案","Training plan")}<ArrowUpRight size={14}/></a>
+                  <a className="orbit-text-link" href={studyUrl+"#network"}>{t("网络结构","Networks")}<ArrowUpRight size={14}/></a>
                 </div>
               </div>
             </> : <>

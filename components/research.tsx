@@ -17,19 +17,19 @@ export function Research({ language }: { language: Language }) {
   return <>
     <article className="study" id="sense2rise">
       <a className="preview concept" href={projectUrl} aria-label={t("打开 Sense2Rise 项目页","Open Sense2Rise")}>
-        <img src={SENSE2RISE.poster} width="1088" height="633" alt={t("G1 在桌下以前臂支撑身体","A G1 bracing on its forearms beneath a table")} />
+        <img src={SENSE2RISE.poster} width="896" height="480" alt={t("G1 在桌下以前臂支撑身体","A G1 bracing on its forearms beneath a table")} />
       </a>
       <div>
         <div className="study-line">
           <h3><a href={projectUrl}>Sense2Rise</a></h3>
           <span className="ongoing">{t("进行中", "In progress")}</span>
         </div>
-        <h4>{t("桌下与夹缝中的人形机器人自主脱困","Humanoid recovery under tables and in narrow gaps")}</h4>
-        <p>{t("桌下需要选择爬行高度，夹缝里则要判断能否沿缝退出，或借助支撑转髋脱身。我正在设计一个共享决策策略，利用局部三维观测和上一步的执行反馈，调度两套独立的运动策略。","Under a table, a robot needs to choose how low to crawl. In a gap, it may need to slide out or brace and turn its hips. I’m designing a shared policy that uses partial 3D observations and motion feedback to select between two specialist controllers.")}</p>
+        <h4>{t("桌下与夹缝中的人形机器人脱困","Humanoid recovery under tables and in narrow gaps")}</h4>
+        <p>{t("桌下要留出全身通过的空间，夹缝里则要找到可靠的支撑。我用宇树 G1 在仿真中研究，机器人如何根据局部观测和动作反馈选择下一步，爬出桌底或借沙发靠背站起。","Under a table, a humanoid needs room to turn. Between a sofa and a wall, it needs somewhere to brace. I use a simulated Unitree G1 to study how partial views and motion feedback can guide the next move.")}</p>
         <div className="study-actions">
           <a href={projectUrl}>{t("项目主页","Project page")} <ArrowUpRight/></a>
           <a href={projectUrl + "#system"}>{t("算法框架","Architecture")} <ArrowUpRight/></a>
-          <a href={projectUrl + "#learn"}>{t("训练计划","Training plan")} <ArrowUpRight/></a>
+          <a href={projectUrl + "#network"}>{t("网络结构","Networks")} <ArrowUpRight/></a>
         </div>
       </div>
     </article>
