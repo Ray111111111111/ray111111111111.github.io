@@ -12,8 +12,6 @@ if (chinese) {
   all("[data-zh]").forEach(el => el.textContent = el.dataset.zh);
   all("[data-alt-zh]").forEach(el => el.alt = el.dataset.altZh);
   all("[data-aria-zh]").forEach(el => el.setAttribute("aria-label",el.dataset.ariaZh));
-  all(".diagram .chart").forEach(el => el.src = el.src.replace("-en.svg","-zh.svg"));
-  all(".diagram .vector").forEach(el => el.href = el.href.replace("-en.","-zh."));
   one("lang").textContent = "English";
   one("lang").lang = "en";
   one("lang").setAttribute("aria-label","Switch to English");
@@ -23,46 +21,6 @@ one("lang").onclick = () => {
   if (chinese) dest.searchParams.delete("lang");
   else dest.searchParams.set("lang","zh");
   location.href = dest.href;
-};
-
-const network = document.querySelector("#network .zoom");
-const focusButtons = all("[data-focus]");
-function focusNetwork(id) {
-  network.dataset.active = id;
-  network.parentElement.scrollLeft = 0;
-  focusButtons.forEach(b => b.setAttribute("aria-pressed",String(b.dataset.focus === id)));
-  all("[data-detail]").forEach(p => p.hidden = p.dataset.detail !== id);
-}
-focusButtons.forEach(b => b.onclick = () => {
-  focusNetwork(b.dataset.focus);
-  const controls = b.parentElement;
-  if (one("explain").getBoundingClientRect().bottom > innerHeight || controls.getBoundingClientRect().top < 72) {
-    controls.scrollIntoView({block:"start"});
-  }
-});
-
-const viewer = one("viewer"), area = one("scroll"), canvas = area.querySelector("img");
-all(".diagram").forEach(fig => {
-  const button = fig.querySelector(".zoom");
-  button.onclick = fig.querySelector(".open").onclick = () => {
-    const img = fig.querySelector(".chart");
-    canvas.src = one("full").href = img.src;
-    canvas.alt = img.alt;
-    canvas.width = img.width;
-    area.classList.remove("expanded");
-    viewer.showModal();
-    area.scrollTo({top:0,left:0});
-    if (button.dataset.active && button.dataset.active !== "all") {
-      const y = {rank:.235,shared:.62,gap:.89}[button.dataset.active];
-      area.scrollTop = area.scrollHeight * y - area.clientHeight / 2;
-    }
-  };
-});
-one("scale").onclick = canvas.onclick = () => {
-  const x = (area.scrollLeft + area.clientWidth / 2) / area.scrollWidth;
-  const y = (area.scrollTop + area.clientHeight / 2) / area.scrollHeight;
-  area.classList.toggle("expanded");
-  area.scrollTo({left:x * area.scrollWidth - area.clientWidth/2,top:y * area.scrollHeight - area.clientHeight/2});
 };
 
 const player = one("player"), video = player.querySelector("video");
@@ -82,6 +40,7 @@ all(".replay").forEach(button => button.onclick = () => {
   const id = button.dataset.case, clip = clips[id];
   one("clip-name").textContent = one(id+"-title").textContent;
   one("clip-info").textContent = clip.note;
+  video.dataset.scene = id;
   video.src = "media/" + id + "-sequence.mp4";
   video.setAttribute("aria-label",one("clip-name").textContent);
   one("chapters").replaceChildren(...clip.steps.map(([seconds,en,zh]) => {
@@ -97,7 +56,7 @@ all(".replay").forEach(button => button.onclick = () => {
   video.play().catch(() => {});
 });
 video.ontimeupdate = () => {
-  const id = video.getAttribute("src")?.includes("gap-") ? "gap" : "table";
+  const id = video.dataset.scene || "table";
   const steps = clips[id].steps;
   all("#chapters button").forEach((b,i) => {
     const active = steps[i] && video.currentTime >= steps[i][0] && video.currentTime < (steps[i+1]?.[0] ?? Infinity);

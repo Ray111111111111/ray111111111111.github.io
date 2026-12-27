@@ -9,24 +9,23 @@
 <meta property="og:title" content="Sense2Rise · Humanoid recovery in confined spaces">
 <meta property="og:description" content="From partial geometry to whole-body motion. A research project on the Unitree G1 in simulation.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://ray111111111111.github.io/sense2rise/media/method-preview.png">
+<meta property="og:image" content="https://ray111111111111.github.io/sense2rise/media/table-pose.png">
 <link rel="icon" href="../favicon.svg">
 <link rel="preload" as="font" type="font/woff2" href="../fonts/newsreader-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="../fonts/inter-latin.woff2" crossorigin>
-<link rel="stylesheet" href="./study.css?v=fg1">
-<script src="./study.js?v=fg1" defer></script>
+<link rel="stylesheet" href="./study.css?v=explore1">
+<script src="./study.js?v=explore1" defer></script>
+<script src="./explore.js?v=explore1" defer></script>
 </head>
 <body id="top">
 <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
- <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6M15 3h6v6m0 6v6h-6M9 21H3v-6"/></symbol>
- <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
 </svg>
 <header>
 <nav class="wrap">
  <a class="back" id="home" href="../#projects" aria-label="Zongrui Cai"><svg class="i" aria-hidden="true"><use href="#arrow"/></svg><span>Zongrui Cai</span></a>
  <div class="toc">
-   <a href="#system" data-zh="框架">Overview</a>
+   <a href="#system" data-zh="算法框架">Workflow</a>
    <a href="#learn" data-zh="创新点">Method</a>
    <a href="#network" data-zh="网络">Networks</a>
    <a href="#progress" data-zh="进展">Progress</a>
@@ -44,40 +43,49 @@
    </div>
    <a class="stage" href="#progress"><span data-zh="仿真研究中">Simulation study</span><small>Unitree G1</small></a>
  </div>
- <figure class="diagram" data-figure="framework">
-   <div class="paper">
-     <button class="zoom" aria-haspopup="dialog" aria-labelledby="enlarge-a">
-       <span class="small-flow" aria-hidden="true">
-         <span class="flow-art">
-           <span><img src="media/table-pose.png" alt="" width="648" height="432"><b data-zh="桌下 · 寻找出口">Find an exit</b></span>
-           <span><img src="media/gap-pose.png" alt="" width="648" height="432"><b data-zh="夹缝 · 寻找扶点">Find support</b></span>
-         </span>
-         <svg viewBox="0 0 310 151">
-           <g stroke="#536c76" stroke-width="1.25" fill="none"><path d="M76 2v13h159V2M155 15v10m-4-5 4 5 4-5M155 59v13m-4-5 4 5 4-5M155 105v13m-4-5 4 5 4-5"/></g>
-           <g stroke="#365d97" stroke-width="1.25" fill="none"><path d="M76 15H3v74h14m-5-4 5 4-5 4"/></g>
-           <rect x="17" y="27" width="276" height="32" rx="4" fill="#eaf5f1" stroke="#86bab6"/>
-           <rect x="17" y="73" width="276" height="32" rx="4" fill="#eff4fc" stroke="#9db8da"/>
-           <rect x="17" y="119" width="276" height="30" rx="4" fill="#f3f6f7" stroke="#bfcbce"/>
-           <path d="M293 134h14V15h-72m4-4-4 4 4 4" fill="none" stroke="#0a6e68" stroke-width="1.3"/>
-           <g text-anchor="middle" font-size="13.5" font-weight="580">
-             <text x="155" y="48" fill="#006c6a" data-zh="S1　根据观测与记忆为候选评分">S1　Rank from recent observations</text>
-             <text x="155" y="94" fill="#365d97" data-zh="实测核验　全身净空或支撑受力">Verify clearance or load</text>
-             <text x="155" y="139" fill="#192e40" data-zh="S0　执行动作，再次观测">S0　Move and observe again</text>
-           </g>
-         </svg>
-       </span>
-       <img class="chart" src="media/architecture-en.svg?v=fg1" width="1512" height="666" fetchpriority="high" alt="Two constrained poses, estimates of exits and handholds, candidate ranking with two-step training, independent checks and whole-body control. Measured evidence bypasses ranking and feeds the checks directly." data-alt-zh="桌下和夹缝的几何分别生成候选出口与扶点。训练时用下一步可行性监督首步。实测证据绕过评分直接进入独立核验，动作执行后重新观测。">
-     </button>
-   </div>
-   <figcaption>
-     <div><em>Fig. 1</em><span data-zh="框架设计。AI 场景插图与示意点云。">Proposed framework. AI illustrations and schematic point clouds.</span></div>
-     <div class="fig-tools">
-       <button class="open" id="enlarge-a"><svg class="i" aria-hidden="true"><use href="#expand"/></svg><span data-zh="放大">Enlarge</span></button>
-       <a class="vector" href="media/architecture-en.svg?v=fg1" target="_blank" rel="noopener">SVG</a>
-       <a class="vector" href="media/architecture-en.pdf?v=fg1" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#down"/></svg>PDF</a>
+ <div class="atlas" id="recovery-flow">
+   <div class="scene-switch">
+     <div class="segmented" role="group" aria-label="Trapped pose" data-aria-zh="受困姿态">
+       <button data-scene="table" aria-pressed="true"><svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M2 6h20v3H2zM4 9v10M20 9v10M8 9v6M16 9v6"/></svg><span data-zh="桌下俯卧">Under a table</span></button>
+       <button data-scene="gap" aria-pressed="false"><svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M21 3v18M12 16V7a2 2 0 0 0-4 0v5H3v6h9v-2M4 18v2m7-2v2M15 12h3"/></svg><span data-zh="夹缝侧卧">Behind a sofa</span></button>
      </div>
-   </figcaption>
- </figure>
+     <p class="usage"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 3 16 8-7 2-3 7Z"/></svg><span data-zh="悬停查看详情，点击固定，再点取消">Hover to explore. Click to pin or release.</span></p>
+   </div>
+   <div class="explorer">
+     <div class="workbench">
+       <div class="question"><span data-zh="拟议脱困闭环">Proposed recovery loop</span><strong id="scene-question"></strong></div>
+       <div class="flow-canvas" id="flow-canvas" role="group" aria-label="Recovery steps" data-aria-zh="脱困步骤">
+         <svg class="wires" aria-hidden="true" focusable="false"></svg>
+         <span class="wire-label observe" data-zh="动作反馈">Feedback</span>
+         <span class="wire-label direct" data-zh="实测证据">Measurements</span>
+       </div>
+       <div class="tip-row">
+         <span class="tap" data-zh="点选任一模块，查看输入、处理与输出">Tap a step to see its inputs, processing and outputs.</span>
+         <span class="desktop-tip" data-zh="沿箭头阅读，蓝线将实测信息直接送入核验模块。">Blue connects measured evidence directly to the checks.</span>
+       </div>
+     </div>
+     <aside class="inspector" id="inspector" aria-label="Selected step" data-aria-zh="所选模块详情">
+       <div class="inspector-top">
+         <span id="step-no"></span>
+         <button class="pin" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3l8 8-2 2-2-1-4 4-1 4-8-8 4-1 4-4-1-2zM8 16l-6 6"/></svg><span data-zh="固定">Pin</span></button>
+       </div>
+       <div aria-live="polite" aria-atomic="true">
+         <h3 id="node-title"></h3>
+         <div id="node-state" class="state"></div>
+         <dl id="node-detail" class="fields">
+           <div><dt data-zh="输入">Input</dt><dd data-field="input"></dd></div>
+           <div><dt data-zh="处理方式">Processing</dt><dd data-field="process"></dd></div>
+           <div><dt data-zh="输出">Output</dt><dd data-field="output"></dd></div>
+         </dl>
+       </div>
+       <div class="stepper">
+         <button data-change="-1"><svg class="i" aria-hidden="true"><use href="#arrow"/></svg><span data-zh="上一步">Previous</span></button>
+         <button data-change="1"><span data-zh="下一步">Next</span><svg class="i" aria-hidden="true"><use href="#arrow"/></svg></button>
+       </div>
+     </aside>
+   </div>
+   <noscript>Enable JavaScript for the interactive workflow. 请启用 JavaScript 查看模块详情。</noscript>
+ </div>
  <div class="summary">
    <div><h3><span class="dot"></span><span data-zh="已完成 · 分项仿真">Tested in simulation</span></h3>
      <p data-zh="桌下已验证两次连续选动作。另用预设动作序列复验了离桌站起和背朝沙发换撑站起。">The table selector made two decisions in succession. G1 also completed two preset sequences, crawling clear of a table and rising with support behind a sofa.</p></div>
@@ -142,39 +150,31 @@
 </section>
 <section id="network" class="section wrap">
  <div class="section-title">
-   <div><span class="kicker" data-zh="02　网络结构">02　NETWORKS</span><h2 data-zh="从三帧观测到关节控制">From observations to motion</h2></div>
-   <p data-zh="这里展示三个分项实验。切换下方选项，分别查看桌下选择器、共享残差控制器和夹缝换撑网络的输入与输出。">These modules were tested separately. Select a row to follow the inputs and outputs of the table selector, the shared controller or the transfer network.</p>
+   <div><span class="kicker" data-zh="02　网络结构">02　NETWORKS</span><h2 data-zh="拆开看每一层">Inside the networks</h2></div>
+   <p data-zh="三组网络分别做过实验。切换网络，再将鼠标移到某一层，就能看到数据如何变换，以及这一层为什么需要这些输入。">These are three separate experiments. Pick a network and explore a layer to see what it receives, how it transforms the data and what it passes on.</p>
  </div>
- <div class="modes" role="group" aria-label="Network focus" data-aria-zh="选择要讲解的网络">
-      <button data-focus="all" aria-pressed="true" data-zh="全图">All modules</button>
-      <button data-focus="rank" aria-pressed="false" data-zh="a　桌下决策">a　Table S1</button>
-      <button data-focus="shared" aria-pressed="false" data-zh="b　共享 PPO">b　Shared PPO</button>
-      <button data-focus="gap" aria-pressed="false" data-zh="c　夹缝反馈">c　Gap feedback</button>
-    </div>
-
- <figure class="diagram" data-figure="network">
-   <div class="paper row-pan">
-     <button class="zoom" data-active="all" aria-haspopup="dialog" aria-labelledby="enlarge-n">
-       <img class="chart" src="media/network-en.svg?v=fg1" width="1512" height="705" alt="A table CNN and GRU score four moves. Shared PPO adds a correction to a reference. A separate controller adjusts support transfer." data-alt-zh="桌下选择器以 CNN 和 GRU 为四个动作评分。共享 PPO 叠加轨迹修正。独立夹缝反馈网络修正换撑参考。">
-       <span class="spot" aria-hidden="true"></span>
-     </button>
+ <div class="net-nav">
+   <div class="modes" role="group" aria-label="Neural modules" data-aria-zh="网络选择">
+     <button data-model="rank" aria-pressed="true" data-zh="桌下 S1">Table S1</button>
+     <button data-model="shared" aria-pressed="false" data-zh="共享 PPO">Shared PPO</button>
+     <button data-model="gap" aria-pressed="false" data-zh="夹缝换撑">Gap feedback</button>
    </div>
-   <figcaption>
-     <div><em>Fig. 2</em><span data-zh="三个分项网络。圈内三条竖线表示拼接，＋ 表示相加。">Three separate studies. Vertical bars join vectors. A plus sign adds a correction.</span></div>
-     <div class="fig-tools">
-      <button class="open" id="enlarge-n"><svg class="i" aria-hidden="true"><use href="#expand"/></svg><span data-zh="放大">Enlarge</span></button>
-      <a class="vector" href="media/network-en.svg?v=fg1" target="_blank" rel="noopener">SVG</a>
-      <a class="vector" href="media/network-en.pdf?v=fg1" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#down"/></svg>PDF</a>
+   <span id="model-params"></span>
+ </div>
+ <div class="model-explorer">
+   <div id="layers" role="group" aria-label="Network layers" data-aria-zh="网络层"></div>
+   <div class="layer-detail" aria-live="polite" aria-atomic="true">
+     <div class="layer-heading"><h3 id="layer-title"></h3>
+       <button class="pin" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3l8 8-2 2-2-1-4 4-1 4-8-8 4-1 4-4-1-2zM8 16l-6 6"/></svg><span data-zh="固定">Pin</span></button>
      </div>
-   </figcaption>
- </figure>
- <aside aria-live="polite" aria-atomic="true" id="explain">
-   <p data-detail="all" data-zh="训练顺序是先学习对参考动作的修正，再冻结底层技能、采集仿真分叉结果，用后继动作能否完成来训练桌下 S1。">Training starts with corrections to reference motions. With the skills frozen, simulations branch from one state. The outcome of the following move helps train the table selector.</p>
-   <p hidden data-detail="rank" data-zh="每隔 100 ms 取一帧。雷达和深度相机各生成三张命中栅格，CNN 将它们编码为 64 维。29 个关节角与三维重力方向经全连接层得到 32 维。每帧拼成 96 维，GRU 连读三帧形成 64 维记忆，再与每个候选的 16 维编码拼接，分别预测通过、净距、碰撞和推进。">Every 100 ms, LiDAR and depth each supply three hit grids. The CNN encodes them into 64 features. A dense layer encodes 29 joint angles and gravity into 32 more. The GRU reads three 96-dimensional vectors. Its 64 features join each 16-dimensional candidate code to score success, clearance, collision avoidance and progress.</p>
-      <p hidden data-detail="shared" data-zh="29 个关节角加 15 维技能码，共 44 维。共享编码器连接 15 个技能头，每段只选一个头，给每个关节预测 3 个平滑修正系数。控制器将修正叠加到参考动作，以 50 Hz 执行反馈控制。">The 29 joint angles and a 15-way skill code form 44 inputs. One of 15 heads predicts three smooth correction coefficients per joint, once per segment. The controller adds the correction to the reference and tracks it at 50 Hz.</p>
-      <p hidden data-detail="gap" data-zh="4 个几何量与 64 维身体状态拼接，经 24 个隐藏单元输出 16 个有界系数，用于换撑时修正参考动作。v37 冻结这部分网络，只把右腿动作提前 20 ms。扶点选择另做离线比较。">Four geometry values and 64 body features pass through 24 hidden units to yield 16 bounded corrections to the transfer motion. The v37 replay keeps this network frozen and advances the right leg by 20 ms. Hand placement is studied separately.</p>
-
- </aside>
+     <dl id="layer-fields" class="fields">
+       <div><dt data-zh="输入">Input</dt><dd data-field="input"></dd></div>
+       <div><dt data-zh="处理方式">Processing</dt><dd data-field="process"></dd></div>
+       <div><dt data-zh="输出">Output</dt><dd data-field="output"></dd></div>
+     </dl>
+   </div>
+ </div>
+ <p id="model-summary"></p>
 </section>
 <section id="progress" class="section">
  <div class="wrap">
@@ -214,10 +214,6 @@
 </section>
 </main>
 <footer><div class="wrap"><a id="author" href="../">Zongrui Cai</a><span>Sense2Rise　·　Unitree G1</span><a href="#top" data-zh="回到顶部 ↑">Back to top ↑</a></div></footer>
-<dialog id="viewer" aria-label="Sense2Rise">
-  <div class="tools"><a class="vector" id="full" target="_blank" rel="noopener" data-zh="打开 SVG ↗">Open SVG ↗</a><button id="scale" data-zh="缩放">Zoom</button><button class="close" data-zh="关闭 ×">Close ×</button></div>
-  <div id="scroll"><img class="chart" alt="Sense2Rise"></div>
-</dialog>
 <dialog id="player" aria-labelledby="clip-name">
   <div class="tools"><strong id="clip-name"></strong><button class="close" data-zh="关闭 ×">Close ×</button></div>
   <video playsinline controls muted preload="none"></video>
