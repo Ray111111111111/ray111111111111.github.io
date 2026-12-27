@@ -17,7 +17,7 @@ export function Research({ language }: { language: Language }) {
   return <>
     <article className="study" id="sense2rise">
       <a className="preview concept" href={projectUrl} aria-label={t("打开 Sense2Rise 项目页","Open Sense2Rise")}>
-        <img src={SENSE2RISE.poster} width="896" height="480" alt={t("G1 在桌下以前臂支撑身体","A G1 bracing on its forearms beneath a table")} />
+        <img src={SENSE2RISE.poster} width="648" height="432" alt={t("G1 在桌下以前臂支撑身体的示意图","Illustration of G1 bracing on its forearms beneath a table")} />
       </a>
       <div>
         <div className="study-line">

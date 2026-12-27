@@ -5,7 +5,7 @@ export const CONTACT = {
 };
 export const SENSE2RISE = {
   url: "./sense2rise/",
-  poster: "./sense2rise/media/table-low.jpg",
+  poster: "./sense2rise/media/table-pose.png",
   title: "Sense2Rise",
   status: "进行中",
   statusEn: "In progress",

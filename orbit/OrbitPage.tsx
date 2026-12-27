@@ -126,7 +126,7 @@ export default function OrbitPage() {
           <div className="research-panel" role="tabpanel" id="orbit-project-panel" aria-labelledby={`orbit-tab-${studies[projectIndex].id}`}>
             {projectIndex===0 ? <>
               <a className="orbit-research-poster" href={studyUrl}>
-                <img src={media(SENSE2RISE.poster)} alt={t("仿真中的宇树 G1 在桌下前臂支撑","Simulated Unitree G1 braced under a table")} loading="lazy"/>
+                <img src={media(SENSE2RISE.poster)} alt={t("宇树 G1 在桌下前臂支撑示意图","Illustration of Unitree G1 under a table")} loading="lazy"/>
               </a>
               <div className="research-content orbit-research-plan">
                 <div>
