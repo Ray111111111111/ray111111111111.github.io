@@ -3,13 +3,6 @@ export const CONTACT = {
   "email": "ray1sg0d0712@gmail.com",
   "github": "https://github.com/Ray111111111111"
 };
-export const SENSE2RISE = {
-  url: "./sense2rise/",
-  poster: "./sense2rise/media/table-pose.png",
-  title: "Sense2Rise",
-  status: "进行中",
-  statusEn: "In progress",
-};
 export const ROOF_DEMO = {
   "projectUrl": "https://lu-yidan.github.io/ROOF/",
   "video": "./media/roof-public-demo.mp4",

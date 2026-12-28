@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { AnimatePresence, motion, useScroll, useSpring } from "motion/react";
 import { ArrowDown, ArrowRight, ArrowUpRight, AudioLines, Check, CirclePause, Code2, FileText, Gamepad2, GitFork as Github, Headphones, Mail, Menu, Pause, Play, SkipBack, SkipForward, Volume2, X } from "lucide-react";
-import { CONTACT, experiences, projects, ROOF_DEMO, SENSE2RISE } from "../lib/portfolio";
+import { CONTACT, experiences, projects, ROOF_DEMO } from "../lib/portfolio";
 import { games, mixtape } from "./lifestyle";
 import { GlassScene } from "./GlassScene";
 
@@ -38,9 +38,7 @@ export default function OrbitPage() {
   const projectVideo = useRef<HTMLVideoElement>(null);
   const project = projects[0], game = games[gameIndex], track = mixtape[selectedTrack];
   const t = (zh:string,en:string) => english ? en : zh;
-  const studyUrl = media(SENSE2RISE.url) + (english ? "" : "?lang=zh");
   const studies = [
-    { id: "sense2rise", name: SENSE2RISE.title, label: t("桌下与夹缝脱困", "Under tables and in narrow gaps") },
     { id: project.id, name: project.name, label: t(project.label, project.labelEn) },
   ];
   const { scrollYProgress } = useScroll();
@@ -100,11 +98,11 @@ export default function OrbitPage() {
           <div><p className="orbit-eyebrow">02 / RESEARCH</p>
             <h2>{t("受困以后，","When a robot falls,")}<br/><span>{t("如何重新站起？","how can it get back up?")}</span></h2>
           </div>
-          <p>{t("在桌下，机器人需要找到能通过的出口。侧身卡在沙发与墙之间时，它还要判断哪只手能动、哪里可以借力。","Under a table, a robot needs to find a way out. Wedged between a sofa and a wall, it also needs to work out which hand can move and where it might find support.")}</p>
+          <p>{t("头顶有障碍物时，机器人怎样先移到有足够空间的位置，再重新站起来？","When an obstacle blocks a robot from standing, how can it first move somewhere with enough room to get up?")}</p>
         </div>
         <div className="research-console">
           <div className="research-switcher" role="tablist" aria-label={t("研究项目","Research projects")}>
-            {studies.map((p,i)=><button key={p.id} id={`orbit-tab-${p.id}`} role="tab"
+            {studies.map((p,i)=><button style={{gridColumn:"1 / -1"}} key={p.id} id={`orbit-tab-${p.id}`} role="tab"
               aria-selected={projectIndex===i} aria-controls="orbit-project-panel" tabIndex={projectIndex===i?0:-1}
               onClick={()=>changeProject(i)}
               onKeyDown={event=>{
@@ -124,26 +122,6 @@ export default function OrbitPage() {
             </button>)}
           </div>
           <div className="research-panel" role="tabpanel" id="orbit-project-panel" aria-labelledby={`orbit-tab-${studies[projectIndex].id}`}>
-            {projectIndex===0 ? <>
-              <a className="orbit-research-poster" href={studyUrl}>
-                <img src={media(SENSE2RISE.poster)} alt={t("宇树 G1 在桌下前臂支撑示意图","Illustration of Unitree G1 under a table")} loading="lazy"/>
-              </a>
-              <div className="research-content orbit-research-plan">
-                <div>
-                  <p className="orbit-eyebrow">{t(SENSE2RISE.status,SENSE2RISE.statusEn)} · UNITREE G1</p>
-                  <h3>{t("Sense2Rise · 桌下与夹缝脱困","Sense2Rise · Recovery under tables and in narrow gaps")}</h3>
-                  <p>{t(
-                    "桌下比较四个动作能否给下一步留出空间，夹缝里比较靠背扶点能否帮助换撑。这两组仿真分别研究动作选择与全身控制，起身前仍需独立核验。",
-                    "Which turn leaves room to crawl? Where can a hand take weight on the sofa back? Two simulation studies explore motion selection and whole-body control. Standing needs an independent check."
-                  )}</p>
-                </div>
-                <div className="research-links">
-                  <a className="orbit-button" href={studyUrl}>{t("项目主页","Project page")}<ArrowUpRight size={16}/></a>
-                  <a className="orbit-text-link" href={studyUrl+"#system"}>{t("算法框架","Architecture")}<ArrowUpRight size={14}/></a>
-                  <a className="orbit-text-link" href={studyUrl+"#network"}>{t("网络结构","Networks")}<ArrowUpRight size={14}/></a>
-                </div>
-              </div>
-            </> : <>
               <div className="research-video">
                 <video ref={projectVideo} src={media(project.video)} poster={media(project.poster)} controls playsInline preload="none" onPlay={()=>audio.current?.pause()} aria-label={t("ROOF 万圣节真机演示","ROOF Halloween hardware demo")}/>
                 <span className="video-chip">HARDWARE / HALLOWEEN DEMO</span>
@@ -159,7 +137,6 @@ export default function OrbitPage() {
                 </div>
                 <details className="research-details" key={project.id}><summary>{t("展开方法与评测口径","Method and evaluation details")}<span>+</span></summary><ol>{(english?project.workEn:project.work).map(item=><li key={item}>{item}</li>)}</ol>{project.metrics.length>0&&<div className="orbit-paper-metrics">{project.metrics.map(m=><div key={m.value}><strong>{m.value}</strong><span>{t(m.label,m.labelEn)}</span></div>)}</div>}<p>{t(project.note,project.noteEn)}</p>{project.detailImage&&<img className="orbit-paper-image" src={media(project.detailImage)} alt={t("论文中的桌下及设备箱约束真机恢复过程","Hardware recovery beneath a table and equipment case in the paper")} loading="lazy"/>}</details>
               </div>
-            </>}
           </div>
         </div>
         <details className="journey-details"><summary><span>{t("研究与工程经历","Research & engineering experience")}</span><span>{t("展开时间轴","Explore the timeline")} +</span></summary><div>{experiences.map(e=><article key={e.id}><span>{t(e.date,e.dateEn)}</span><div><h3>{t(e.company,e.companyEn)}<small>{t(e.status,e.statusEn)}</small></h3><h4>{t(e.title,e.titleEn)}</h4><p>{t(e.text,e.textEn)}</p></div></article>)}</div></details></section>
