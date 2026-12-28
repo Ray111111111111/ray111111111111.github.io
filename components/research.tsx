@@ -14,6 +14,20 @@ export function Research({ language }: { language: Language }) {
     dialog.current?.scrollTo(0, 0);
   };
   return <>
+    <article className="study">
+      <div className="concept" style={{ borderRadius: 8, overflow: "hidden" }}>
+        <img src="./media/g1-table.png" width="648" height="432" loading="lazy"
+          alt={t("G1 在桌下用前臂支撑的示意图", "Illustration of a G1 bracing under a table")} style={{ width: "100%", height: "auto" }}/>
+      </div>
+      <div>
+        <div className="study-line">
+          <h3>Sense2Rise</h3>
+          <span className="ongoing">{t("硕士毕业设计 · 在研", "Master’s project in progress")}</span>
+        </div>
+        <h4>{t("受限空间中的人形机器人脱困与起身", "Humanoid recovery under tables and in narrow gaps")}</h4>
+        <p>{t("机器人转过桌腿后，还有空间收膝吗？我在 MuJoCo 中用宇树 G1 研究如何结合激光雷达、深度图和关节反馈选择下一步动作，并通过残差强化学习改善转向、爬行和借力起身之间的衔接。", "After turning past a table leg, does the robot still have room to tuck its knees? I use a simulated Unitree G1 in MuJoCo to study how LiDAR, depth and joint feedback guide action selection, and how residual reinforcement learning connects turns, crawls and supported rises.")}</p>
+      </div>
+    </article>
     <article className="study" id="roof-demo">
       <button className="preview" onClick={showDetails} aria-label={t("打开 ROOF 真机演示","Open ROOF hardware demo")}>
         <img src={roof.poster} width="1280" height="720" alt=""/>

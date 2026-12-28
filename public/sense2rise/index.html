@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8faff">
+<title>Sense2Rise · Humanoid recovery in confined spaces</title>
+<meta name="description" content="Learning which move leaves a humanoid room for the next one. Sense2Rise studies how to crawl out from under a table or stand with support behind a sofa.">
+<meta property="og:title" content="Sense2Rise · Humanoid recovery in confined spaces">
+<meta property="og:description" content="From partial geometry to whole-body motion. A research project on the Unitree G1 in simulation.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ray111111111111.github.io/sense2rise/media/table-pose.png">
+<link rel="icon" href="../favicon.svg">
+<link rel="preload" as="font" type="font/woff2" href="../fonts/inter-latin.woff2" crossorigin>
+<link rel="stylesheet" href="./study.css?v=demo1228">
+<script src="./study.js?v=demo1228" defer></script>
+<script src="./explore.js?v=demo1228" defer></script>
+</head>
+<body id="top">
+<svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="inlet" viewBox="0 0 24 24"><path d="M15 4h5v16h-5M3 12h12m-5-5 5 5-5 5"/></symbol>
+ <symbol id="compute" viewBox="0 0 24 24"><path d="M5 5h14v14H5ZM9 9h6v6H9Zm0-7v3m6-3v3m7 4h-3m3 6h-3M9 19v3m6-3v3M2 9h3m-3 6h3"/></symbol>
+ <symbol id="outlet" viewBox="0 0 24 24"><path d="M9 4H4v16h5m-1-8h13m-5-5 5 5-5 5"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+</svg>
+<header>
+<nav class="wrap">
+ <a class="back" id="home" href="../#projects" aria-label="Zongrui Cai"><svg class="i" aria-hidden="true"><use href="#arrow"/></svg><span>Zongrui Cai</span></a>
+ <div class="toc">
+   <a href="#system" data-zh="算法框架">Workflow</a>
+   <a href="#learn" data-zh="创新点">Method</a>
+   <a href="#network" data-zh="网络">Networks</a>
+   <a href="#progress" data-zh="演示">Demos</a>
+ </div>
+ <button id="lang" aria-label="切换到中文" lang="zh-CN">中文</button>
+</nav>
+</header>
+<main>
+<section id="system" class="wrap">
+ <div class="mast">
+   <div class="intro">
+     <a class="stage" href="#progress"><span data-zh="仿真研究中">Simulation study</span><small>Unitree G1</small></a>
+     <h1>Sense<span>2</span>Rise</h1>
+     <p class="subtitle" data-zh="受限空间中的人形机器人脱困与起身">Humanoid recovery in confined spaces</p>
+     <div class="segmented" role="group" aria-label="Trapped pose" data-aria-zh="受困姿态">
+       <button data-scene="table" aria-pressed="true"><svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M2 6h20v3H2zM4 9v10M20 9v10M8 9v6M16 9v6"/></svg><span data-zh="桌下俯卧">Under a table</span></button>
+       <button data-scene="gap" aria-pressed="false"><svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M21 3v18M12 16V7a2 2 0 0 0-4 0v5H3v6h9v-2M4 18v2m7-2v2M15 12h3"/></svg><span data-zh="沙发夹缝">Behind a sofa</span></button>
+     </div>
+   </div>
+   <button class="preview" id="scene-replay" aria-haspopup="dialog">
+     <span class="scene-art" aria-hidden="true"></span>
+     <span class="preview-time"><i></i><span data-zh="播放演示">Play demo</span><b id="clip-length">00:20</b></span>
+   </button>
+ </div>
+ <div class="atlas" id="recovery-flow">
+   <div class="scene-switch">
+     <h2 id="scene-question"></h2>
+     <p class="usage"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 3 16 8-7 2-3 7Z"/></svg><span data-zh="悬停查看详情，点击固定">Hover to inspect · Click to pin</span></p>
+     <p class="tap" data-zh="点选步骤查看详情">Tap a step for details</p>
+   </div>
+   <div class="explorer">
+     <div class="workbench">
+       <div class="flow-canvas" id="flow-canvas" role="group" aria-label="Recovery steps" data-aria-zh="脱困步骤">
+         <svg class="wires" aria-hidden="true" focusable="false"></svg>
+         <span class="wire-label observe" data-zh="动作反馈">Feedback</span>
+         <span class="wire-label direct" data-zh="实测几何">Sensor data</span>
+       </div>
+       <p class="loop-note"><svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M20 10a8 8 0 0 0-14-4L3 9m0-6v6h6M4 14a8 8 0 0 0 14 4l3-3m0 6v-6h-6"/></svg><span data-zh="第 2 步的实测几何直接送入第 4 步核验。第 5 步执行后回到第 1 步，重新感知。">Step 4 checks measurements directly from step 2. After each motion in step 5, the robot returns to step 1 to sense again.</span></p>
+     </div>
+     <aside class="inspector detail-pane" id="inspector" aria-label="Selected step" data-aria-zh="所选模块详情">
+       <div class="inspector-top">
+         <span id="step-no" class="counter"></span>
+         <span class="ticks" aria-hidden="true"></span>
+         <button class="pin" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3l8 8-2 2-2-1-4 4-1 4-8-8 4-1 4-4-1-2zM8 16l-6 6"/></svg><span data-zh="固定">Pin</span></button>
+       </div>
+       <div aria-live="polite" aria-atomic="true">
+         <div class="diagram-mark" id="step-mark" aria-hidden="true"></div>
+         <h3 id="node-title"></h3>
+         <div id="node-state" class="state"></div>
+         <dl id="node-detail" class="fields">
+           <div><dt><svg class="i" aria-hidden="true"><use href="#inlet"/></svg><span data-zh="输入">Input</span></dt><dd data-field="input"></dd></div>
+           <div><dt><svg class="i" aria-hidden="true"><use href="#compute"/></svg><span data-zh="处理方式">Processing</span></dt><dd data-field="process"></dd></div>
+           <div><dt><svg class="i" aria-hidden="true"><use href="#outlet"/></svg><span data-zh="输出">Output</span></dt><dd data-field="output"></dd></div>
+         </dl>
+       </div>
+       <div class="stepper">
+         <button data-change="-1"><svg class="i" aria-hidden="true"><use href="#arrow"/></svg><span data-zh="上一步">Previous</span></button>
+         <button data-change="1"><span data-zh="下一步">Next</span><svg class="i" aria-hidden="true"><use href="#arrow"/></svg></button>
+       </div>
+     </aside>
+   </div>
+   <noscript>Enable JavaScript for the interactive workflow. 请启用 JavaScript 查看模块详情。</noscript>
+ </div>
+ <div class="summary">
+   <div><h3><span class="dot"></span><span data-zh="已完成 · 分项仿真">Tested in simulation</span></h3>
+     <p data-zh="桌下已测试连续两次选动作。下方演示分别展示预设的离桌起身序列和从支撑姿态开始的夹缝起身。">Two successive decisions were tested under a table. The demos show a preset crawl and rise, and a separate assisted rise from a supported pose.</p></div>
+   <div><h3><span class="dot open-dot"></span><span data-zh="待验证 · 自主闭环">Proposed closed loop</span></h3>
+     <p data-zh="还需验证同一套 S1 能否跨场景自主决策、独立判断何时允许起身，并在 G1 真机上完成全程。">A shared selector across both tasks, independent permission to stand, and full recovery on a physical G1 still need validation.</p></div>
+ </div>
+</section>
+<section id="learn" class="section">
+ <div class="wrap">
+  <div class="section-title">
+   <div><span class="kicker" data-zh="01　方法与创新">01　METHOD</span>
+     <h2 data-zh="为什么要多看一步？">Why look one move ahead?</h2></div>
+   <p data-zh="机器人能从桌腿之间挤过去，却可能没地方收膝。手能碰到靠背，也可能撑不起身体。这两个问题决定了我们怎样训练和核验动作。">A robot can clear a table leg yet have no space to tuck its knees. A hand can reach a backrest yet fail to bear weight. Both cases change how we train and check a move.</p>
+  </div>
+  <div class="ideas">
+   <article id="curriculum">
+    <svg class="sketch" viewBox="0 0 252 103" aria-hidden="true">
+      <path d="M8 25H80L100 13H28Z" fill="#c0dfdc" stroke="#137a74"/><path d="M8 25v48m72-48v48M28 13v42m72-42v42" stroke="#216565" stroke-width="4"/>
+      <path d="M8 73h72l20-18H28Z" fill="#e2efec" stroke="#80aaa6"/><path d="M43 70q-4-13-14-18m14 18q11-9 16-25" fill="none" stroke="#b64c2c" stroke-width="2.5"/>
+      <path d="M27 50l1 9 7-7m26-11-8 6 10 3" fill="#b64c2c"/>
+      <path d="M114 55h26m-6-6 6 6-6 6m-14-13-6 6 6 6" fill="none" stroke="#63817c" stroke-width="1.6"/>
+      <path d="M154 48h74v31h-74Z" fill="#a8d3d1" stroke="#12716e"/><path d="M228 48l15-14v30l-15 15Z" fill="#7eaeae" stroke="#12716e"/>
+      <path d="M154 48h74l15-14h-74Z" fill="#e5f2ef" stroke="#12716e"/>
+      <g fill="#fff" stroke="#b64c2c" stroke-width="1.15"><ellipse cx="173" cy="43" rx="4" ry="2"/><ellipse cx="190" cy="43" rx="4" ry="2" fill="#b64c2c"/><ellipse cx="207" cy="43" rx="4" ry="2"/><ellipse cx="224" cy="43" rx="4" ry="2"/></g>
+      <path d="M209 9q-13 4-17 25" stroke="#b64c2c" stroke-width="2.3" fill="none"/><path d="M191 40l-4-10 10 2Z" fill="#b64c2c"/>
+    </svg>
+    <h3 data-zh="统一比较通路与扶点">Rank exits and supports</h3>
+    <p data-zh="桌下比较保持、直爬、左转接爬和右转接爬。夹缝比较靠背上的 12 个扶点。两类候选都要回答同一个问题，执行后身体还能怎样移动？">Under a table, compare holding, crawling straight and turning either way before crawling. Behind a sofa, compare 12 hand placements. Both ask what the body could do next.</p>
+    <small data-zh="拟议共享 S1 · 夹缝选点离线比较">Shared S1 proposed · Gap ranking offline</small>
+   </article>
+   <article>
+    <svg class="sketch" viewBox="0 0 252 103" aria-hidden="true">
+      <g fill="none" stroke="#a8b6bb" stroke-width="1.7"><path d="M15 48 105 12m-90 36 90 17 113-8m-113 8 113 8M15 48l90 40 113 2M105 37l113 5"/><path d="M15 48l90-11 113-17" stroke="#b64c2c" stroke-width="3"/></g>
+      <g stroke="#617983" stroke-width="1.6" fill="white">
+        <circle cx="15" cy="48" r="7"/><circle cx="105" cy="12" r="5"/><circle cx="105" cy="65" r="5"/><circle cx="105" cy="88" r="5"/>
+        <circle cx="218" cy="42" r="4"/><circle cx="218" cy="57" r="4"/><circle cx="218" cy="73" r="4"/><circle cx="218" cy="90" r="4"/>
+      </g>
+      <g fill="#b64c2c"><circle cx="15" cy="48" r="3"/><circle cx="105" cy="37" r="6"/><circle cx="218" cy="20" r="5"/></g>
+      <path d="M230 18l5 5 9-11m-123-5 9 9m0-9-9 9" fill="none" stroke="#b64c2c" stroke-width="2.5"/>
+    </svg>
+    <h3 data-zh="用第二步的结果教第一步">Learn from the next move</h3>
+    <p data-zh="从同一个仿真快照尝试不同的第一步。通过初检后再试下一步，把能否继续推进写入首步训练标签。运行时只需读取历史和当前观测。">Try several first moves from one simulation snapshot. For each viable move, try a second. Those outcomes supervise the first choice. At run time the selector needs only recent observations.</p>
+    <small data-zh="已实现 · 桌下两轮决策">Implemented · Two table decisions</small>
+   </article>
+   <article>
+    <svg class="sketch" viewBox="0 0 252 103" aria-hidden="true">
+      <g fill="#12716e">
+        <circle cx="17" cy="43" r="3"/><circle cx="30" cy="43" r="3"/><circle cx="43" cy="43" r="3"/><circle cx="17" cy="55" r="3"/><circle cx="30" cy="55" r="3"/><circle cx="43" cy="55" r="3"/>
+        <circle cx="17" cy="67" r="3"/><circle cx="30" cy="67" r="3"/><circle cx="43" cy="67" r="3"/>
+      </g>
+      <g fill="none" stroke="#47679d" stroke-width="2"><path d="M30 34V13h179v18"/><path d="m203 25 6 7 6-7M51 55h32m-6-6 6 6-6 6M159 55h23m-7-6 7 6-7 6"/></g>
+      <rect x="89" y="35" width="64" height="42" fill="#e3efed" stroke="#12716e" rx="5"/>
+      <path d="M101 46h21m-21 10h39m-39 10h28" fill="none" stroke="#12716e" stroke-width="4"/>
+      <circle cx="209" cy="55" r="20" fill="#e5ecf8" stroke="#47679d" stroke-width="1.75"/><path d="m199 55 7 7 14-16" fill="none" stroke="#355ea0" stroke-width="3.4"/>
+    </svg>
+    <h3 data-zh="预测负责提案，实测决定放行">Verify before moving</h3>
+    <p data-zh="P2 补全能提示盲区里可能有路或扶点。爬行前还要核对全身扫过的空间，借力前先试触承重。证据不足就保持或卸载，站起另做检查。">P2 can suggest a route or contact in an occluded area. Check the full body sweep before crawling and probe before loading. Hold or unload if evidence is weak. Rising has its own check.</p>
+    <small data-zh="待贯通 · 机载核验和起身许可">Open · Onboard checks and permission to rise</small>
+   </article>
+  </div>
+ </div>
+</section>
+<section id="network" class="section wrap">
+ <div class="section-title">
+   <div><span class="kicker" data-zh="02　网络结构">02　NETWORKS</span><h2 data-zh="拆开看每一层">Inside the networks</h2></div>
+   <p data-zh="三组网络分别做过实验。选择一个网络，沿着数据流向查看每层的输入、变换与输出。">Explore three separate experiments. Follow each network from its first input to the prediction or joint commands it produces.</p>
+ </div>
+ <div class="net-nav">
+   <div class="modes" role="group" aria-label="Neural modules" data-aria-zh="网络选择">
+     <button data-model="rank" aria-pressed="true" data-zh="桌下 S1">Table S1</button>
+     <button data-model="shared" aria-pressed="false" data-zh="共享 PPO">Shared PPO</button>
+     <button data-model="gap" aria-pressed="false" data-zh="夹缝换撑">Gap feedback</button>
+   </div>
+   <span id="model-params"></span>
+ </div>
+ <div class="model-explorer">
+   <div id="layers" role="group" aria-label="Network layers" data-aria-zh="网络层"></div>
+   <div id="layer-panel" class="layer-detail detail-pane">
+     <div class="inspector-top">
+       <span id="layer-no" class="counter"></span>
+       <span class="ticks" aria-hidden="true"></span>
+       <button class="pin" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3l8 8-2 2-2-1-4 4-1 4-8-8 4-1 4-4-1-2zM8 16l-6 6"/></svg><span data-zh="固定">Pin</span></button>
+     </div>
+     <div aria-live="polite" aria-atomic="true">
+     <div class="diagram-mark" id="layer-mark" aria-hidden="true"></div>
+     <h3 id="layer-title"></h3>
+     <div id="layer-shape"></div>
+     <dl id="layer-fields" class="fields">
+       <div><dt><svg class="i" aria-hidden="true"><use href="#inlet"/></svg><span data-zh="输入">Input</span></dt><dd data-field="input"></dd></div>
+       <div><dt><svg class="i" aria-hidden="true"><use href="#compute"/></svg><span data-zh="处理方式">Processing</span></dt><dd data-field="process"></dd></div>
+       <div><dt><svg class="i" aria-hidden="true"><use href="#outlet"/></svg><span data-zh="输出">Output</span></dt><dd data-field="output"></dd></div>
+     </dl>
+     </div>
+     <div class="stepper">
+       <button data-layer-change="-1"><svg class="i" aria-hidden="true"><use href="#arrow"/></svg><span data-zh="上一层">Previous layer</span></button>
+       <button data-layer-change="1"><span data-zh="下一层">Next layer</span><svg class="i" aria-hidden="true"><use href="#arrow"/></svg></button>
+     </div>
+   </div>
+ </div>
+ <p id="model-summary"></p>
+</section>
+<section id="progress" class="section">
+ <div class="wrap">
+   <div class="section-title">
+    <div><span class="kicker" data-zh="03　动作演示   /   2026.12.28">03　DEMOS   /   28 DEC 2026</span>
+      <h2 data-zh="G1 如何腾出起身空间？">How does G1 make room to rise?</h2></div>
+    <p data-zh="两段演示来自 MuJoCo 仿真。桌下看转向如何衔接爬行，夹缝看双手如何配合双脚承重。点击画面后可按动作阶段跳转。">Two MuJoCo demonstrations show how turns connect to a crawl and how the hands and feet share load. Open either clip to jump between phases.</p>
+   </div>
+   <div class="study-row" id="table">
+    <button class="replay" aria-haspopup="dialog" data-case="table" aria-labelledby="table-title play-table">
+      <img src="media/table-pose.png" alt="" loading="lazy" width="648" height="432">
+      <span id="play-table"><i></i><b data-zh="播放演示">Play demo</b> 00:20</span>
+    </button>
+    <div><h3 id="table-title" data-zh="55 cm 桌下，两次转向后离桌站起">Two turns under a 55 cm table</h3>
+      <p data-zh="G1 从前臂支撑开始，第一次转向后连续爬行四段，再调整方向，接着爬行两段。等髋部和膝盖都离开桌底，机器人再转跪、站稳。">G1 starts on its forearms, turns and crawls four segments. It turns again for two more segments, then tucks its knees and stands once its hips and knees clear the table.</p>
+      <p class="separate" data-zh="预设顺序 · 2 倍速。约第 10 秒可看到第二次转向。">Preset sequence at 2× speed. Watch for the second turn around 10 seconds.</p>
+      <a class="direct" href="media/Sense2Rise_Table_Demo.mp4" target="_blank" rel="noopener" data-zh="单独打开桌下视频 ↗">Open table video ↗</a>
+    </div>
+   </div>
+   <div class="study-row" id="gap">
+    <button class="replay" aria-haspopup="dialog" data-case="gap" aria-labelledby="gap-title play-gap">
+      <img src="media/gap-pose.png" alt="" loading="lazy" width="648" height="432">
+      <span id="play-gap"><i></i><b data-zh="播放演示">Play demo</b> 00:09</span>
+    </button>
+    <div><h3 id="gap-title" data-zh="38 cm 夹缝，面朝沙发借力起身">Bracing in a 38 cm gap</h3>
+      <p data-zh="左侧为侧视，右侧为俯视。G1 面朝靠背，先用一只手维持支撑，再把另一只手搭上去。观察双手逐渐分担载荷时，骨盆如何抬高。">Side and overhead views show G1 facing the backrest. One hand maintains support as the other reaches across. Watch the pelvis rise as both hands begin to carry load.</p>
+      <p class="separate" data-zh="从预设屈膝支撑姿态开始。侧卧到这一姿态的过渡仍待验证。">The clip starts in a supported crouch. The transition from lying on one side remains open.</p>
+      <a class="direct" href="media/Sense2Rise_Gap_Demo.mp4" target="_blank" rel="noopener" data-zh="单独打开夹缝视频 ↗">Open gap video ↗</a>
+    </div>
+   </div>
+   <div class="open-questions results">
+     <h3 data-zh="独立的开发集对照">Separate development trials</h3>
+     <ul>
+       <li><a class="direct" href="media/table-sequence.mp4" target="_blank" rel="noopener" data-zh="38 cm 低桌回放 ↗">38 cm table replay ↗</a>
+        <p data-zh="单次转向、五段爬行后离桌站起。20 个起点、两个方向、两档摩擦下通过 80/80。另一次在线选动作测试中，80 次有 34 次连续推进两步。">A single turn, five crawls and a rise passed 80/80 trials across 20 starts, two directions and two friction settings. A separate online selector advanced twice in 34 of 80 trials.</p></li>
+       <li><a class="direct" href="media/gap-sequence.mp4" target="_blank" rel="noopener" data-zh="背朝沙发换撑回放 ↗">Back to the sofa replay ↗</a>
+        <p data-zh="从地面侧卧开始，右腿提前 20 毫秒后，四个布局、两档摩擦下的任务通过数由 6/8 变为 8/8。两版都允许扶靠站稳，面朝沙发从侧卧起身仍待打通。">From side lying with the back to the sofa, advancing the right leg by 20 ms raised passes from 6/8 to 8/8 across four layouts and two friction settings. Supported standing was allowed. A full rise facing the sofa remains open.</p></li>
+     </ul>
+   </div>
+   <div class="open-questions">
+     <h3 data-zh="尚待验证">Open questions</h3>
+     <ol>
+      <li data-zh="能否仅凭机载观测选出可承重的扶点，在面朝沙发时也能连续完成起身？">Can onboard observations identify a usable support and guide a full rise while facing the sofa?</li>
+      <li data-zh="能否让共享 S1 在两类受困姿态中持续重规划，并在站起前独立核验全身净空与支撑？">Can one selector replan in both settings, with an independent check of clearance and support before rising?</li>
+      <li data-zh="传感器完成标定后，这套方法能否在 G1 真机上复现？">Will the complete method transfer to a physical G1 after sensor calibration?</li>
+     </ol>
+   </div>
+ </div>
+</section>
+</main>
+<footer><div class="wrap"><a id="author" href="../">Zongrui Cai</a><span>Sense2Rise　·　Unitree G1</span><a href="#top" data-zh="回到顶部 ↑">Back to top ↑</a></div></footer>
+<dialog id="player" aria-labelledby="clip-name">
+  <div class="tools"><strong id="clip-name"></strong><button class="close" data-zh="关闭 ×">Close ×</button></div>
+  <video playsinline controls muted preload="none"></video>
+  <div id="chapters" class="modes"></div>
+  <p class="note" id="clip-info"></p>
+</dialog>
+</body>
+</html>
